@@ -224,6 +224,11 @@ textarea{width:100%;font:400 18px Huninn,"Noto Sans TC",sans-serif;padding:8px 1
 .acard{background:#f3f8ff;border:3px solid var(--ink);border-radius:20px;padding:14px 16px;margin-bottom:14px}
 .acard a{color:var(--blue)}
 #sAdmin h3{margin:16px 0 6px;color:var(--blue)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sopt{display:grid;gap:6px;background:#f3f8ff;border:3px solid var(--ink);border-radius:18px;padding:10px 12px;margin:8px 0}
+.sopt-h{display:flex;gap:8px;align-items:center}.sopt-h select{min-height:42px;font-size:16px;width:auto}
+.sopt input{min-height:44px;font-size:16px}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}}
 @media(max-width:600px){.qopt{grid-template-columns:auto auto minmax(0,1fr)}.qopt input[id^=qOe]{grid-column:3}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -297,7 +302,7 @@ textarea{width:100%;font:400 18px Huninn,"Noto Sans TC",sans-serif;padding:8px 1
   <section class="screen" id="sAdmin">
     <div class="box hud"><h2>🔐 管理者後台</h2><div class="grow"></div><button class="chip" id="admOut">登出 ✕</button></div>
     <div class="top" style="justify-content:flex-start;margin-top:16px" id="admTabs">
-      <button class="chip on" data-tab="q">📚 題庫管理</button><button class="chip" data-tab="sync">🔄 匯入內建資料</button><button class="chip" data-tab="stat">📊 成績統計</button></div>
+      <button class="chip on" data-tab="q">📚 題庫管理</button><button class="chip" data-tab="s">🏟️ 情境題庫</button><button class="chip" data-tab="sync">🔄 匯入內建資料</button><button class="chip" data-tab="stat">📊 成績統計</button><button class="chip" data-tab="pw">🔑 修改密碼</button></div>
     <div class="box c" id="admBody"></div>
   </section>
 
@@ -1508,7 +1513,7 @@ function openInfo(){const now=new Date(),isDay=now.getFullYear()===2026&&now.get
 $('goInfo').onclick=$('openInfo').onclick=()=>{sfx.click();openInfo()};
 
 /* ================= 管理者後台 ================= */
-const ADM={pw:null,qs:[],stage:0,kw:'',tab:'q',info:null};
+const ADM={pw:null,qs:[],ss:[],stage:0,kw:'',tab:'q',info:null};
 try{ADM.pw=sessionStorage.getItem('bq_adm')}catch(e){}
 async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function adm(action,data={}){let d;
@@ -1526,7 +1531,7 @@ function openAdminLogin(){
     try{ADM.info=await adm('adminLogin');try{sessionStorage.setItem('bq_adm',ADM.pw)}catch(e){}closeDlg();openAdmin()}catch(e){}}}
 function openAdmin(){B=null;stopMusic();show('sAdmin');admTab(ADM.tab)}
 function admTab(t){ADM.tab=t;document.querySelectorAll('#admTabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  $('admBody').innerHTML='<p class="center small">讀取中…</p>';({q:admQ,sync:admSync,stat:admStat})[t]().catch(()=>{$('admBody').innerHTML='<p class="center small">讀取失敗，請重新登入或稍後再試。</p>'})}
+  $('admBody').innerHTML='<p class="center small">讀取中…</p>';Promise.resolve(({q:admQ,s:admS,sync:admSync,stat:admStat,pw:admPw})[t]()).catch(()=>{$('admBody').innerHTML='<p class="center small">讀取失敗，請重新登入或稍後再試。</p>'})}
 $('admTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){sfx.click();admTab(b.dataset.tab)}};
 $('admOut').onclick=()=>{ADM.pw=null;try{sessionStorage.removeItem('bq_adm')}catch(e){}show('sTitle');$('titleArt')._start()};
 $('goAdmin').onclick=()=>{sfx.click();ADM.pw?openAdmin():openAdminLogin()};
@@ -1597,6 +1602,66 @@ async function admStat(){const s=(await adm('adminStats')).stats;
     <h3>各年級概況</h3><div class="scroll"><table><thead><tr><th>年級</th><th class="n">玩家</th><th class="n">平均總分</th><th class="n">感化魔王</th><th class="n">情境次數</th><th class="n">❤️</th><th class="n">🔥</th><th class="n">🤝</th><th class="n">⚡</th></tr></thead>
       <tbody>${s.grades.map(g=>`<tr><td>${g.grade} 年級</td><td class="n">${g.players}</td><td class="n">${g.avgScore}</td><td class="n">${g.boss}</td><td class="n">${g.scn}</td><td class="n">${g.hp}</td><td class="n">${g.brave}</td><td class="n">${g.team}</td><td class="n">${g.spirit}</td></tr>`).join('')}</tbody></table></div>
     <p class="small">❤️ 體力值　🔥 勇氣值　🤝 團隊默契　⚡ 熱血指數（情境模式平均）。每筆詳細資料在試算表「紀錄」「玩家」「情境紀錄」。</p>`}
+
+/* ---------- 情境題庫管理 ---------- */
+async function admS(reload=true){
+  if(reload){const d=await adm('adminScenarios');ADM.ss=d.scenarios||[]}
+  const ss=ADM.ss;
+  $('admBody').innerHTML=`<div class="admrow" style="justify-content:space-between;align-items:center"><p class="small" style="margin:0">${ss.length?`共 ${ss.length} 幕・依「順序」排列，學生重新整理網頁就會看到修改`:'試算表「情境題庫」是空的，遊戲目前使用內建的 9 幕。'}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">${ss.length?'':`<button class="btn c" id="sImp">⬇ 匯入內建 ${SCN_BUILTIN.length} 幕</button>`}<button class="btn" id="sNew">＋ 新增情境</button></div></div>
+    <div class="aqlist">${ss.map(x=>`<div class="aq${x.on?'':' off'}"><span class="ast">${esc(x.order)}</span>
+      <div class="atx"><b>${esc(x.time)} ${esc(x.ic)} ${esc(x.zh)}</b><small>${esc(x.sz)}</small>
+        <small class="aans">${STATS[x.stat]?STATS[x.stat][2]+' '+STATS[x.stat][0]:'⚠️ 能力值錯誤'}・${SEL[x.sel]?SEL[x.sel][0]:'⚠️ SEL 錯誤'}${x.mini==='relay'?'・🎮 接力':x.mini==='ball'?'・🎮 推大球':''}${x.slug?'・👑 魔王':''}</small></div>
+      <div class="abtn"><button class="chip" data-tog="${x.row}">${x.on?'✅ 啟用':'⛔ 停用'}</button><button class="chip" data-ed="${x.row}" aria-label="修改">✏️</button><button class="chip" data-del="${x.row}" aria-label="刪除">🗑️</button></div></div>`).join('')}</div>`;
+  const body=$('admBody');
+  if($('sImp'))$('sImp').onclick=()=>ask(`把內建的 ${SCN_BUILTIN.length} 幕運動會情境寫入試算表？`,async()=>{try{const r=await adm('adminImportS',{items:SCN_BUILTIN,mode:'replace'});toast(`✅ 已寫入 ${r.added} 幕`);LS.removeItem('bq_scache');loadQuestions();admS()}catch(e){}});
+  $('sNew').onclick=()=>admEditS(0);
+  body.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>admEditS(+b.dataset.ed));
+  body.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const x=ss.find(v=>v.row===+b.dataset.del);
+    ask(`確定刪除這一幕？<br><small>${esc(x.time)} ${esc(x.zh)}</small>`,async()=>{try{await adm('adminDeleteS',{row:x.row,sz:x.sz});toast('🗑️ 已刪除');LS.removeItem('bq_scache');loadQuestions();admS()}catch(e){admS()}})});
+  body.querySelectorAll('[data-tog]').forEach(b=>b.onclick=async()=>{const x=ss.find(v=>v.row===+b.dataset.tog);
+    try{await adm('adminToggleS',{row:x.row,sz:x.sz,on:!x.on});x.on=!x.on;LS.removeItem('bq_scache');loadQuestions();admS(false)}catch(e){admS()}});
+}
+function admEditS(row){
+  const x=row?ADM.ss.find(v=>v.row===row):{order:(ADM.ss.length?Math.max(...ADM.ss.map(v=>v.order)):0)+1,time:'',ic:'⭐',zh:'',en:'',stat:'team',sel:'rel',mini:'',after:false,slug:false,sz:'',se:'',o:[['','',3,'',''],['','',1,'',''],['','',0,'','']],on:true};
+  const opt=(o,k)=>`<div class="sopt"><div class="sopt-h"><span class="k2">${k+1}</span><select id="sP${k}" aria-label="選項${k+1}分數">${[[3,'3 最佳'],[1,'1 尚可'],[0,'0 待加強']].map(([v,l])=>`<option value="${v}"${Number(o[2])===v?' selected':''}>${l}</option>`).join('')}</select></div>
+    <input id="sOz${k}" placeholder="選項（中文）*" value="${esc(o[0])}"><input id="sOe${k}" placeholder="Option (English)" value="${esc(o[1]===o[0]?'':o[1])}">
+    <input id="sFz${k}" placeholder="選後回饋（中文）" value="${esc(o[3])}"><input id="sFe${k}" placeholder="Feedback (English)" value="${esc(o[4]===o[3]?'':o[4])}"></div>`;
+  dlg(`<h2>${row?'✏️ 修改情境':'＋ 新增情境'}</h2><form id="sF">
+    <div class="g3"><div><label for="sOr">順序</label><input id="sOr" type="number" min="1" value="${esc(x.order)}"></div>
+      <div><label for="sTm">時間</label><input id="sTm" placeholder="08:30" value="${esc(x.time)}"></div>
+      <div><label for="sIc">圖示</label><input id="sIc" value="${esc(x.ic)}"></div></div>
+    <div class="g2"><div><label for="sZh">名稱（中文）</label><input id="sZh" value="${esc(x.zh)}"></div><div><label for="sEn">Name (English)</label><input id="sEn" value="${esc(x.en===x.zh?'':x.en)}"></div></div>
+    <div class="g3"><div><label for="sSt">能力值</label><select id="sSt">${Object.keys(STATS).map(k=>`<option value="${k}"${x.stat===k?' selected':''}>${STATS[k][2]} ${STATS[k][0]}</option>`).join('')}</select></div>
+      <div><label for="sSe">SEL 能力</label><select id="sSe">${Object.keys(SEL).map(k=>`<option value="${k}"${x.sel===k?' selected':''}>${SEL[k][0]}</option>`).join('')}</select></div>
+      <div><label for="sMi">小遊戲</label><select id="sMi"><option value="">（無）</option><option value="relay"${x.mini==='relay'?' selected':''}>🏃 大隊接力</option><option value="ball"${x.mini==='ball'?' selected':''}>🎯 推大球</option></select></div></div>
+    <label class="chk"><input type="checkbox" id="sAf"${x.after?' checked':''}> 小遊戲在劇情選擇之後</label>
+    <label class="chk"><input type="checkbox" id="sSl"${x.slug?' checked':''}> 惡蝓魔王出現在這一幕</label>
+    <label for="sSz">情境描述（中文）*</label><textarea id="sSz" rows="2">${esc(x.sz)}</textarea>
+    <label for="sSe2">Situation (English)</label><textarea id="sSe2" rows="2">${esc(x.se===x.sz?'':x.se)}</textarea>
+    <label>三個選項（分數：3 最佳、1 尚可、0 待加強）</label>${x.o.map(opt).join('')}
+    <label class="chk"><input type="checkbox" id="sOn"${x.on?' checked':''}> 啟用這一幕</label>
+    <div class="acts"><button type="button" class="btn g" id="sX">取消</button><button class="btn" type="submit">💾 儲存到試算表</button></div></form>`);
+  $('sX').onclick=closeDlg;
+  $('sF').onsubmit=async e=>{e.preventDefault();const v=id=>$(id).value.trim();
+    const ns={row:row||0,origSz:row?x.sz:'',order:+v('sOr')||x.order,time:v('sTm'),ic:v('sIc')||'⭐',zh:v('sZh'),en:v('sEn'),stat:$('sSt').value,sel:$('sSe').value,mini:$('sMi').value,
+      after:$('sAf').checked,slug:$('sSl').checked,sz:v('sSz'),se:v('sSe2'),o:[0,1,2].map(k=>[v('sOz'+k),v('sOe'+k),+$('sP'+k).value,v('sFz'+k),v('sFe'+k)]),on:$('sOn').checked};
+    if(!ns.sz||ns.o.some(o=>!o[0])){toast('情境描述和三個中文選項都要填喔');return}
+    try{await adm('adminSaveS',{s:ns});closeDlg();toast('✅ 已儲存到試算表');LS.removeItem('bq_scache');loadQuestions();admS()}catch(e){}}}
+
+/* ---------- 修改密碼 ---------- */
+function admPw(){
+  $('admBody').innerHTML=`<form id="pF" style="max-width:420px"><h3 style="margin-top:0">🔑 修改管理者密碼</h3>
+    <label for="pOld">目前密碼</label><input id="pOld" type="password" autocomplete="current-password">
+    <label for="pNew">新密碼（至少 6 個字）</label><input id="pNew" type="password" autocomplete="new-password">
+    <label for="pNew2">再輸入一次新密碼</label><input id="pNew2" type="password" autocomplete="new-password">
+    <div class="acts" style="justify-content:flex-start"><button class="btn" type="submit">💾 更新密碼</button></div>
+    <p class="small">密碼以 SHA-256 雜湊存在 Apps Script 的指令碼屬性，不會出現在試算表或網頁中。忘記密碼時，請到 Apps Script 編輯器執行 <b>resetAdminPassword</b>，密碼會回到 Code.gs 裡的 ADMIN_PASSWORD。</p></form>`;
+  $('pF').onsubmit=async e=>{e.preventDefault();const o=$('pOld').value,n=$('pNew').value,n2=$('pNew2').value;
+    if(n.length<6){toast('新密碼至少要 6 個字');return}if(n!==n2){toast('兩次輸入的新密碼不一樣');return}
+    const oh=await sha256(o);if(oh!==ADM.pw){toast('目前密碼不正確');return}
+    const nh=await sha256(n);
+    try{await adm('adminChangePw',{newHash:nh});ADM.pw=nh;try{sessionStorage.setItem('bq_adm',nh)}catch(e){}toast('✅ 密碼已更新，下次請用新密碼登入',3200);admPw()}catch(e){}}}
 
 /* ================= 事件 ================= */
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;LS.setItem('bq_lang',LANG);sfx.click();applyLang()});
