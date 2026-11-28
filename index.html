@@ -230,6 +230,43 @@ textarea{width:100%;font:400 18px Huninn,"Noto Sans TC",sans-serif;padding:8px 1
 .sopt input{min-height:44px;font-size:16px}
 @media(max-width:600px){.g2,.g3{grid-template-columns:1fr}}
 @media(max-width:600px){.qopt{grid-template-columns:auto auto minmax(0,1fr)}.qopt input[id^=qOe]{grid-column:3}}
+/* ===== 響應式 RWD ===== */
+.logo .t{font-size:clamp(48px,min(14vw,15vh),118px)}
+@media(max-width:420px){
+  .top{gap:6px}.chip{font-size:13px;padding:4px 10px;min-height:38px;box-shadow:0 3px 0 var(--ink)}
+  #app{padding:10px 10px 32px}.box{padding:14px;border-radius:22px}
+  .hud{gap:6px 10px;padding:8px 12px}.hud .av img{width:46px;height:46px}.hud .nm{font-size:16px}
+  .bar{width:76px;height:16px}.stat{font-size:14px}
+  .btn{font-size:18px;min-height:50px;padding:8px 18px}
+  .opt{font-size:17px;min-height:58px}
+  .q{font-size:20px}
+}
+.scnhead h2{flex:1 1 0;min-width:0}
+@media(max-width:600px){.scnhead .grow{display:none}.scnhead h2{font-size:18px}}
+/* 橫式平板、筆電、橫拿手機：場景與題目左右並排 */
+@media(orientation:landscape) and (min-width:700px){
+  #sBattle.on,#sScn.on{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 18px;align-items:start}
+  #sBattle .hud,#sScn .scnhead{grid-column:1/-1}
+  #sBattle .arena,#sScn .arena{position:sticky;top:12px}
+  #sBattle .opts{grid-template-columns:1fr}
+  #sBattle .qbox,#sScn #scnStory,#sScn #miniUi{margin-top:14px}
+  .map{width:min(100%,calc((100vh - 190px)*1.6));margin-inline:auto}
+}
+/* 高度很矮的橫拿手機 */
+@media(orientation:landscape) and (max-height:520px){
+  .top{position:absolute;right:10px;top:8px;z-index:5;margin:0}.chip{min-height:34px;font-size:12px;padding:3px 9px}
+  #app{padding-top:8px}
+  .logo{padding-top:30px}.logo .s{margin-top:6px}.stage-art{width:min(300px,60%)}
+  .hud{padding:6px 12px;margin-right:230px}.hud .av img{width:40px;height:40px}
+  .scnhead{margin-right:230px}
+  .q{font-size:18px}.opt{min-height:50px;font-size:16px;padding:6px 10px}.opts{gap:8px;margin-top:10px}
+  .qbox{padding:12px}.btn{min-height:44px;font-size:16px;padding:6px 14px}
+  .map{width:min(100%,calc((100vh - 120px)*1.6))}
+  .mapbar{margin-top:10px}
+}
+/* 大螢幕／教室投影：整體放大 */
+@media(min-width:1500px){#app{max-width:1060px;zoom:1.2}}
+@media(min-width:2200px){#app{zoom:1.5}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -403,6 +440,8 @@ const T=(zh,en)=>LANG==='zh'?zh:LANG==='en'?(en||zh):(en&&en!==zh?`${zh}<span cl
 const TP=(zh,en)=>LANG==='en'?(en||zh):zh;            // 純文字（無 HTML）
 const U=k=>T(UI[k][0],UI[k][1]);
 const UP=k=>TP(UI[k][0],UI[k][1]);
+// 姓名遮蔽：王小明→王o明、王明→王o、歐陽小明→歐oo明
+const maskName=n=>{const a=[...String(n??'').trim()];return a.length<2?a.join(''):a.length===2?a[0]+'o':a[0]+'o'.repeat(a.length-2)+a[a.length-1]};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ================= 資料 ================= */
@@ -777,7 +816,7 @@ $('doLogin').onclick=()=>{const name=$('fName').value.trim();if(!name||!pickHero
 
 /* ================= 地圖 ================= */
 function hudHtml(){const h=HEROES.find(x=>x.id===P.hero),need=P.lv*100;
-  return `<div class="av"><img src="${heroImg(h.id,B&&B.hp<maxHp()*.35?'wow':'smile')}" alt=""></div><div class="nm">${esc(P.name)}<small>${classLabel(P)} · ${T(h.zh,h.en)}</small></div><div class="grow"></div>
+  return `<div class="av"><img src="${heroImg(h.id,B&&B.hp<maxHp()*.35?'wow':'smile')}" alt=""></div><div class="nm">${esc(maskName(P.name))}<small>${classLabel(P)} · ${T(h.zh,h.en)}</small></div><div class="grow"></div>
   <div class="stat"><span class="lbl px">LV</span>${P.lv}</div>
   <div class="stat"><span class="lbl px">HP</span><div class="bar hp"><i style="width:${(B?B.hp:maxHp())/maxHp()*100}%"></i></div><small>${B?B.hp:maxHp()}/${maxHp()}</small></div>
   <div class="stat"><span class="lbl px">EXP</span><div class="bar xp"><i style="width:${P.exp/need*100}%"></i></div></div>
@@ -824,20 +863,22 @@ let B=null,raf=0,tick=0;
 function startBattle(s){
   const pool=s.boss?[...shuffle(QBANK.filter(q=>q.stage===6)),...shuffle(QBANK.filter(q=>q.stage!==6))]:shuffle(QBANK.filter(q=>q.stage===s.id));
   B={s,m:s.mon,mhp:s.mon.hp,hp:maxHp(),pool:pool.length?pool:shuffle(QBANK),qi:0,combo:0,maxCombo:0,correct:0,wrong:0,taken:0,score:0,lock:false,shake:0,happy:false,anim:0,removed:[]};
-  P.plays++;save();renderHud();show('sBattle');bgMusic();nextQ();cancelAnimationFrame(raf);raf=requestAnimationFrame(drawArena)}
-function drawArena(ts){if(!B){return}const cv=$('monCv'),c=cv.getContext('2d'),t=ts/1000,s=B.s,now=performance.now();
-  const g=c.createLinearGradient(0,0,0,420);g.addColorStop(0,s.sky[0]);g.addColorStop(.62,s.sky[1]);g.addColorStop(.62,s.ground);g.addColorStop(1,s.ground);c.fillStyle=g;c.fillRect(0,0,960,420);
-  for(let i=0;i<4;i++){mCloud(c,((i*300+t*14)%1320)-180,46+(i%2)*46,.42)}
-  c.fillStyle='rgba(255,255,255,.2)';for(let i=0;i<5;i++)c.fillRect(0,272+i*30,960,10);
+  P.plays++;save();renderHud();show('sBattle');sizeArena();bgMusic();nextQ();cancelAnimationFrame(raf);raf=requestAnimationFrame(drawArena)}
+function sizeArena(){const cv=$('monCv'),h=matchMedia('(max-width:600px) and (orientation:portrait)').matches?600:420;if(cv.height!==h)cv.height=h}
+addEventListener('resize',sizeArena);
+function drawArena(ts){if(!B){return}const cv=$('monCv'),c=cv.getContext('2d'),t=ts/1000,s=B.s,now=performance.now(),H=cv.height,k=H/420;
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,s.sky[0]);g.addColorStop(.62,s.sky[1]);g.addColorStop(.62,s.ground);g.addColorStop(1,s.ground);c.fillStyle=g;c.fillRect(0,0,960,H);
+  for(let i=0;i<4;i++){mCloud(c,((i*300+t*14)%1320)-180,(46+(i%2)*46)*k,.42*Math.min(k,1.2))}
+  c.fillStyle='rgba(255,255,255,.2)';for(let i=0;i<5;i++)c.fillRect(0,H*.648+i*30*k,960,10*k);
   const fx=B.fx&&now-B.fx.t0<750?B.fx:null,q=fx?(now-fx.t0)/750:0;
-  if(fx&&fx.k==='hit'){c.save();c.globalAlpha=1-q;mSpeed(c,650,240,t,'rgba(255,255,255,.95)',170,90);c.restore()}
+  if(fx&&fx.k==='hit'){c.save();c.globalAlpha=1-q;mSpeed(c,650,240*k,t,'rgba(255,255,255,.95)',170*k,90);c.restore()}
   const sx=B.shake>0?Math.sin(t*80)*B.shake:0;B.shake=Math.max(0,B.shake-1);
-  if(s.boss)drawSlug(c,680+sx,292,.6,t,B.happy);else drawBlob(c,650+sx,245,.76,B.m,t,B.happy);
+  if(s.boss)drawSlug(c,680+sx,292*k,.6*k,t,B.happy);else drawBlob(c,650+sx,245*k,.76*k,B.m,t,B.happy);
   const pose=B.happy?'cheer':fx&&fx.k==='hit'?'point':'stand',expr=B.happy?'happy':fx&&fx.k==='ouch'?'wow':fx&&fx.k==='hit'?'brave':(B.hp<maxHp()*.35?'calm':'smile');
-  drawChibi(c,190,408,.56,P.hero,t,{pose,expr,sweat:!!(fx&&fx.k==='ouch')});
-  if(fx&&fx.k==='hit'){c.save();c.globalAlpha=1-Math.max(0,q-.6)/.4;mBurst(c,650,120,62+q*18,fx.crit?'#ff4f9a':'#fff36b',14,q);mTxt(c,fx.crit?'CRITICAL!':'HIT!',650,124,fx.crit?34:46,fx.crit?'#fff':'#ff2e5b');c.restore()}
-  if(fx&&fx.k==='ouch'){c.save();c.globalAlpha=1-q;mTxt(c,TP('哎呀！','OUCH!'),200,96,44,'#3b9dff');c.restore()}
-  if(B.happy){for(let i=0;i<8;i++){const p=((t*.6+i/8)%1);c.globalAlpha=1-p;c.font='40px serif';c.fillText(['💖','✨','💛','⭐'][i%4],330+i*80,380-p*300)}c.globalAlpha=1}
+  drawChibi(c,k>1?220:190,H-12,.56*k,P.hero,t,{pose,expr,sweat:!!(fx&&fx.k==='ouch')});
+  if(fx&&fx.k==='hit'){c.save();c.globalAlpha=1-Math.max(0,q-.6)/.4;mBurst(c,650,120*k,(62+q*18)*Math.min(k,1.3),fx.crit?'#ff4f9a':'#fff36b',14,q);mTxt(c,fx.crit?'CRITICAL!':'HIT!',650,124*k,(fx.crit?34:46)*Math.min(k,1.3),fx.crit?'#fff':'#ff2e5b');c.restore()}
+  if(fx&&fx.k==='ouch'){c.save();c.globalAlpha=1-q;mTxt(c,TP('哎呀！','OUCH!'),220,96*k,44*Math.min(k,1.3),'#3b9dff');c.restore()}
+  if(B.happy){for(let i=0;i<8;i++){const p=((t*.6+i/8)%1);c.globalAlpha=1-p;c.font=`${40*Math.min(k,1.3)}px serif`;c.fillText(['💖','✨','💛','⭐'][i%4],330+i*80,(380-p*300)*k)}c.globalAlpha=1}
   raf=requestAnimationFrame(drawArena)}
 function monUI(){$('monName').innerHTML=T(B.m.zh,B.m.en);$('monBar').style.width=Math.max(0,B.mhp/B.m.hp*100)+'%';$('monHp').textContent=`${LANG==='zh'?'怒氣':LANG==='en'?'GRUMPY':'怒氣 GRUMPY'} ${Math.max(0,B.mhp)}`;
   const cb=$('combo');cb.textContent=B.combo>=2?`${B.combo} COMBO!`:'';cb.style.opacity=B.combo>=2?1:0;
@@ -939,7 +980,7 @@ async function openBoard(grade){
   const body=$('bBody');if(!body)return;
   if(!rows.length){body.innerHTML=`<p class="center">${U('noData')}</p>`;return}
   body.innerHTML=`<table><thead><tr><th>${UP('rank')}</th><th>${UP('player')}</th><th class="n">${UP('lv')}</th><th class="n">${UP('score')}</th><th>${UP('boss')}</th></tr></thead><tbody>${
-    rows.slice(0,30).map((r,i)=>{const h=HEROES.find(x=>x.id===r.hero);return `<tr class="${i<3?'top1':''}"><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${h?`<img class="mini" src="${heroImg(h.id)}" alt="">`:''}${esc(r.grade)}${esc(String(r.cls).padStart(2,'0'))} ${esc(r.name)}</td><td class="n">${esc(r.level)}</td><td class="n">${esc(r.totalScore)}</td><td>${r.boss===true||r.boss==='TRUE'?'👑':''}</td></tr>`}).join('')}</tbody></table>`}
+    rows.slice(0,30).map((r,i)=>{const h=HEROES.find(x=>x.id===r.hero);return `<tr class="${i<3?'top1':''}"><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${h?`<img class="mini" src="${heroImg(h.id)}" alt="">`:''}${esc(r.grade)}${esc(String(r.cls).padStart(2,'0'))} ${esc(maskName(r.name))}</td><td class="n">${esc(r.level)}</td><td class="n">${esc(r.totalScore)}</td><td>${r.boss===true||r.boss==='TRUE'?'👑':''}</td></tr>`}).join('')}</tbody></table>`}
 
 
 /* ================= 開場/結局動畫（與校慶動畫同一套繪圖） ================= */
@@ -1298,7 +1339,7 @@ const CINE={on:false,raf:0};
 function playCine(mode,done){
   const el=$('cine'),cv=$('introCv');CINE.on=true;CINE.mode=mode;CINE.done=done;el.classList.add('on');$('cineCover').style.display='none';
   const dur=mode==='intro'?INTRO.DUR:INTRO.OUT_DUR,subs=mode==='intro'?SUB_INTRO:SUB_OUTRO;
-  const info=P?{hero:P.hero,who:`${classLabel(P)} ${P.name}`,line:`${TP(HEROES.find(h=>h.id===P.hero).zh,HEROES.find(h=>h.id===P.hero).en)} · LV ${P.lv} · ${totalScore()} ${LANG==='en'?'pts':'分'}`}:{who:'',line:''};
+  const info=P?{hero:P.hero,who:`${classLabel(P)} ${maskName(P.name)}`,line:`${TP(HEROES.find(h=>h.id===P.hero).zh,HEROES.find(h=>h.id===P.hero).en)} · LV ${P.lv} · ${totalScore()} ${LANG==='en'?'pts':'分'}`}:{who:'',line:''};
   const src=playMusic(mode,{loop:false,vol:.8});const ac=src?AC:null,t0=ac?ac.currentTime:0,p0=performance.now();
   CINE.started=performance.now();
   const loop=()=>{if(!CINE.on)return;const t=ac?ac.currentTime-t0:(performance.now()-p0)/1000;
