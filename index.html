@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>勇闖興嘉站 Brave Quest｜興嘉國小創校34週年校慶</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 明亮可愛的校園動漫冒險，像週六早上的卡通
+IDEA: 一本貼滿貼紙的冒險手冊＋晴空運動場
+PICTURE: 原創 Q 版大眼角色、漫畫集中線與爆炸框、雲朵晴空
+COLOUR and TYPE: 天空藍 #4fc3ff、櫻花粉 #ff4f9a、陽光黃 #ffd23f、深藍描邊 #2b2d6e；粉圓 Huninn + Fredoka
+LAYOUT: 單欄、手機優先，每個畫面一個主角
+*/
+:root{--ink:#2b2d6e;--sky:#4fc3ff;--blue:#3b6fd6;--pink:#ff4f9a;--pink2:#ffd1ec;--gold:#ffd23f;--green:#33d17a;--red:#ff3b5c;--muted:#6b6fa8;--paper:#fff;
+  --cyan:#3b6fd6;--panel:#2b2d6e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{color:var(--ink);font:17px/1.55 "Huninn","Fredoka","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:hidden;
+  background:
+   radial-gradient(60px 40px at 12% 14%,#fff 98%,#0000) ,radial-gradient(80px 46px at 17% 12%,#fff 98%,#0000),
+   radial-gradient(70px 40px at 82% 22%,#fff 98%,#0000),radial-gradient(90px 50px at 88% 19%,#fff 98%,#0000),
+   radial-gradient(50px 30px at 55% 8%,#fff 98%,#0000),
+   linear-gradient(#4fc3ff 0%,#a9e6ff 45%,#fff3cf 75%,#c8f5b0 100%) fixed;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(#ffffff55 2px,transparent 2.5px);background-size:26px 26px}
+.px{font-family:"Fredoka","Huninn",sans-serif;font-weight:700;letter-spacing:.02em}
+#app{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:14px 14px 40px;min-height:100%}
+.screen{display:none;animation:pop-in .35s cubic-bezier(.2,1.4,.4,1)}
+.screen.on{display:block}
+@keyframes pop-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.top{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:3px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font:700 15px "Fredoka","Huninn",sans-serif;cursor:pointer;min-height:42px;box-shadow:0 4px 0 var(--ink)}
+.chip.on{background:var(--pink);color:#fff}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.box{position:relative;background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:inset 0 0 0 5px var(--ac,#ffd23f),0 8px 0 var(--ink);padding:20px}
+.box.c{--ac:#8fd8ff}.box.p{--ac:#ffb3dc}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 24px;border:4px solid var(--ink);border-radius:999px;
+  background:linear-gradient(#fff36b,#ffc21a);color:var(--ink);font:700 20px/1.2 "Huninn","Fredoka",sans-serif;cursor:pointer;box-shadow:inset 0 -5px 0 #0000001a,inset 0 4px 0 #ffffff88,0 6px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translateY(5px);box-shadow:inset 0 -5px 0 #0000001a,0 1px 0 var(--ink)}
+.btn.c{background:linear-gradient(#7fd4ff,#3b9dff);color:#fff;text-shadow:0 2px 0 var(--ink),0 -1px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink)}
+.btn.p{background:linear-gradient(#ff9fd0,#ff4f9a);color:#fff;text-shadow:0 2px 0 var(--ink),0 -1px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink)}
+.btn.g{background:#fff;color:var(--ink)}
+.btn:disabled{filter:grayscale(1);opacity:.5;cursor:not-allowed}
+.en{display:block;font-size:.72em;opacity:.8;line-height:1.25;font-family:"Fredoka","Huninn",sans-serif;font-weight:500}
+.btn .en{font-size:.6em}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:400}
+h2{font-size:clamp(24px,4.6vw,32px)}
+/* 標題畫面 */
+.logo{text-align:center;padding:6px 0 0}
+.logo .t{font-family:"Huninn",sans-serif;font-size:clamp(56px,14vw,118px);letter-spacing:.04em;color:#ff4f9a;line-height:1.1;
+  text-shadow:3px 0 0 #fff,-3px 0 0 #fff,0 3px 0 #fff,0 -3px 0 #fff,3px 3px 0 #fff,-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff,
+   7px 0 0 var(--ink),-7px 0 0 var(--ink),0 7px 0 var(--ink),0 -7px 0 var(--ink),6px 6px 0 var(--ink),-6px -6px 0 var(--ink),6px -6px 0 var(--ink),-6px 6px 0 var(--ink),0 14px 0 var(--ink)}
+.logo .t span:nth-child(odd){color:#ffc21a}
+.logo .s{font:700 clamp(13px,2.8vw,20px) "Fredoka",sans-serif;color:#fff;margin-top:14px;letter-spacing:.08em;text-shadow:0 2px 0 var(--blue),2px 0 0 var(--blue),-2px 0 0 var(--blue),0 -2px 0 var(--blue)}
+.tag{display:inline-block;margin-top:14px;background:var(--pink);color:#fff;padding:6px 18px;border-radius:999px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);transform:rotate(-2deg)}
+.stage-art{display:block;margin:4px auto 0;width:min(460px,96%);height:auto}
+.menu{display:grid;gap:14px;max-width:420px;margin:18px auto 0}
+.notice{margin:14px auto 0;max-width:640px;font-size:16px}
+.notice b{color:var(--red)}
+.slogan{display:inline-block;font-size:clamp(15px,3.4vw,22px);color:#1f6a3a;background:#7cf08a;padding:6px 18px;border-radius:999px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.slogan .en{font-size:.62em;color:#1f5a34}
+/* 表單 */
+label{display:block;margin:12px 0 6px;color:var(--blue)}
+select,input{width:100%;min-height:52px;font:400 19px "Huninn","Fredoka",sans-serif;padding:8px 14px;border-radius:16px;border:3px solid var(--ink);background:#f3f8ff;color:var(--ink)}
+select:focus,input:focus,.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,.hero:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.heroes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+.hero{border:4px solid var(--ink);border-radius:22px;background:#f3f8ff;padding:8px 6px 12px;text-align:center;cursor:pointer;color:var(--ink);font-family:inherit;box-shadow:0 5px 0 var(--ink);transition:transform .15s}
+.hero .a img{width:100%;max-width:130px;aspect-ratio:1;display:block;margin:0 auto}
+.hero b{display:block;font-size:18px;font-weight:400}
+.hero small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.3}
+.hero.on{background:#fff3b0;transform:translateY(-4px) rotate(-1deg);box-shadow:0 9px 0 var(--ink);border-color:var(--pink)}
+@media(max-width:600px){.heroes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 狀態列 */
+.hud{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px}
+.hud .av img{width:62px;height:62px;display:block;border-radius:50%;background:#e6f6ff;border:3px solid var(--ink)}
+.hud .nm{font-size:19px}
+.hud .nm small{display:block;color:var(--muted);font-size:13px}
+.stat{display:flex;align-items:center;gap:6px;white-space:nowrap;font-family:"Fredoka","Huninn",sans-serif;font-weight:600}
+.bar{position:relative;height:18px;border-radius:9px;background:#e8ebff;border:3px solid var(--ink);overflow:hidden;width:110px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;transition:width .4s}
+.bar i::after{content:"";position:absolute;left:6px;right:6px;top:2px;height:4px;border-radius:2px;background:#ffffff99}
+.bar.hp i{background:linear-gradient(90deg,#ff4f6d,#ff9aae)}
+.bar.xp i{background:linear-gradient(90deg,#3b9dff,#a9e6ff)}
+.bar.mon i{background:linear-gradient(90deg,#ff4f9a,#ffc2e4)}
+.lbl{font:700 12px "Fredoka",sans-serif;color:var(--pink)}
+.grow{flex:1}
+/* 地圖 */
+.map{position:relative;margin-top:16px;aspect-ratio:16/10;border-radius:28px;overflow:hidden;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);
+  background:radial-gradient(70px 36px at 15% 12%,#fff 98%,#0000),radial-gradient(90px 44px at 21% 10%,#fff 98%,#0000),radial-gradient(80px 40px at 72% 14%,#fff 98%,#0000),
+   linear-gradient(#58c8ff 0%,#bfeeff 36%,#8be26a 36.3%,#5fcf5a 70%,#46b84a 100%)}
+.map::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-38%;height:60%;border-radius:50%;border:26px solid #ff8a65;box-shadow:0 0 0 4px #fff inset;pointer-events:none;opacity:.85}
+.map svg.path{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.deco{position:absolute;font-size:clamp(18px,3.4vw,34px);pointer-events:none;z-index:1}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--ink);cursor:pointer;font-family:inherit;z-index:2}
+.node .ic{width:clamp(52px,9vw,80px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(24px,4.6vw,40px);
+  background:radial-gradient(circle at 35% 30%,#fff 0,#fff8b0 30%,#ffc21a 75%);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.node.lock .ic{background:radial-gradient(circle at 35% 30%,#fff,#c9cbe0 70%);filter:grayscale(.6)}
+.node.boss .ic{width:clamp(66px,12vw,102px);background:radial-gradient(circle at 35% 30%,#fff,#ffb3dc 35%,#ff4f9a 80%)}
+.node.next .ic{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12) rotate(-4deg)}}
+.node .nm{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:clamp(11px,2vw,15px);white-space:nowrap;text-align:center;line-height:1.2;box-shadow:0 3px 0 var(--ink)}
+.node .nm .en{font-size:.78em}
+.stars{font-size:clamp(12px,2.2vw,18px);letter-spacing:1px;color:#ffc21a;text-shadow:0 2px 0 var(--ink),1px 0 0 var(--ink),-1px 0 0 var(--ink);min-height:1.2em}
+.me{position:absolute;transform:translate(-50%,-112%);z-index:3;animation:bob .9s ease-in-out infinite;pointer-events:none;transition:left .6s,top .6s}
+.me img{width:clamp(52px,9vw,82px);display:block;filter:drop-shadow(0 4px 0 #2b2d6e55)}
+@keyframes bob{50%{transform:translate(-50%,-126%)}}
+.mapbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+@media(max-width:600px){.map{aspect-ratio:3/4.2;background:radial-gradient(60px 30px at 20% 6%,#fff 98%,#0000),radial-gradient(70px 34px at 76% 8%,#fff 98%,#0000),linear-gradient(#58c8ff 0%,#bfeeff 14%,#8be26a 14.3%,#5fcf5a 60%,#46b84a 100%)}}
+/* 戰鬥 */
+.arena{position:relative;border-radius:26px;overflow:hidden;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);margin-top:14px}
+.arena canvas{display:block;width:100%;height:auto}
+.mon-hud{position:absolute;left:12px;top:10px;right:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mon-hud .bar{flex:1;min-width:120px;height:22px}
+.mon-hud b{background:#fff;padding:4px 12px;border-radius:999px;border:3px solid var(--ink);font-size:15px;line-height:1.2;font-weight:400}
+.mon-hud .lbl{background:#fff;padding:3px 8px;border-radius:999px;border:3px solid var(--ink)}
+@media(max-width:600px){.mon-hud .lbl{display:none}.mon-hud b{font-size:13px}}
+.combo{position:absolute;right:14px;bottom:12px;font:700 26px "Fredoka",sans-serif;color:#fff36b;opacity:0;transition:opacity .2s;
+  text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),0 5px 0 var(--ink)}
+.timer{position:absolute;left:14px;bottom:12px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font:700 21px "Fredoka",sans-serif;background:conic-gradient(var(--sky) var(--p,100%),#ffffff 0);border:4px solid var(--ink)}
+.timer span{background:#fff;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--ink)}
+.timer.warn{background:conic-gradient(var(--red) var(--p,100%),#fff 0)}
+.pop{position:absolute;font:700 36px "Fredoka","Huninn",sans-serif;pointer-events:none;animation:popup 1s ease-out forwards;white-space:nowrap;
+  text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),0 6px 0 var(--ink)}
+@keyframes popup{0%{transform:translate(-50%,0) scale(.6);opacity:0}20%{transform:translate(-50%,-10px) scale(1.25);opacity:1}100%{transform:translate(-50%,-80px) scale(1);opacity:0}}
+.qbox{margin-top:16px}
+.qhead{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:6px;gap:8px}
+.q{font-size:clamp(20px,3.8vw,26px);line-height:1.4}
+.q .en{font-size:.74em;color:var(--blue);margin-top:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;min-height:64px;padding:10px 14px;border-radius:20px;border:3px solid var(--ink);background:#f3f8ff;color:var(--ink);font:400 19px/1.3 "Huninn","Fredoka",sans-serif;cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .1s,background .2s}
+.opt:hover:not(:disabled){background:#fff3b0;transform:translateY(-2px)}
+.opt .en{color:var(--muted)}
+.opt .k{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff;border:3px solid var(--ink);font:700 16px "Fredoka",sans-serif}
+.opt.ok{background:#b9f5c9}
+.opt.ok .k{background:var(--green)}
+.opt.ng{background:#ffc9d3}
+.opt.mid{background:#fff1a8}
+.opt.gone{opacity:.2}
+.opt:disabled{cursor:default}
+.expl{margin-top:14px;padding:12px 16px;border-radius:18px;background:#fff8d6;border:3px dashed var(--ink);display:none}
+.items{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:space-between;align-items:center}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.flash{position:fixed;inset:0;background:#ff3b5c44;pointer-events:none;z-index:50;animation:fl .4s forwards}
+@keyframes fl{to{opacity:0}}
+/* 對話框 / 結果 */
+.dlg{position:fixed;inset:0;background:#2b2d6e88;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.dlg.on{display:flex;animation:fade .2s}
+.dlg .box{width:min(580px,100%);max-height:90vh;overflow:auto;animation:pop-in .3s cubic-bezier(.2,1.4,.4,1)}
+.center{text-align:center}
+.big{font-size:clamp(32px,7vw,50px);color:#ff4f9a;line-height:1.2;
+  text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,5px 0 0 var(--ink),-5px 0 0 var(--ink),0 5px 0 var(--ink),0 -5px 0 var(--ink),4px 4px 0 var(--ink),-4px -4px 0 var(--ink),4px -4px 0 var(--ink),-4px 4px 0 var(--ink),0 9px 0 var(--ink)}
+.big .en{text-shadow:none;color:var(--blue);font-size:.42em;margin-top:8px}
+.rew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.rew div{background:#f3f8ff;border:3px solid var(--ink);border-radius:18px;padding:10px 6px;text-align:center;font:700 24px "Fredoka",sans-serif}
+.rew small{display:block;font:400 13px "Huninn",sans-serif;color:var(--muted)}
+.say{display:flex;gap:12px;align-items:flex-start;margin:12px 0;text-align:left}
+.say .f{font-size:44px;line-height:1}
+.say .f img{width:72px;display:block}
+.say p{margin:0;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:10px 14px;flex:1;position:relative}
+.acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.shop{display:grid;gap:10px;margin-top:12px}
+.shop .it{display:flex;align-items:center;gap:12px;background:#f3f8ff;border:3px solid var(--ink);border-radius:18px;padding:10px 12px}
+.shop .it .e{font-size:36px}
+.shop .it .d{flex:1}
+.shop .it .d small{display:block;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+th,td{padding:8px 6px;border-bottom:2px dashed #c9cdf0;text-align:left;vertical-align:middle}
+th{color:var(--blue);font-size:13px;font-weight:400}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:"Fredoka",sans-serif;font-weight:600}
+td img.mini{width:30px;height:30px;vertical-align:middle;border-radius:50%;background:#e6f6ff;border:2px solid var(--ink);margin-right:4px}
+tr.top1 td{color:#e2367f}
+.small{font-size:14px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink);border-radius:999px;padding:10px 22px;z-index:60;display:none;max-width:92vw;text-align:center}
+#cert{width:100%;height:auto;border-radius:16px;margin-top:10px;border:3px solid var(--ink)}
+#cine{position:fixed;inset:0;background:#bfe9ff;z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center}
+#cine.on{display:flex}
+#cine canvas{width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;display:block}
+#cineSub{position:absolute;left:50%;bottom:max(18px,calc((100vh - 56.25vw)/2 - 74px));transform:translateX(-50%);width:min(92vw,1100px);text-align:center;
+  font:600 clamp(15px,2.2vw,24px)/1.35 "Fredoka","Huninn",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 16px;display:none;box-shadow:0 4px 0 var(--ink)}
+#cineSkip{position:absolute;right:14px;top:14px;z-index:2}
+#cineCover{position:absolute;inset:0;background:#ffffffcc;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
+#cineCover .big{font-size:clamp(40px,9vw,72px)}
+/* 情境模組 */
+.scnhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px}
+.scnhead .tm{font:700 16px "Fredoka",sans-serif;background:var(--gold);color:var(--ink);padding:6px 12px;border-radius:999px;border:3px solid var(--ink)}
+.scnhead h2{font-size:clamp(20px,4vw,28px)}
+.prog{height:14px;border-radius:7px;background:#e8ebff;border:3px solid var(--ink);overflow:hidden;margin-top:10px;flex-basis:100%}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#3b9dff,#ff4f9a);transition:width .4s}
+.scnsel{display:inline-block;font-size:14px;background:#e6f6ff;border:3px solid var(--ink);color:var(--blue);border-radius:999px;padding:4px 14px;margin-bottom:10px}
+.scnsel .en,.selg .en,.srow .en{display:inline;font-size:.8em;margin-left:4px}
+#scnOpts{grid-template-columns:1fr}
+.gain{display:inline-block;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:0 10px;margin-left:6px;font-family:"Fredoka",sans-serif;font-weight:700}
+#tapBtn{width:100%;min-height:80px;font-size:28px;margin-top:12px;touch-action:manipulation;user-select:none}
+#miniRes{display:none;margin-top:12px;text-align:center;font-size:19px;line-height:1.6}
+.sres{display:grid;gap:12px;margin-top:10px}
+.srow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center}
+.sbar{width:auto;height:24px}.sbar i{transition:width 1.2s cubic-bezier(.2,.8,.2,1)!important}
+.srow b{text-align:right;font-family:"Fredoka",sans-serif}
+.max{display:inline-block;color:#ff2e5b;background:#fff36b;border:3px solid var(--ink);border-radius:999px;padding:0 8px;font:700 14px "Fredoka",sans-serif;transform:rotate(-6deg)}
+.selg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.selg div{background:#f3f8ff;border:3px solid var(--ink);border-radius:16px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.selg b{color:#ffb300;white-space:nowrap;text-shadow:0 1px 0 var(--ink)}
+@media(max-width:600px){.srow{grid-template-columns:6.5em minmax(0,1fr) 3.2em}}
+.scroll{overflow-x:auto}
+.admbar{display:grid;gap:10px}
+.admrow{display:flex;gap:10px;flex-wrap:wrap}.admrow input{flex:1;min-width:180px}
+.aqlist{display:grid;gap:10px;margin-top:8px}
+.aq{display:flex;gap:10px;align-items:center;background:#f3f8ff;border:3px solid var(--ink);border-radius:18px;padding:10px 12px;flex-wrap:wrap}
+.aq.off{opacity:.55}
+.ast{flex:none;background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-family:Fredoka,sans-serif;font-weight:600}
+.atx{flex:1;min-width:200px}.atx b{display:block;font-weight:400}.atx small{display:block;color:var(--muted)}.atx .aans{color:#1f8a4a}
+.abtn{display:flex;gap:6px}.abtn .chip{min-height:40px;padding:4px 10px}
+.qopt{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}
+.qopt input[type=radio]{width:26px;height:26px;min-height:0;accent-color:#33d17a}
+.k2{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff;border:2px solid var(--ink);font:700 15px Fredoka,sans-serif}
+textarea{width:100%;font:400 18px Huninn,"Noto Sans TC",sans-serif;padding:8px 12px;border-radius:16px;border:3px solid var(--ink);background:#f3f8ff;color:var(--ink);resize:vertical}
+.chk{display:flex;gap:8px;align-items:center}.chk input{width:24px;height:24px;min-height:0}
+.acard{background:#f3f8ff;border:3px solid var(--ink);border-radius:20px;padding:14px 16px;margin-bottom:14px}
+.acard a{color:var(--blue)}
+#sAdmin h3{margin:16px 0 6px;color:var(--blue)}
+@media(max-width:600px){.qopt{grid-template-columns:auto auto minmax(0,1fr)}.qopt input[id^=qOe]{grid-column:3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <button class="chip" data-lang="zh">中文</button>
+    <button class="chip" data-lang="en">English</button>
+    <button class="chip" data-lang="bi">雙語 Both</button>
+    <button class="chip" id="musBtn">🎵</button>
+    <button class="chip" id="sndBtn">🔊</button>
+  </div>
+
+  <!-- 標題 -->
+  <section class="screen on" id="sTitle">
+    <div class="logo">
+      <div class="t"><span>勇</span><span>闖</span><span>興</span><span>嘉</span><span>站</span></div>
+      <div class="s px">BRAVE QUEST: XINGJIA STATION</div>
+      <div class="tag" data-t="tag"></div><br>
+      <div class="slogan" style="margin-top:14px" data-t="slogan"></div>
+    </div>
+    <canvas id="titleArt" class="stage-art" width="840" height="420"></canvas>
+    <div class="box p notice" data-t="notice"></div>
+    <div class="menu">
+      <button class="btn" id="goStart" data-t="start"></button>
+      <button class="btn c" id="goContinue" style="display:none" data-t="cont"></button>
+      <button class="btn p" id="goBoard" data-t="board"></button>
+      <button class="btn c" id="goInfo" data-t="info"></button>
+      <button class="btn g" id="goIntro" data-t="intro"></button>
+    </div>
+    <p class="center" style="margin-top:22px"><button class="chip" id="goAdmin">🔐 管理者</button></p>
+  </section>
+
+  <!-- 登入 -->
+  <section class="screen" id="sLogin">
+    <div class="box c">
+      <h2 data-t="login"></h2>
+      <div class="row3">
+        <div><label data-t="grade"></label><select id="fGrade"></select></div>
+        <div><label data-t="class"></label><select id="fClass"></select></div>
+        <div><label data-t="seat"></label><select id="fSeat"></select></div>
+      </div>
+      <label data-t="name"></label>
+      <input id="fName" maxlength="12" autocomplete="off">
+      <label data-t="pickHero"></label>
+      <div class="heroes" id="heroes"></div>
+      <div class="acts">
+        <button class="btn g" data-go="sTitle" data-t="back"></button>
+        <button class="btn" id="doLogin" data-t="enter"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 地圖 -->
+  <section class="screen" id="sMap">
+    <div class="box hud" id="hud"></div>
+    <div class="map" id="map"></div>
+    <div class="mapbar">
+      <button class="btn" id="openScn" data-t="scn"></button>
+      <button class="btn c" id="openShop" data-t="shop"></button>
+      <button class="btn g" id="openInfo" data-t="info"></button>
+      <button class="btn p" id="openBoard2" data-t="board"></button>
+      <button class="btn g" id="openCert" data-t="cert" style="display:none"></button>
+      <button class="btn g" id="logout" data-t="logout"></button>
+    </div>
+    <p class="small center" id="syncInfo"></p>
+  </section>
+
+  <!-- 管理者後台 -->
+  <section class="screen" id="sAdmin">
+    <div class="box hud"><h2>🔐 管理者後台</h2><div class="grow"></div><button class="chip" id="admOut">登出 ✕</button></div>
+    <div class="top" style="justify-content:flex-start;margin-top:16px" id="admTabs">
+      <button class="chip on" data-tab="q">📚 題庫管理</button><button class="chip" data-tab="sync">🔄 匯入內建資料</button><button class="chip" data-tab="stat">📊 成績統計</button></div>
+    <div class="box c" id="admBody"></div>
+  </section>
+
+  <!-- 運動會情境 -->
+  <section class="screen" id="sScn">
+    <div class="box scnhead"><span class="tm" id="scnTime"></span><h2 id="scnTitle"></h2><div class="grow"></div><span class="small px" id="scnStep"></span>
+      <button class="chip" id="scnQuit">✕</button><div class="prog"><i id="scnProg"></i></div></div>
+    <div class="arena" style="border-color:var(--gold)"><canvas id="scnCv" width="960" height="420"></canvas></div>
+    <div class="box c qbox" id="scnStory">
+      <span class="scnsel" id="scnSel"></span>
+      <div class="q" id="scnText"></div>
+      <div class="opts" id="scnOpts"></div>
+      <div class="expl" id="scnFb"></div>
+      <div class="acts"><button class="btn" id="scnNext" style="display:none"></button></div>
+    </div>
+    <div class="box p qbox" id="miniUi" style="display:none">
+      <div id="miniInfo" style="font-weight:700;font-size:18px"></div>
+      <button class="btn" id="tapBtn"></button>
+      <div id="miniRes"></div>
+    </div>
+  </section>
+
+  <!-- 戰鬥 -->
+  <section class="screen" id="sBattle">
+    <div class="box hud" id="hud2"></div>
+    <div class="arena" id="arena">
+      <canvas id="monCv" width="960" height="420"></canvas>
+      <div class="mon-hud"><b id="monName"></b><div class="bar mon"><i id="monBar"></i></div><span class="lbl px" id="monHp"></span></div>
+      <div class="timer" id="timer"><span id="timerN">30</span></div>
+      <div class="combo" id="combo"></div>
+    </div>
+    <div class="box c qbox">
+      <div class="qhead"><span id="qNo"></span><span id="qStage"></span></div>
+      <div class="q" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="expl" id="expl"></div>
+      <div class="items">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn c" id="usePotion"></button>
+          <button class="btn p" id="useScroll"></button>
+        </div>
+        <button class="btn g" id="flee" data-t="flee"></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 對話框 -->
+<div id="cine"><canvas id="introCv" width="1920" height="1080"></canvas><div id="cineSub"></div>
+  <button class="chip" id="cineSkip">⏭ <span data-t="skip"></span></button>
+  <div id="cineCover"><div class="big">勇闖興嘉站</div><div class="px" style="color:#5ad8ff;font-size:clamp(10px,2.4vw,16px)">BRAVE QUEST: XINGJIA STATION</div>
+    <button class="btn" id="cinePlay" data-t="playIntro"></button><button class="btn g" id="cineNo" data-t="skipIntro"></button></div></div>
+<div class="dlg" id="dlg"><div class="box" id="dlgBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ================= 設定 ================= */
+const CONFIG={
+  GAS_URL:'https://script.google.com/macros/s/AKfycbziNOBjq4Y_LR_D5zBFwnztJPFgbI2q-QtT2beGfElwP98aaSGZUihzAKUwO5ZIxAT0/exec',  // Google Apps Script 網頁應用程式網址
+  QUESTION_TIME:30,     // 每題秒數（0 = 不限時）
+  EVENT_DATE:'115.12.12'
+};
+const API=new URLSearchParams(location.search).get('api')||CONFIG.GAS_URL;
+const LS=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return localStorage}catch(e){const m={};return{getItem:k=>m[k]??null,setItem:(k,v)=>m[k]=String(v),removeItem:k=>delete m[k]}}})();
+
+/* ================= 語言 ================= */
+let LANG=LS.getItem('bq_lang')||'bi';
+const UI={
+  tag:['🎮 創校34週年校慶運動會暨課程博覽會','🎮 34th Anniversary Sports Day & Curriculum Expo'],slogan:['🌱 三四起跑・淨零正好・綠動興嘉・活力出發','🌱 Off to a 34 Start · Net-Zero Is Just Right · Green Xingjia · Let\'s Go!'],info:['📅 活動資訊','📅 Event Info'],
+  notice:['⚠️ <b>系統通知</b>：惡蝓魔王出沒中！闖過五大關卡、集滿勇氣，用智慧與友善<b>感化</b>他吧！','⚠️ <b>SYSTEM ALERT</b>: The Slug King is on the loose! Clear five stages, power up, and use wisdom and kindness to <b>win him over</b>!'],
+  start:['⚔️ 開始冒險','⚔️ New Adventure'],cont:['▶ 繼續冒險','▶ Continue'],board:['🏆 排行榜','🏆 Leaderboard'],
+  login:['玩家登入','Player Login'],grade:['年級','Grade'],class:['班級','Class'],seat:['座號','Seat No.'],name:['姓名','Name'],
+  pickHero:['選擇你的職業','Choose your hero'],back:['返回','Back'],enter:['進入世界 ▶','Enter World ▶'],
+  shop:['🛒 道具商店','🛒 Item Shop'],cert:['📜 冒險證書','📜 Certificate'],logout:['登出','Log out'],flee:['🏃 撤退','🏃 Retreat'],
+  needName:['請輸入姓名並選擇職業！','Please enter your name and pick a hero!'],
+  locked:['這一關還沒解鎖，先完成前面的關卡！','This stage is locked. Clear the earlier stages first!'],
+  bossLocked:['要先通過五大關卡，才能挑戰惡蝓魔王！','Clear all five stages before facing the Slug King!'],
+  potion:['藥水','Potion'],scroll:['提示卷軸','Hint Scroll'],
+  win:['感化成功！','Purified!'],lose:['勇者倒下了…','You fainted…'],
+  retry:['再挑戰一次','Try Again'],toMap:['回到地圖','Back to Map'],
+  exp:['經驗值','EXP'],coins:['金幣','Coins'],score:['分數','Score'],
+  lvup:['升級了！','Level Up!'],
+  saving:['成績上傳中…','Saving…'],saved:['✅ 成績已記錄','✅ Score saved'],saveFail:['⚠️ 離線模式：成績暫存在本機','⚠️ Offline: score kept on this device'],
+  local:['（本機模式，尚未連接試算表）','(Local mode – no spreadsheet connected)'],
+  online:['☁️ 已連線：成績會寫入 Google 試算表','☁️ Online: scores go to Google Sheets'],
+  boardTitle:['🏆 勇者排行榜','🏆 Hall of Heroes'],rank:['名次','Rank'],player:['玩家','Player'],lv:['等級','Lv'],boss:['魔王','Boss'],
+  all:['全校','All'],noData:['還沒有紀錄，快去冒險吧！','No records yet. Go adventure!'],close:['關閉','Close'],
+  buy:['購買','Buy'],noMoney:['金幣不夠喔！','Not enough coins!'],bought:['購買成功！','Purchased!'],
+  fleeQ:['確定要撤退嗎？這一關的進度不會保留。','Retreat? Progress in this battle will be lost.'],yes:['確定','Yes'],no:['取消','Cancel'],
+  timeUp:['時間到！','Time\'s up!'],correct:['答對了！','Correct!'],wrong:['答錯了…','Not quite…'],
+  q:['第','Q'],theAns:['正確答案','Answer'],
+  ending:['🎉 你成功感化了惡蝓魔王！興嘉站恢復和平！','🎉 You won over the Slug King! Peace returns to Xingjia Station!'],
+  dl:['⬇ 下載證書','⬇ Download'],certFor:['恭喜完成冒險','Adventure Complete'],
+  heroes:['職業','Hero'],scn:['🏟️ 運動會情境模式','🏟️ Sports Day Story'],skip:['跳過','Skip'],playIntro:['▶ 播放開場動畫','▶ Play Intro'],skipIntro:['跳過動畫，直接開始','Skip intro'],intro:['🎬 開場動畫','🎬 Watch Intro'],logoutQ:['要登出嗎？進度會保存在這台裝置。','Log out? Progress stays on this device.']
+};
+const T=(zh,en)=>LANG==='zh'?zh:LANG==='en'?(en||zh):(en&&en!==zh?`${zh}<span class="en">${en}</span>`:zh);
+const TP=(zh,en)=>LANG==='en'?(en||zh):zh;            // 純文字（無 HTML）
+const U=k=>T(UI[k][0],UI[k][1]);
+const UP=k=>TP(UI[k][0],UI[k][1]);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ================= 資料 ================= */
+const HEROES=[
+  {id:'knight',a:'🦸',zh:'勇者',en:'Knight',dz:'生命 +30',de:'HP +30'},
+  {id:'mage',a:'🧙',zh:'魔法師',en:'Mage',dz:'感化力 ×1.25',de:'Power ×1.25'},
+  {id:'archer',a:'🧝',zh:'射手',en:'Archer',dz:'30% 爆擊 ×2',de:'30% Crit ×2'},
+  {id:'healer',a:'🧚',zh:'治療師',en:'Healer',dz:'藥水 +2、回復更多',de:'+2 Potions, heals more'}
+];
+const STAGES=[
+  {id:1,zh:'起跑草原',en:'Starting Meadow',ic:'🏃',tz:'運動知識',te:'Sports',x:12,y:80,mx:20,my:87,
+    mon:{zh:'懶洋洋史萊姆',en:'Sleepy Slime',c:'#7bd96a',c2:'#2f8f3a',eyes:'sleepy',hp:100,atk:15},
+    say:['好想睡……運動好麻煩……','So sleepy… exercise is too much work…'],thx:['原來動一動這麼舒服！謝謝你！','Moving feels great! Thank you!'],sky:['#5ec8ff','#d4f3ff'],ground:'#7ed957'},
+  {id:2,zh:'校園小鎮',en:'Campus Town',ic:'🏫',tz:'校園生活',te:'School Life',x:33,y:62,mx:72,my:78,
+    mon:{zh:'亂糟糟泥怪',en:'Messy Mud Blob',c:'#b0794a',c2:'#5a3a1e',eyes:'spiral',hp:110,atk:16},
+    say:['垃圾亂丟最好玩啦！','Littering is fun!'],thx:['把校園整理乾淨，大家都開心！','A clean school makes everyone happy!'],sky:['#ffb36b','#ffeccc'],ground:'#9be36a'},
+  {id:3,zh:'英語森林',en:'English Forest',ic:'🌲',tz:'英語挑戰',te:'English',x:58,y:76,mx:28,my:62,
+    mon:{zh:'字母幽靈',en:'Alphabet Ghost',c:'#e8e4ff',c2:'#8a7fd6',eyes:'normal',hp:120,atk:17,letters:true},
+    say:['ABC……我全都搞混了！','ABC… I mixed them all up!'],thx:['Thank you! 我會說英文了！','Thank you! Now I can speak English!'],sky:['#5fd68a','#dcffe6'],ground:'#43c25e'},
+  {id:4,zh:'數學山谷',en:'Math Valley',ic:'⛰️',tz:'數學計算',te:'Math',x:80,y:56,mx:74,my:44,
+    mon:{zh:'算錯小惡魔',en:'Oops Imp',c:'#ff6b6b',c2:'#a01c2c',eyes:'angry',hp:130,atk:18,horns:true},
+    say:['1+1=3！哈哈哈！','1+1=3! Ha ha ha!'],thx:['原來算對的感覺這麼棒！','Getting it right feels awesome!'],sky:['#b48cff','#ffd6ee'],ground:'#8fd36a'},
+  {id:5,zh:'健康城堡',en:'Health Castle',ic:'🏰',tz:'健康生活',te:'Health',x:62,y:34,mx:30,my:28,
+    mon:{zh:'熬夜毛球',en:'Stay-Up Fuzzball',c:'#a36bff',c2:'#4a1f9a',eyes:'tired',hp:140,atk:19,fuzzy:true},
+    say:['我要熬夜吃零食！','Snacks all night long!'],thx:['早睡早起精神好！謝謝！','Early to bed, full of energy! Thanks!'],sky:['#6f9bff','#d6e4ff'],ground:'#6cc46a'},
+  {id:6,zh:'惡蝓魔王城',en:'Slug King Castle',ic:'👑',tz:'勇氣與智慧',te:'Courage & Wisdom',x:84,y:22,mx:70,my:12,boss:true,
+    mon:{zh:'惡蝓魔王',en:'Slug King',c:'#7be05a',c2:'#6a2fb0',hp:240,atk:22},
+    say:['哼！沒有人懂我！我要讓運動會變得黏糊糊！','Hmph! Nobody understands me! I\'ll make Sports Day all slimy!'],
+    thx:['……謝謝你們的友善和勇氣。我也想一起參加運動會！','…Thank you for your kindness and courage. Can I join Sports Day too?'],sky:['#8a4ab0','#ffb0c8'],ground:'#9a5aa6'}
+];
+// 內建題庫：[關卡, 題目中, 題目英, [選項中×4], [選項英×4], 答案(0-3), 解說中, 解說英]
+const DEFAULT_Q=[
+[1,'大隊接力時，跑者之間交接的是什麼？','In a relay race, what do runners pass to each other?',['接力棒','飛盤','毽子','跳繩'],['Baton','Frisbee','Shuttlecock','Jump rope'],0,'接力棒要穩穩交到下一棒手中！','Pass the baton carefully to the next runner!'],
+[1,'賽跑時，什麼時候才可以起跑？','When can you start running in a race?',['聽到起跑信號時','看到朋友跑時','自己想跑就跑','觀眾拍手時'],['When the start signal sounds','When friends start','Whenever I want','When people clap'],0,'聽到信號才起跑，比賽才公平。','Waiting for the signal keeps it fair.'],
+[1,'運動前應該先做什麼？','What should you do before exercising?',['暖身運動','吃一頓大餐','睡午覺','喝汽水'],['Warm up','Eat a big meal','Take a nap','Drink soda'],0,'暖身可以預防受傷。','Warming up helps prevent injuries.'],
+[1,'拔河比賽想贏，最重要的是？','What matters most to win tug-of-war?',['大家同時一起出力','只靠一個人最用力','一直講話','鬆手休息'],['Everyone pulls together','One strong person','Keep talking','Let go and rest'],0,'團結一致力量大！','Teamwork makes us strong!'],
+[1,'跑步時不小心撞到別人，應該？','You bump into someone while running. You should…',['說對不起並關心對方','假裝沒看到','怪對方','跑得更快'],['Say sorry and check on them','Pretend nothing happened','Blame them','Run faster'],0,'有禮貌才是真勇者。','Real heroes are polite.'],
+[1,'比賽輸了，哪個是運動家精神？','Good sportsmanship after losing means…',['恭喜對手、下次再加油','生氣丟東西','說對手作弊','再也不參加'],['Congratulate the winner and try again','Throw things angrily','Say they cheated','Never join again'],0,'勝不驕、敗不餒！','Win with grace, lose with grace!'],
+[1,'運動後流了很多汗，最好補充什麼？','After sweating a lot, it\'s best to drink…',['白開水','可樂','珍珠奶茶','什麼都不喝'],['Water','Cola','Bubble tea','Nothing'],0,'白開水最健康！','Water is the healthiest choice!'],
+[1,'「跳遠」比的是什麼？','What does the long jump measure?',['跳得多遠','跳得多高','跑得多久','丟得多準'],['How far you jump','How high you jump','How long you run','How accurately you throw'],0,'跳遠比距離，跳高比高度。','Long jump = distance, high jump = height.'],
+[2,'在走廊上應該怎麼做？','In the hallway, you should…',['慢慢走','奔跑追逐','大聲尖叫','溜滑板'],['Walk slowly','Run and chase','Scream loudly','Skateboard'],0,'走廊慢慢走，安全第一。','Walk in the hallway. Safety first!'],
+[2,'過馬路時要走哪裡？','Where should you cross the street?',['斑馬線','任何地方','車子中間','翻越安全島'],['At the crosswalk','Anywhere','Between cars','Over the median'],0,'走斑馬線，看清左右來車。','Use the crosswalk and look both ways.'],
+[2,'吃完的垃圾要怎麼處理？','What should you do with your trash?',['分類後丟進垃圾桶','丟在地上','塞進抽屜','丟到窗外'],['Sort it into the bins','Drop it on the floor','Hide it in the desk','Throw it out the window'],0,'垃圾分類，愛護地球。','Sorting trash helps the Earth.'],
+[2,'想借同學的東西時，要？','When you want to borrow something, you should…',['先詢問，用完準時歸還','直接拿走','不用還','弄壞也沒關係'],['Ask first and return it on time','Just take it','Keep it','Breaking it is fine'],0,'有借有還，再借不難。','Return what you borrow.'],
+[2,'在教室遇到地震，第一步是？','During an earthquake in class, first…',['趴下、掩護、穩住','衝出教室','站到窗邊','去搭電梯'],['Drop, cover, hold on','Run outside','Stand by the window','Take the elevator'],0,'趴下、掩護、穩住，保護頭部。','Drop, cover, and hold on. Protect your head.'],
+[2,'看到同學被欺負，你可以？','If you see a classmate being bullied, you can…',['告訴老師或大人','一起嘲笑','拍影片','當作沒看到'],['Tell a teacher or adult','Laugh along','Film it','Ignore it'],0,'勇敢求助也是一種勇氣。','Asking for help takes courage too.'],
+[2,'在圖書館裡應該？','In the library, you should…',['保持安靜','大聲唱歌','吃零食','在書上畫畫'],['Keep quiet','Sing loudly','Eat snacks','Draw in books'],0,'安靜閱讀，不打擾別人。','Read quietly without disturbing others.'],
+[2,'早上在校門口遇到老師，可以說？','You see a teacher at the gate in the morning. You say…',['老師早安！','晚安！','再見！','不說話'],['Good morning!','Good night!','Goodbye!','Nothing'],0,'主動問好，大家心情好。','A friendly greeting brightens the day.'],
+[2,'校慶運動會在 12 月 12 日，開幕典禮幾點開始？','On Dec 12, what time does the opening ceremony start?',['上午 8:30','上午 10:00','下午 1:30','下午 3:20'],['8:30 am','10:00 am','1:30 pm','3:20 pm'],0,'8:30 開幕典禮，記得提早集合喔！','The opening ceremony is at 8:30. Line up early!'],
+[2,'今年校慶口號：「三四起跑、淨零正好、綠動興嘉、＿＿＿＿」','Complete this year\'s slogan: "Off to a 34 start, net-zero is just right, green Xingjia, ____!"',['活力出發','快樂回家','加油加油','勇往直前'],['let\'s go with energy','happy way home','go go go','charge ahead'],0,'三四起跑、淨零正好、綠動興嘉、活力出發！','Off to a 34 start, net-zero is just right, green Xingjia, let\'s go with energy!'],
+[2,'「淨零」是希望減少哪一種排放？','"Net-zero" aims to cut which kind of emissions?',['碳排放（溫室氣體）','上課時間','零用錢','運動時間'],['Carbon (greenhouse gas) emissions','Class time','Pocket money','Exercise time'],0,'減少溫室氣體，讓地球不再變熱。','Cutting greenhouse gases keeps the Earth from heating up.'],
+[2,'逛綠校園市集時，哪個做法最環保？','At the green campus market, which choice is most eco-friendly?',['自備購物袋和環保餐具','多拿幾個塑膠袋','每樣都用一次性餐具','買完就把包裝丟地上'],['Bring your own bag and utensils','Take extra plastic bags','Use disposable utensils for everything','Drop the packaging on the ground'],0,'自備環保用品，一起淨零減碳！','Bring your own reusables to help reach net-zero!'],
+[3,'「跑步」的英文是？','Which word means 跑步 (to run)?',['run','swim','sing','sleep'],[],0,'run = 跑步','run = 跑步'],
+[3,'「跳」的英文是？','Which word means 跳 (to jump)?',['jump','eat','read','cry'],[],0,'jump = 跳','jump = 跳'],
+[3,'「隊伍」的英文是？','Which word means 隊伍 (team)?',['team','tree','tea','ten'],[],0,'team = 隊伍','team = 隊伍'],
+[3,'「冠軍」的英文是？','Which word means 冠軍 (champion)?',['champion','chicken','chair','chocolate'],[],0,'champion = 冠軍','champion = 冠軍'],
+[3,'「勇氣」的英文是？','Which word means 勇氣 (courage)?',['courage','cookie','color','cloud'],[],0,'courage = 勇氣','courage = 勇氣'],
+[3,'哪一句英文是正確的？','Which sentence is correct?',['I can run fast.','I can runs fast.','I cans run fast.','I running fast.'],[],0,'can 後面接原形動詞。','Use the base verb after "can".'],
+[3,'幫同學「加油！」英文可以說？','How do you cheer 「加油！」 in English?',['Go, go, go!','Good night!','See you!','I\'m sorry!'],[],0,'Go, go, go! 幫隊友打氣！','Go, go, go! Cheer your team on!'],
+[3,'「第一名」的英文是？','Which phrase means 第一名?',['first place','last place','fast food','free time'],[],0,'first place = 第一名','first place = 第一名'],
+[3,'「球」的英文是？','Which word means 球 (ball)?',['ball','bell','bill','bowl'],[],0,'ball = 球','ball = 球'],
+[4,'大隊接力每班 8 人，3 個班共有幾人？','Each class has 8 relay runners. How many runners in 3 classes?',['24 人','11 人','21 人','32 人'],['24','11','21','32'],0,'8 × 3 = 24','8 × 3 = 24'],
+[4,'跑道一圈 200 公尺，跑 2 圈是幾公尺？','One lap is 200 m. How far are 2 laps?',['400 公尺','200 公尺','202 公尺','600 公尺'],['400 m','200 m','202 m','600 m'],0,'200 × 2 = 400','200 × 2 = 400'],
+[4,'開幕典禮 8:30 開始，中高年級大隊接力 13:30 開始，相隔幾小時？','The opening ceremony is at 8:30 and the relay is at 13:30. How many hours apart?',['5 小時','4 小時','6 小時','3 小時'],['5 hours','4 hours','6 hours','3 hours'],0,'13:30 − 8:30 = 5 小時','13:30 − 8:30 = 5 hours'],
+[4,'50 公尺賽跑，小明 9.8 秒，小華 10.2 秒，誰比較快？','50 m race: Ming 9.8 s, Hua 10.2 s. Who is faster?',['小明','小華','一樣快','無法判斷'],['Ming','Hua','Same speed','Can\'t tell'],0,'秒數越少越快！','Fewer seconds = faster!'],
+[4,'36 位同學平分成 4 隊，每隊幾人？','36 students split into 4 equal teams. How many per team?',['9 人','8 人','12 人','32 人'],['9','8','12','32'],0,'36 ÷ 4 = 9','36 ÷ 4 = 9'],
+[4,'紅隊 125 分、藍隊 98 分，相差幾分？','Red team 125, Blue team 98. What is the difference?',['27 分','37 分','23 分','223 分'],['27','37','23','223'],0,'125 − 98 = 27','125 − 98 = 27'],
+[4,'一箱水有 24 瓶，5 箱共有幾瓶？','A box holds 24 bottles. How many bottles in 5 boxes?',['120 瓶','100 瓶','29 瓶','140 瓶'],['120','100','29','140'],0,'24 × 5 = 120','24 × 5 = 120'],
+[4,'今年是創校 34 週年，再過 6 年是創校幾週年？','This is our 34th anniversary. Which anniversary comes 6 years later?',['40 週年','38 週年','30 週年','41 週年'],['40th','38th','30th','41st'],0,'34 + 6 = 40','34 + 6 = 40'],
+[5,'兒童每天建議至少活動多久？','How long should kids be active each day, at least?',['60 分鐘','5 分鐘','不用運動','10 秒鐘'],['60 minutes','5 minutes','No need','10 seconds'],0,'每天累積 60 分鐘身體活動！','Get 60 minutes of activity every day!'],
+[5,'哪一個是健康的點心？','Which one is a healthy snack?',['水果','炸雞','洋芋片','糖果'],['Fruit','Fried chicken','Chips','Candy'],0,'水果富含維生素。','Fruit is full of vitamins.'],
+[5,'大太陽下運動，要記得？','Exercising under strong sun, remember to…',['戴帽子、多喝水','穿厚外套','都不喝水','一直曬太陽'],['Wear a hat and drink water','Wear a thick coat','Drink no water','Stay in the sun all day'],0,'防曬補水，小心中暑。','Stay shaded and hydrated.'],
+[5,'跌倒擦傷了，應該先？','You scrape your knee. First you should…',['用清水沖洗並告訴大人','用手摸傷口','不理它','塗泥巴'],['Rinse with clean water and tell an adult','Touch the wound','Ignore it','Put mud on it'],0,'清水沖洗，再請大人協助。','Rinse it, then get help from an adult.'],
+[5,'小學生每天大約需要睡多久？','About how much sleep do school kids need each night?',['9～12 小時','3 小時','5 小時','不用睡'],['9–12 hours','3 hours','5 hours','None'],0,'睡飽才有精神上課和運動！','Good sleep gives you energy!'],
+[5,'吃飯前要先？','Before meals, you should…',['洗手','玩沙','摸小狗','打電動'],['Wash your hands','Play with sand','Pet a dog','Play games'],0,'濕、搓、沖、捧、擦，洗手五步驟。','Wash your hands well before eating.'],
+[5,'哪一個能讓骨骼更強壯？','What helps build strong bones?',['喝牛奶、多運動','喝汽水','熬夜','整天滑手機'],['Milk and exercise','Soda','Staying up late','Phone all day'],0,'鈣質加運動，骨骼棒棒！','Calcium plus exercise = strong bones!'],
+[5,'運動時覺得頭暈不舒服，應該？','You feel dizzy while exercising. You should…',['停下休息並告訴老師','繼續硬撐','跑得更快','躲起來'],['Stop, rest, and tell the teacher','Keep going','Run faster','Hide'],0,'身體不舒服要馬上說。','Speak up right away when you feel unwell.'],
+[6,'惡蝓魔王很生氣，怎樣能感化他？','The Slug King is angry. How can you calm him?',['用友善的話關心他','罵他','丟石頭','嘲笑他'],['Speak kindly to him','Yell at him','Throw rocks','Laugh at him'],0,'友善的話語最有力量。','Kind words are powerful.'],
+[6,'團隊合作最重要的是？','What does teamwork need most?',['互相幫助、彼此信任','只想自己贏','搶功勞','不聽別人說話'],['Helping and trusting each other','Only me winning','Taking all the credit','Not listening'],0,'信任讓團隊更強大。','Trust makes a team stronger.'],
+[6,'什麼是真正的勇氣？','What is real courage?',['害怕時仍願意嘗試','欺負別人','從來不害怕','不守規則'],['Trying even when scared','Bullying others','Never feeling fear','Breaking rules'],0,'勇氣不是不怕，而是怕了還願意試。','Courage is trying even when you\'re afraid.'],
+[6,'隊友比賽時跌倒了，你會？','A teammate falls during the race. You…',['扶他起來並為他加油','怪他害大家輸','笑他','不理他'],['Help them up and cheer','Blame them','Laugh','Ignore them'],0,'互相扶持才是好隊友。','Good teammates support each other.'],
+[6,'遇到難題時，聰明的做法是？','Facing a hard problem, the wise choice is…',['冷靜思考、請教別人','馬上放棄','亂發脾氣','抄別人的'],['Stay calm and ask for help','Give up','Throw a tantrum','Copy others'],0,'冷靜＋求助＝智慧。','Calm + asking = wisdom.'],
+[6,'答應別人的事一定做到，這叫做？','Always keeping your promises is called…',['守信用','說謊','偷懶','驕傲'],['Being trustworthy','Lying','Being lazy','Being proud'],0,'守信用的人大家都信任。','People trust those who keep promises.']
+].map(r=>({stage:r[0],qz:r[1],qe:r[2],oz:r[3],oe:r[4].length?r[4]:r[3],ans:r[5],ez:r[6],ee:r[7]}));
+let QBANK=DEFAULT_Q;
+
+/* ================= 存檔 ================= */
+let P=null;  // player
+const key=p=>`bq_save_${p.grade}-${p.cls}-${p.seat}-${p.name}`;
+function save(){if(P){LS.setItem(key(P),JSON.stringify(P));LS.setItem('bq_last',key(P))}}
+function newPlayer(grade,cls,seat,name,hero){
+  const p={grade,cls,seat,name,hero,lv:1,exp:0,coins:30,potions:2,scrolls:1,best:{},cleared:{},stars:{},plays:0};
+  if(hero==='healer')p.potions+=2;return p}
+const maxHp=()=>100+(P.lv-1)*10+(P.hero==='knight'?30:0);
+const totalScore=()=>Object.values(P.best).reduce((a,b)=>a+b,0);
+const classLabel=p=>`${p.grade}${String(p.cls).padStart(2,'0')}`;
+
+/* ================= 音效 ================= */
+let SND=LS.getItem('bq_snd')!=='0',AC=null;
+function beep(notes,type='square',d=.09,g=.06){if(!SND)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+  let t=AC.currentTime;for(const f of notes){const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.9}}catch(e){}}
+const sfx={ok:()=>beep([660,880,1320]),ng:()=>beep([220,160],'sawtooth',.18,.05),click:()=>beep([900],'square',.04,.03),
+  win:()=>beep([523,659,784,1047,784,1047],'square',.14),lose:()=>beep([392,330,262,196],'triangle',.25,.08),lv:()=>beep([784,988,1175,1568],'square',.1),heal:()=>beep([523,784,1047],'triangle',.12,.08)};
+
+/* ================= 工具 ================= */
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:0,behavior:'smooth'})}
+function toast(html,ms=2200){const t=$('toast');t.innerHTML=html;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms)}
+function dlg(html){$('dlgBox').innerHTML=html;$('dlg').classList.add('on')}
+function closeDlg(){$('dlg').classList.remove('on')}
+function ask(msg,onYes){dlg(`<p class="center" style="font-size:18px;font-weight:700">${msg}</p><div class="acts"><button class="btn g" id="aNo">${U('no')}</button><button class="btn" id="aYes">${U('yes')}</button></div>`);
+  $('aNo').onclick=closeDlg;$('aYes').onclick=()=>{closeDlg();onYes()}}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function applyLang(){document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=U(el.dataset.t));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+  $('sndBtn').textContent=SND?'🔊':'🔇';$('musBtn').textContent=MUSIC?'🎵':'🎵✕';$('musBtn').classList.toggle('on',MUSIC&&SND);document.documentElement.lang=LANG==='en'?'en':'zh-Hant';
+  renderHeroes();if(P){renderHud();if($('sMap').classList.contains('on'))renderMap()}if(B)renderQ(true);if(typeof SC!=='undefined'&&SC&&SC.phase==='story'&&SC.pick===null&&$('sScn').classList.contains('on'))scnScene()}
+
+/* ================= 雲端 ================= */
+async function api(params){const u=API+'?'+new URLSearchParams(params);const r=await fetch(u);return r.json()}
+async function post(data){const r=await fetch(API,{method:'POST',body:JSON.stringify(data)});return r.json()}
+async function loadQuestions(){
+  try{const c=JSON.parse(LS.getItem('bq_qcache')||'null');if(c&&c.length)QBANK=mergeQ(c)}catch(e){}
+  if(!API)return;
+  try{const d=await api({action:'questions'});if(d.ok){LS.setItem('bq_qcache',JSON.stringify(d.questions||[]));QBANK=d.questions&&d.questions.length?mergeQ(d.questions):DEFAULT_Q}}catch(e){}
+  try{const d=await api({action:'scenarios'});if(d.ok&&d.scenarios&&d.scenarios.length){LS.setItem('bq_scache',JSON.stringify(d.scenarios));applyScn(d.scenarios)}else if(d.ok){LS.removeItem('bq_scache');applyScn(SCN_BUILTIN)}}catch(e){}
+}
+function mergeQ(remote){const has=new Set(remote.map(q=>+q.stage));return [...remote.map(q=>({...q,stage:+q.stage,ans:+q.ans,oe:(q.oe||[]).map((v,i)=>v||q.oz[i])})),...DEFAULT_Q.filter(q=>!has.has(q.stage))]}
+function queueRecord(rec){const q=JSON.parse(LS.getItem('bq_pending')||'[]');q.push(rec);LS.setItem('bq_pending',JSON.stringify(q.slice(-50)))}
+async function flush(){if(!API)return false;const q=JSON.parse(LS.getItem('bq_pending')||'[]');if(!q.length)return true;
+  try{const d=await post({action:'record',records:q});if(d.ok){LS.setItem('bq_pending','[]');return true}}catch(e){}return false}
+
+/* ================= Q 版角色（原創） ================= */
+const CHIBI={
+  knight:{hair:'#ff7a45',hair2:'#e0482a',eye:'#e8322e',eye2:'#ff9a76',shirt:'#ff4f6d'},
+  mage:{hair:'#a07bff',hair2:'#6d45e0',eye:'#7b3cff',eye2:'#c9a8ff',shirt:'#8f6bff'},
+  archer:{hair:'#33d17a',hair2:'#1f9d57',eye:'#139a6b',eye2:'#7ee8b7',shirt:'#2fcf7f'},
+  healer:{hair:'#ff9ed2',hair2:'#ee5fa6',eye:'#ff3d9a',eye2:'#ffb3dc',shirt:'#ff8cc6'},
+  kidA:{hair:'#3b3f66',hair2:'#23264a',eye:'#5a3b26',eye2:'#a77a52',shirt:'#3fa9f5'},
+  kidB:{hair:'#a65a2e',hair2:'#7a3b1d',eye:'#6b3a1e',eye2:'#c48a5c',shirt:'#ffb142'},
+  kidC:{hair:'#1f1f2e',hair2:'#0e0e18',eye:'#3a2a1a',eye2:'#8a6a4a',shirt:'#ffd23f'}
+};
+const INK='#2b2d6e',SKIN='#ffe3cf',SKIN2='#ffc9ad';
+function drawChibi(c,x,y,s,kind,t,o={}){
+  const C=CHIBI[kind]||CHIBI.kidA,pose=o.pose||'stand',expr=o.expr||'smile';
+  let bob=0;
+  if(pose==='jump'||pose==='cheer')bob=-Math.abs(Math.sin(t*5+(o.ph||0)))*(pose==='jump'?60:22);
+  else if(pose==='run')bob=-Math.abs(Math.sin(t*12+(o.ph||0)))*16;
+  else bob=Math.sin(t*3+(o.ph||0))*4;
+  c.save();c.translate(x,y);c.scale(s*(o.flip?-1:1),s);
+  // 影子
+  c.fillStyle='rgba(43,45,110,.22)';c.beginPath();c.ellipse(0,0,78+bob*.4,16,0,0,7);c.fill();
+  c.translate(0,bob);c.lineJoin='round';c.lineCap='round';c.strokeStyle=INK;c.lineWidth=7;
+  const sw=pose==='run'?Math.sin(t*12+(o.ph||0)):0;
+  // 腿
+  [[-24,1],[24,-1]].forEach(([lx,d])=>{c.save();c.translate(lx,-100);c.rotate(sw*.55*d);
+    c.fillStyle=SKIN;c.beginPath();c.roundRect(-13,0,26,82,12);c.fill();c.stroke();
+    c.fillStyle='#ffffff';c.beginPath();c.roundRect(-14,52,28,22,6);c.fill();c.stroke();
+    c.fillStyle=INK;c.beginPath();c.ellipse(4,86,24,13,0,0,7);c.fill();c.restore()});
+  // 短褲
+  c.fillStyle='#3b4bb8';c.beginPath();c.roundRect(-52,-132,104,44,14);c.fill();c.stroke();
+  // 手臂
+  const arm=(side)=>{let a,b;
+    if(pose==='cheer'||pose==='jump'){a=side*138;b=-300+Math.sin(t*10+side)*10}
+    else if(pose==='run'){a=side*60+sw*side*-40;b=-140+sw*side*30}
+    else if(pose==='point'&&side>0){a=130;b=-215}
+    else{a=side*78;b=-130}
+    c.strokeStyle=INK;c.lineWidth=30;c.beginPath();c.moveTo(side*48,-192);c.lineTo(a,b);c.stroke();
+    c.strokeStyle=SKIN;c.lineWidth=17;c.stroke();
+    c.fillStyle=SKIN;c.strokeStyle=INK;c.lineWidth=7;c.beginPath();c.arc(a,b,15,0,7);c.fill();c.stroke()};
+  arm(-1);
+  // 上衣
+  c.fillStyle='#fff';c.beginPath();c.roundRect(-58,-215,116,96,26);c.fill();c.stroke();
+  c.fillStyle=C.shirt;c.fillRect(-55,-170,110,16);c.beginPath();c.moveTo(-26,-212);c.lineTo(0,-188);c.lineTo(26,-212);c.closePath();c.fill();
+  c.font='900 26px Fredoka,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=INK;c.fillText(o.num||'34',0,-140);
+  arm(1);
+  // 後髮
+  c.fillStyle=C.hair2;
+  if(kind==='healer'){[-1,1].forEach(d=>{c.save();c.translate(d*112,-300);c.rotate(d*.25+Math.sin(t*4)*.06*d);c.beginPath();c.ellipse(d*16,70,40,95,0,0,7);c.fill();c.stroke();c.restore()})}
+  if(kind==='archer'){c.save();c.translate(80,-350);c.rotate(.6+Math.sin(t*5)*.12);c.beginPath();c.ellipse(60,40,42,88,-.4,0,7);c.fill();c.stroke();c.restore()}
+  if(kind==='kidB'){c.beginPath();c.roundRect(-122,-360,244,150,60);c.fill();c.stroke()}
+  c.beginPath();c.arc(0,-312,116,Math.PI*.85,Math.PI*2.15);c.fill();
+  // 頭
+  c.fillStyle=SKIN;c.beginPath();c.arc(0,-305,108,0,7);c.fill();c.stroke();
+  // 腮紅
+  c.fillStyle='rgba(255,120,150,.45)';[-1,1].forEach(d=>{c.beginPath();c.ellipse(d*66,-252,22,13,0,0,7);c.fill()});
+  c.strokeStyle='rgba(255,90,130,.6)';c.lineWidth=3;[-1,1].forEach(d=>{for(let k=0;k<3;k++){c.beginPath();c.moveTo(d*66-12+k*10,-246);c.lineTo(d*66-6+k*10,-258);c.stroke()}});
+  c.strokeStyle=INK;c.lineWidth=7;
+  // 眼睛
+  [-1,1].forEach(d=>{const ex=d*42,ey=-288;
+    if(expr==='happy'){c.lineWidth=9;c.beginPath();c.arc(ex,ey+8,20,Math.PI*1.15,Math.PI*1.85);c.stroke();c.lineWidth=7;return}
+    const sc=expr==='wow'?.82:1;
+    const g=c.createLinearGradient(0,ey-34,0,ey+34);g.addColorStop(0,INK);g.addColorStop(.35,C.eye);g.addColorStop(1,C.eye2);
+    c.fillStyle='#fff';c.beginPath();c.ellipse(ex,ey,27,35,0,0,7);c.fill();
+    c.fillStyle=g;c.beginPath();c.ellipse(ex,ey+3,23*sc,31*sc,0,0,7);c.fill();
+    c.fillStyle=INK;c.beginPath();c.ellipse(ex,ey+4,10*sc,14*sc,0,0,7);c.fill();
+    c.fillStyle='#fff';c.beginPath();c.ellipse(ex-9,ey-11,9,11,-.4,0,7);c.fill();c.beginPath();c.arc(ex+9,ey+14,4.5,0,7);c.fill();
+    c.lineWidth=8;c.beginPath();c.ellipse(ex,ey,28,36,0,Math.PI*1.08,Math.PI*1.92);c.stroke();
+    c.beginPath();c.moveTo(ex+d*24,ey-26);c.lineTo(ex+d*36,ey-34);c.stroke();c.lineWidth=7;
+    if(expr==='brave'){c.lineWidth=8;c.beginPath();c.moveTo(ex-d*22,ey-58);c.lineTo(ex+d*20,ey-48);c.stroke();c.lineWidth=7}
+  });
+  // 嘴
+  if(expr==='wow'){c.fillStyle='#b8323f';c.beginPath();c.ellipse(0,-236,12,15,0,0,7);c.fill();c.stroke()}
+  else if(expr==='calm'){c.beginPath();c.arc(0,-250,14,.2*Math.PI,.8*Math.PI);c.stroke()}
+  else{c.fillStyle='#b8323f';c.beginPath();c.moveTo(-20,-246);c.quadraticCurveTo(0,-246,20,-246);c.quadraticCurveTo(18,-218,0,-216);c.quadraticCurveTo(-18,-218,-20,-246);c.closePath();c.fill();c.stroke();
+    c.fillStyle='#ff8fa3';c.beginPath();c.ellipse(0,-224,9,5,0,0,7);c.fill()}
+  // 瀏海
+  c.fillStyle=C.hair;c.beginPath();c.arc(0,-312,114,Math.PI*1.0,Math.PI*2.0);
+  const fr=kind==='kidB'?[[112,-300],[74,-345],[40,-332],[0,-352],[-40,-332],[-74,-345],[-112,-300]]:[[114,-292],[88,-350],[58,-334],[28,-362],[0,-338],[-30,-364],[-58,-336],[-88,-352],[-114,-292]];
+  fr.forEach(([px,py])=>c.lineTo(px,py));c.closePath();c.fill();c.stroke();
+  c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=6;c.beginPath();c.arc(-20,-345,62,Math.PI*1.15,Math.PI*1.45);c.stroke();c.strokeStyle=INK;c.lineWidth=7;
+  // 職業配件
+  if(kind==='knight'){c.fillStyle=C.hair;[[-70,-400,-40,-470,-10,-410],[-20,-414,20,-492,40,-416],[30,-410,80,-460,85,-388]].forEach(p=>{c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[2],p[3]);c.lineTo(p[4],p[5]);c.closePath();c.fill();c.stroke()});
+    c.fillStyle='#fff';c.beginPath();c.roundRect(-116,-372,232,30,12);c.fill();c.stroke();c.fillStyle='#ff3b5c';c.beginPath();c.arc(0,-357,11,0,7);c.fill();
+    c.fillStyle='#fff';c.save();c.translate(112,-358);c.rotate(Math.sin(t*6)*.2);c.beginPath();c.moveTo(0,-8);c.lineTo(46,-22);c.lineTo(40,4);c.closePath();c.fill();c.stroke();c.restore()}
+  if(kind==='mage'){c.save();c.translate(0,-400);c.rotate(-.12);c.fillStyle='#6d45e0';c.beginPath();c.ellipse(0,0,150,30,0,0,7);c.fill();c.stroke();
+    c.beginPath();c.moveTo(-82,-6);c.quadraticCurveTo(-30,-120,40,-190);c.quadraticCurveTo(10,-90,82,-6);c.closePath();c.fill();c.stroke();
+    c.fillStyle='#ffd23f';star(c,8,-60,22,10);c.fill();c.stroke();c.restore()}
+  if(kind==='archer'){c.fillStyle='#7ee87a';c.save();c.translate(-80,-390);c.rotate(-.5);c.beginPath();c.ellipse(0,0,16,34,0,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(0,-30);c.lineTo(0,30);c.stroke();c.restore()}
+  if(kind==='healer'){c.fillStyle='#ffd23f';star(c,-78,-392,24,11);c.fill();c.stroke();c.fillStyle='#fff';[-1,1].forEach(d=>{c.beginPath();c.arc(d*112,-318,13,0,7);c.fill();c.stroke()})}
+  if(kind==='kidC'){c.lineWidth=6;c.beginPath();c.arc(-42,-288,32,0,7);c.stroke();c.beginPath();c.arc(42,-288,32,0,7);c.stroke();c.beginPath();c.moveTo(-10,-290);c.lineTo(10,-290);c.stroke()}
+  if(o.sweat){c.fillStyle='#8fd8ff';c.beginPath();c.moveTo(118,-370);c.quadraticCurveTo(140,-330,128,-318);c.quadraticCurveTo(104,-318,110,-340);c.closePath();c.fill();c.stroke()}
+  c.restore();
+}
+function star(c,x,y,r1,r2,n=5){c.beginPath();for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,r=i%2?r2:r1;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.closePath()}
+
+function mCloud(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='#fff';[[0,18,70],[70,8,60],[-70,12,55],[30,-30,60],[-30,-20,50]].forEach(([a,b,r])=>{c.beginPath();c.arc(a,b,r,0,7);c.fill()});c.restore()}
+function mSpeed(c,cx,cy,t,col,r0,n){let seed=Math.floor(t*12)*9301+49297;const r=()=>(seed=(seed*9301+49297)%233280)/233280;c.fillStyle=col;
+  for(let i=0;i<n;i++){const a=r()*Math.PI*2,w=.006+r()*.014,r1=r0+r()*80;c.beginPath();c.moveTo(cx+Math.cos(a-w)*r1,cy+Math.sin(a-w)*r1);c.lineTo(cx+Math.cos(a)*1400,cy+Math.sin(a)*1400);c.lineTo(cx+Math.cos(a+w)*r1,cy+Math.sin(a+w)*r1);c.fill()}}
+function mBurst(c,x,y,r,col,n,rot){c.save();c.translate(x,y);c.rotate(rot||0);c.beginPath();for(let i=0;i<n*2;i++){const a=i*Math.PI/n,rr=i%2?r*.7:r;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.closePath();c.fillStyle=col;c.fill();c.strokeStyle=INK;c.lineWidth=5;c.lineJoin='round';c.stroke();c.restore()}
+function mTxt(c,s,x,y,sz,col,align='center'){c.save();c.font=`700 ${sz}px Fredoka,Huninn,"Noto Sans TC",sans-serif`;c.textAlign=align;c.textBaseline='middle';c.lineJoin='round';
+  c.strokeStyle=INK;c.lineWidth=sz*.24;c.strokeText(s,x,y+sz*.07);c.strokeText(s,x,y);c.strokeStyle='#fff';c.lineWidth=sz*.1;c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y);c.restore()}
+const HIMG={};
+function heroImg(kind,expr='smile'){const k=kind+expr;if(HIMG[k])return HIMG[k];const cv=document.createElement('canvas');cv.width=cv.height=300;const c=cv.getContext('2d');
+  if(kind==='mage')drawChibi(c,150,440,.72,kind,0,{expr});else drawChibi(c,150,450,.82,kind,0,{expr});return HIMG[k]=cv.toDataURL()}
+
+/* ================= 惡蝓魔王（原創 Q 版動漫魔王） ================= */
+function drawSlugKing(c,cx,cy,s,t,happy){
+  const INK2='#2b2d6e';
+  c.save();c.translate(cx,cy);c.scale(s,s);
+  const sq=1+Math.sin(t*4)*.035;c.scale(1/sq,sq);
+  c.lineJoin='round';c.lineCap='round';
+  // 影子
+  c.fillStyle='rgba(43,45,110,.22)';c.beginPath();c.ellipse(0,152,250,26,0,0,7);c.fill();
+  // 魔王氣場 / 感化光芒
+  if(!happy){c.save();c.globalAlpha=.55;for(let k=0;k<2;k++){c.fillStyle=k?'#c86bff':'#7b2cff';c.beginPath();
+      const R=k?250:290;for(let i=0;i<=40;i++){const a=Math.PI+i/40*Math.PI,fl=Math.sin(i*1.9+t*9+k)*28+(i%2?0:36);
+        c.lineTo(Math.cos(a)*(R+fl),Math.sin(a)*(R+fl)*1.05-20)}c.lineTo(R,150);c.lineTo(-R,150);c.closePath();c.fill()}c.restore()}
+  else{c.save();c.globalAlpha=.5;c.fillStyle='#fff6a8';for(let i=0;i<12;i++){c.save();c.rotate(i*Math.PI/6+t*.4);c.beginPath();c.moveTo(0,-40);c.lineTo(-26,-330);c.lineTo(26,-330);c.closePath();c.fill();c.restore()}c.restore()}
+  // 披風
+  const fl=Math.sin(t*3)*14;
+  c.fillStyle='#e8344e';c.strokeStyle=INK2;c.lineWidth=9;
+  c.beginPath();c.moveTo(-120,-80);c.quadraticCurveTo(-270,40,-300+fl,148);c.lineTo(300-fl,148);c.quadraticCurveTo(270,40,120,-80);c.closePath();c.fill();c.stroke();
+  c.fillStyle='#5b2a9e';
+  c.beginPath();c.moveTo(-110,-70);c.quadraticCurveTo(-210,40,-238+fl,140);c.quadraticCurveTo(-200,120,-170+fl*.5,146);c.quadraticCurveTo(-150,60,-100,-40);c.closePath();c.fill();
+  c.beginPath();c.moveTo(110,-70);c.quadraticCurveTo(210,40,238-fl,140);c.quadraticCurveTo(200,120,170-fl*.5,146);c.quadraticCurveTo(150,60,100,-40);c.closePath();c.fill();
+  // 魔王高領
+  [-1,1].forEach(d=>{c.fillStyle='#5b2a9e';c.beginPath();c.moveTo(d*60,-150);c.quadraticCurveTo(d*170,-170,d*235,-275+fl*.3);c.quadraticCurveTo(d*215,-170,d*250,-90);c.quadraticCurveTo(d*200,-60,d*120,-40);c.closePath();c.fill();c.stroke();
+    c.fillStyle='#e8344e';c.beginPath();c.moveTo(d*80,-140);c.quadraticCurveTo(d*165,-160,d*212,-238+fl*.3);c.quadraticCurveTo(d*198,-160,d*222,-100);c.quadraticCurveTo(d*185,-80,d*120,-62);c.closePath();c.fill()});
+  // 尾巴
+  c.fillStyle='#6fdc5a';c.beginPath();c.moveTo(150,100);c.quadraticCurveTo(250,110+Math.sin(t*4)*6,300,138);c.quadraticCurveTo(250,152,150,150);c.closePath();c.fill();c.stroke();
+  // 身體
+  const g=c.createLinearGradient(0,-230,0,150);g.addColorStop(0,'#d4ff96');g.addColorStop(.55,'#78e05e');g.addColorStop(1,'#3fb84a');
+  c.fillStyle=g;c.beginPath();
+  c.moveTo(-205,150);c.bezierCurveTo(-235,60,-190,-20,-150,-70);c.bezierCurveTo(-150,-210,-80,-235,0,-235);
+  c.bezierCurveTo(80,-235,150,-210,150,-70);c.bezierCurveTo(190,-20,235,60,205,150);c.closePath();c.fill();c.stroke();
+  // 黏液滴與斑點
+  c.fillStyle='#78e05e';[[-190,128,16],[188,130,14]].forEach(([x,y,r])=>{c.beginPath();c.ellipse(x,y+14,r*.8,r*1.2,0,0,7);c.fill();c.stroke()});
+  c.fillStyle='rgba(91,42,158,.35)';[[-150,60,18],[-120,105,12],[150,70,16],[125,112,10]].forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()});
+  c.fillStyle='#ecffd2';c.beginPath();c.ellipse(0,80,110,62,0,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=12;c.beginPath();c.arc(-40,-120,95,Math.PI*1.1,Math.PI*1.45);c.stroke();c.strokeStyle=INK2;c.lineWidth=9;
+  // 觸角
+  const sw=Math.sin(t*3)*12;
+  [[-1,-60],[1,60]].forEach(([d,x0])=>{c.strokeStyle=INK2;c.lineWidth=26;c.beginPath();c.moveTo(x0,-220);c.quadraticCurveTo(x0+d*30,-280,x0+d*48+d*sw*.5,-318);c.stroke();
+    c.strokeStyle='#8be86a';c.lineWidth=12;c.stroke();
+    c.fillStyle=happy?'#ffd1ec':'#fff36b';c.strokeStyle=INK2;c.lineWidth=7;c.beginPath();c.arc(x0+d*48+d*sw*.5,-322,20,0,7);c.fill();c.stroke()});
+  // 小惡魔角
+  c.fillStyle='#fff3d6';[-1,1].forEach(d=>{c.beginPath();c.moveTo(d*95,-200);c.quadraticCurveTo(d*150,-230,d*150,-290);c.quadraticCurveTo(d*128,-232,d*70,-222);c.closePath();c.fill();c.stroke()});
+  // 皇冠
+  c.save();c.translate(0,-232);c.rotate(-.08+Math.sin(t*2)*.03);c.fillStyle='#ffd23f';c.beginPath();
+  c.moveTo(-52,16);c.lineTo(-58,-38);c.lineTo(-28,-12);c.lineTo(0,-54);c.lineTo(28,-12);c.lineTo(58,-38);c.lineTo(52,16);c.closePath();c.fill();c.stroke();
+  c.fillStyle=happy?'#ff7fc0':'#ff3b5c';c.beginPath();c.arc(0,-2,10,0,7);c.fill();c.fillStyle='#3fb6ff';c.beginPath();c.arc(-32,4,6,0,7);c.arc(32,4,6,0,7);c.fill();c.restore();
+  // 臉
+  c.fillStyle='rgba(255,150,190,.9)';c.beginPath();c.ellipse(-92,-55,26,15,0,0,7);c.ellipse(92,-55,26,15,0,0,7);c.fill();
+  [-1,1].forEach(d=>{const ex=d*52,ey=-110;
+    if(happy){c.lineWidth=11;c.beginPath();c.arc(ex,ey+8,24,Math.PI*1.15,Math.PI*1.85);c.stroke();c.lineWidth=9;
+      c.fillStyle='#fff36b';star(c,ex+d*40,ey-34,12,5,4);c.fill();return}
+    // 吊眼（魔王眼）
+    c.fillStyle='#fff';c.beginPath();c.moveTo(ex-d*36,ey-14);c.quadraticCurveTo(ex,ey-44,ex+d*34,ey-34);c.quadraticCurveTo(ex+d*44,ey+20,ex,ey+38);c.quadraticCurveTo(ex-d*40,ey+30,ex-d*36,ey-14);c.closePath();c.fill();
+    const gg=c.createLinearGradient(0,ey-30,0,ey+34);gg.addColorStop(0,'#4a0a2a');gg.addColorStop(.45,'#e8203c');gg.addColorStop(1,'#ff9a6a');
+    c.fillStyle=gg;c.beginPath();c.ellipse(ex+d*4,ey+4,22,29,0,0,7);c.fill();
+    c.fillStyle=INK2;c.beginPath();c.ellipse(ex+d*4,ey+6,6,15,0,0,7);c.fill();
+    c.fillStyle='#fff';c.beginPath();c.ellipse(ex-8+d*4,ey-8,8,10,-.4,0,7);c.fill();c.beginPath();c.arc(ex+10+d*4,ey+16,4,0,7);c.fill();
+    c.lineWidth=10;c.beginPath();c.moveTo(ex-d*38,ey-12);c.quadraticCurveTo(ex,ey-46,ex+d*36,ey-36);c.stroke();
+    c.beginPath();c.moveTo(ex-d*44,ey-58);c.lineTo(ex+d*30,ey-40);c.stroke();c.lineWidth=9});
+  c.fillStyle=INK2;
+  if(happy){c.beginPath();c.moveTo(-34,-48);c.quadraticCurveTo(0,-48,34,-48);c.quadraticCurveTo(30,-8,0,-6);c.quadraticCurveTo(-30,-8,-34,-48);c.closePath();c.fill();
+    c.fillStyle='#ff8fa3';c.beginPath();c.ellipse(0,-16,15,8,0,0,7);c.fill()}
+  else{c.beginPath();c.moveTo(-40,-44);c.quadraticCurveTo(0,-20,40,-50);c.quadraticCurveTo(10,-36,-40,-44);c.fill();c.lineWidth=8;c.beginPath();c.moveTo(-40,-44);c.quadraticCurveTo(0,-14,40,-50);c.stroke();
+    c.fillStyle='#fff';c.beginPath();c.moveTo(18,-38);c.lineTo(32,-42);c.lineTo(26,-22);c.closePath();c.fill();c.stroke()}
+  // 手與權杖
+  c.lineWidth=9;
+  const armY=happy?-150+Math.sin(t*8)*10:-10;
+  c.fillStyle='#78e05e';c.beginPath();c.ellipse(-165,happy?armY:20,30,24,happy?-.6:.4,0,7);c.fill();c.stroke();
+  c.save();c.translate(170,happy?armY:-10);c.rotate(happy?.3+Math.sin(t*8)*.15:-.25+Math.sin(t*2)*.05);
+  c.strokeStyle=INK2;c.lineWidth=20;c.beginPath();c.moveTo(0,90);c.lineTo(0,-150);c.stroke();c.strokeStyle='#a87a3a';c.lineWidth=9;c.stroke();
+  c.fillStyle='#ffd23f';c.strokeStyle=INK2;c.lineWidth=7;c.beginPath();c.arc(0,-150,30,0,7);c.fill();c.stroke();
+  c.fillStyle=happy?'#ff4f9a':'#8a3cff';
+  if(happy){c.beginPath();c.moveTo(0,-136);c.bezierCurveTo(-28,-150,-14,-178,0,-162);c.bezierCurveTo(14,-178,28,-150,0,-136);c.fill()}
+  else{star(c,0,-150,20,9);c.fill()}
+  c.fillStyle='#78e05e';c.beginPath();c.ellipse(0,0,30,24,0,0,7);c.fill();c.stroke();c.restore();
+  c.restore();
+}
+
+/* ================= 怪物繪製 ================= */
+function drawBlob(c,cx,cy,s,m,t,happy){
+  c.save();c.translate(cx,cy);c.scale(s,s);const sq=1+Math.sin(t*4)*.05;c.scale(1/sq,sq);
+  c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(0,120,150,22,0,0,7);c.fill();
+  if(m.letters){c.font='900 34px Fredoka,sans-serif';c.fillStyle='#ffffffaa';'ABCXYZ'.split('').forEach((ch,i)=>{const a=t*1.2+i*1.05;c.fillText(ch,Math.cos(a)*190-14,Math.sin(a)*70-40)})}
+  const g=c.createRadialGradient(-40,-60,10,0,0,170);g.addColorStop(0,'#fff');g.addColorStop(.25,m.c);g.addColorStop(1,m.c2);
+  c.fillStyle=g;c.strokeStyle=INK;c.lineWidth=8;c.beginPath();
+  if(m.letters){c.moveTo(-120,110);c.bezierCurveTo(-150,-60,-90,-150,0,-150);c.bezierCurveTo(90,-150,150,-60,120,110);
+    for(let i=0;i<5;i++){c.quadraticCurveTo(120-i*48-24,(i%2?90:140)+Math.sin(t*5+i)*8,120-(i+1)*48,110)}}
+  else{const n=24;for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,rx=150,ry=a>0&&a<Math.PI?120:135;
+    const w=m.fuzzy?Math.sin(a*14+t*6)*8:Math.sin(a*3+t*2)*5;const x=Math.cos(a)*(rx+w),y=Math.sin(a)*(ry+w)+(a>0&&a<Math.PI?0:-10);i?c.lineTo(x,y):c.moveTo(x,y)}}
+  c.closePath();c.fill();c.stroke();
+  if(m.horns&&!happy){c.fillStyle='#ffd23f';[[-70,-130,-100,-200],[70,-130,100,-200]].forEach(([x,y,x2,y2])=>{c.beginPath();c.moveTo(x-20,y+10);c.lineTo(x2,y2);c.lineTo(x+22,y);c.closePath();c.fill();c.stroke()})}
+  if(happy){c.fillStyle='#ffd23f';c.font='60px serif';c.fillText('😇',-30,-150)}
+  // 眼睛
+  [-55,55].forEach((ex,i)=>{const ey=-30;c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=6;c.beginPath();c.ellipse(ex,ey,30,34,0,0,7);c.fill();c.stroke();
+    c.fillStyle=INK;
+    if(happy){c.lineWidth=8;c.beginPath();c.arc(ex,ey+8,16,Math.PI*1.1,Math.PI*1.9);c.stroke()}
+    else if(m.eyes==='sleepy'||m.eyes==='tired'){c.fillRect(ex-30,ey-34,60,m.eyes==='sleepy'?38:30);c.beginPath();c.arc(ex,ey+10,10,0,7);c.fill()}
+    else if(m.eyes==='spiral'){c.lineWidth=4;c.beginPath();for(let k=0;k<30;k++){const a=k*.5+t*4,r=k*.8;c.lineTo(ex+Math.cos(a)*r,ey+Math.sin(a)*r)}c.stroke()}
+    else{c.beginPath();c.arc(ex+(i?-6:6),ey+6,13,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(ex+(i?-10:2),ey,4,0,7);c.fill()}
+    if(m.eyes==='angry'&&!happy){c.lineWidth=9;c.beginPath();i?(c.moveTo(ex+34,ey-46),c.lineTo(ex-24,ey-26)):(c.moveTo(ex-34,ey-46),c.lineTo(ex+24,ey-26));c.stroke()}
+    if(m.eyes==='tired'&&!happy){c.strokeStyle='#4a1f9a';c.lineWidth=4;c.beginPath();c.arc(ex,ey+40,18,.2,Math.PI-.2);c.stroke()}
+  });
+  if(!happy){c.fillStyle='rgba(255,120,160,.5)';c.beginPath();c.ellipse(-98,22,22,13,0,0,7);c.ellipse(98,22,22,13,0,0,7);c.fill()}
+  // 嘴
+  c.strokeStyle=INK;c.fillStyle=INK;c.lineWidth=7;c.beginPath();
+  if(happy){c.arc(0,30,36,.15*Math.PI,.85*Math.PI);c.fill();c.fillStyle='#ff7aa8';c.beginPath();c.ellipse(-95,20,20,12,0,0,7);c.ellipse(95,20,20,12,0,0,7);c.fill()}
+  else if(m.eyes==='sleepy'){c.ellipse(0,45,14,10+Math.sin(t*2)*6,0,0,7);c.fill();c.font='900 36px sans-serif';c.fillText('z',120,-90-((t*30)%40));c.fillText('Z',150,-130-((t*30)%40))}
+  else if(m.eyes==='angry'){c.moveTo(-40,50);c.lineTo(-20,35);c.lineTo(0,50);c.lineTo(20,35);c.lineTo(40,50);c.stroke()}
+  else{c.moveTo(-36,45);c.quadraticCurveTo(0,30,36,45);c.stroke()}
+  c.restore();
+}
+function drawSlug(c,cx,cy,s,t,happy){drawSlugKing(c,cx,cy,s,t,happy)}
+// 標題動畫
+(function titleLoop(){const cv=$('titleArt'),c=cv.getContext('2d');function f(ts){const t=ts/1000;c.clearRect(0,0,840,420);
+  c.fillStyle='#8be26a';c.beginPath();c.ellipse(420,500,560,190,0,0,7);c.fill();c.strokeStyle=INK;c.lineWidth=6;c.stroke();
+  c.strokeStyle='#ff8a65';c.lineWidth=30;c.beginPath();c.ellipse(420,540,500,170,0,Math.PI*1.06,Math.PI*1.94);c.stroke();
+  c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.ellipse(420,540,500,170,0,Math.PI*1.06,Math.PI*1.94);c.stroke();
+  drawSlug(c,600,300+Math.sin(t*3)*6,.44,t,false);
+  drawChibi(c,140,405,.5,'knight',t,{pose:'point',expr:'brave'});
+  drawChibi(c,300,415,.44,'healer',t,{pose:'cheer',expr:'happy',ph:1});
+  mBurst(c,430,110,54,'#fff36b',12,t*.5);mTxt(c,'VS',430,112,46,'#ff2e5b');
+  if($('sTitle').classList.contains('on'))requestAnimationFrame(f);else cv._stop=true}
+  cv._start=()=>{if(cv._stop){cv._stop=false;requestAnimationFrame(f)}};requestAnimationFrame(f)})();
+
+/* ================= 登入 ================= */
+let pickHero=null;
+function renderHeroes(){$('heroes').innerHTML=HEROES.map(h=>`<button class="hero${pickHero===h.id?' on':''}" data-h="${h.id}"><div class="a"><img src="${heroImg(h.id)}" alt=""></div><b>${T(h.zh,h.en)}</b><small>${T(h.dz,h.de)}</small></button>`).join('')}
+$('heroes').onclick=e=>{const b=e.target.closest('.hero');if(!b)return;pickHero=b.dataset.h;sfx.click();renderHeroes()};
+function fillSel(id,n,start=1){$(id).innerHTML=Array.from({length:n},(_,i)=>`<option>${i+start}</option>`).join('')}
+fillSel('fGrade',6);fillSel('fClass',10);fillSel('fSeat',35);
+$('doLogin').onclick=()=>{const name=$('fName').value.trim();if(!name||!pickHero){toast(U('needName'));sfx.ng();return}
+  const g=+$('fGrade').value,c=+$('fClass').value,s=+$('fSeat').value;
+  const ex=LS.getItem(key({grade:g,cls:c,seat:s,name}));
+  P=ex?JSON.parse(ex):newPlayer(g,c,s,name,pickHero);if(ex&&P.hero!==pickHero){P.hero=pickHero}
+  save();sfx.win();enterMap()};
+
+/* ================= 地圖 ================= */
+function hudHtml(){const h=HEROES.find(x=>x.id===P.hero),need=P.lv*100;
+  return `<div class="av"><img src="${heroImg(h.id,B&&B.hp<maxHp()*.35?'wow':'smile')}" alt=""></div><div class="nm">${esc(P.name)}<small>${classLabel(P)} · ${T(h.zh,h.en)}</small></div><div class="grow"></div>
+  <div class="stat"><span class="lbl px">LV</span>${P.lv}</div>
+  <div class="stat"><span class="lbl px">HP</span><div class="bar hp"><i style="width:${(B?B.hp:maxHp())/maxHp()*100}%"></i></div><small>${B?B.hp:maxHp()}/${maxHp()}</small></div>
+  <div class="stat"><span class="lbl px">EXP</span><div class="bar xp"><i style="width:${P.exp/need*100}%"></i></div></div>
+  <div class="stat">🪙 ${P.coins}</div><div class="stat">🧪 ${P.potions}</div><div class="stat">📜 ${P.scrolls}</div>`}
+function renderHud(){$('hud').innerHTML=hudHtml();$('hud2').innerHTML=hudHtml()}
+const isOpen=s=>s.id===1||(s.boss?STAGES.slice(0,5).every(x=>P.cleared[x.id]):P.cleared[s.id-1]);
+function renderMap(){const mob=matchMedia('(max-width:600px)').matches;
+  const pos=s=>mob?[s.mx,s.my]:[s.x,s.y];
+  const pts=STAGES.map(s=>pos(s).join(',')).join(' ');
+  const next=STAGES.find(s=>isOpen(s)&&!P.cleared[s.id])||STAGES[5];
+  const deco=mob?[['🌳',8,48],['🏟️',88,62],['🌲',12,30],['🎈',90,30],['🏁',8,98]]:[['🌳',4,55],['🏟️',46,92],['🌲',30,88],['🎈',94,40],['☁️',20,12],['☁️',48,8],['🏁',4,92]];
+  $('map').innerHTML=`<svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#2b2d6e" stroke-width="3.4" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:16px"/><polyline points="${pts}" fill="none" stroke="#ffffff" stroke-dasharray="2 2" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:6px"/></svg>`+
+  deco.map(([e,x,y])=>`<span class="deco" style="left:${x}%;top:${y}%">${e}</span>`).join('')+
+  STAGES.map(s=>{const [x,y]=pos(s),open=isOpen(s),st=P.stars[s.id]||0;
+    return `<button class="node${open?'':' lock'}${s.boss?' boss':''}${s===next&&!P.cleared[s.id]?' next':''}" style="left:${x}%;top:${y}%" data-s="${s.id}">
+    <div class="stars">${P.cleared[s.id]?'★'.repeat(st)+'☆'.repeat(3-st):''}</div><div class="ic">${open?s.ic:'🔒'}</div><div class="nm">${T(s.zh,s.en)}</div></button>`}).join('')+
+  `<div class="me" style="left:${pos(next)[0]}%;top:${pos(next)[1]}%"><img src="${heroImg(P.hero,'happy')}" alt=""></div>`;
+  $('openCert').style.display=P.cleared[6]?'':'none';
+  $('syncInfo').innerHTML=API?U('online'):U('local');
+}
+$('map').onclick=e=>{const b=e.target.closest('.node');if(!b)return;const s=STAGES.find(x=>x.id==b.dataset.s);
+  if(!isOpen(s)){toast(s.boss?U('bossLocked'):U('locked'));sfx.ng();return}sfx.click();stageIntro(s)};
+function enterMap(){B=null;renderHud();renderMap();show('sMap');flush();bgMusic()}
+addEventListener('resize',()=>{if(P&&$('sMap').classList.contains('on'))renderMap()});
+function stageIntro(s){const m=s.mon;
+  dlg(`<div class="center"><div class="small">${T('關卡 '+s.id,'Stage '+s.id)} · ${T(s.tz,s.te)}</div><h2 style="margin:6px 0 10px;font-size:30px">${s.ic} ${T(s.zh,s.en)}</h2></div>
+  <div class="say"><div class="f">${s.boss?'👑':'👾'}</div><p><b>${T(m.zh,m.en)}</b><br>${T(s.say[0],s.say[1])}</p></div>
+  <p class="small center">${T(`答對題目就能降低牠的怒氣值，怒氣歸零就感化成功！答錯會失去 ${m.atk} HP。`,`Answer correctly to lower its Grumpy meter. Reach zero to purify it! Wrong answers cost ${m.atk} HP.`)}</p>
+  <div class="acts"><button class="btn g" id="iNo">${U('back')}</button><button class="btn p" id="iGo">${T('⚔️ 出發！','⚔️ Go!')}</button></div>`);
+  $('iNo').onclick=closeDlg;$('iGo').onclick=()=>{closeDlg();startBattle(s)}}
+
+/* ================= 商店 ================= */
+$('openShop').onclick=()=>{sfx.click();renderShop()};
+function renderShop(){dlg(`<h2>${U('shop')}</h2><p class="small">🪙 ${P.coins}</p><div class="shop">
+  <div class="it"><div class="e">🧪</div><div class="d"><b>${U('potion')}</b><small>${T('戰鬥中回復 HP','Restores HP in battle')}</small></div><button class="btn c" data-buy="potion">🪙30</button></div>
+  <div class="it"><div class="e">📜</div><div class="d"><b>${U('scroll')}</b><small>${T('刪去兩個錯誤選項','Removes two wrong answers')}</small></div><button class="btn p" data-buy="scroll">🪙20</button></div>
+  </div><div class="acts"><button class="btn g" id="sClose">${U('close')}</button></div>`);
+  $('sClose').onclick=closeDlg;
+  $('dlgBox').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const it=b.dataset.buy,cost=it==='potion'?30:20;
+    if(P.coins<cost){toast(U('noMoney'));sfx.ng();return}P.coins-=cost;it==='potion'?P.potions++:P.scrolls++;save();sfx.heal();toast(U('bought'));renderHud();renderShop()})}
+
+/* ================= 戰鬥 ================= */
+let B=null,raf=0,tick=0;
+function startBattle(s){
+  const pool=s.boss?[...shuffle(QBANK.filter(q=>q.stage===6)),...shuffle(QBANK.filter(q=>q.stage!==6))]:shuffle(QBANK.filter(q=>q.stage===s.id));
+  B={s,m:s.mon,mhp:s.mon.hp,hp:maxHp(),pool:pool.length?pool:shuffle(QBANK),qi:0,combo:0,maxCombo:0,correct:0,wrong:0,taken:0,score:0,lock:false,shake:0,happy:false,anim:0,removed:[]};
+  P.plays++;save();renderHud();show('sBattle');bgMusic();nextQ();cancelAnimationFrame(raf);raf=requestAnimationFrame(drawArena)}
+function drawArena(ts){if(!B){return}const cv=$('monCv'),c=cv.getContext('2d'),t=ts/1000,s=B.s,now=performance.now();
+  const g=c.createLinearGradient(0,0,0,420);g.addColorStop(0,s.sky[0]);g.addColorStop(.62,s.sky[1]);g.addColorStop(.62,s.ground);g.addColorStop(1,s.ground);c.fillStyle=g;c.fillRect(0,0,960,420);
+  for(let i=0;i<4;i++){mCloud(c,((i*300+t*14)%1320)-180,46+(i%2)*46,.42)}
+  c.fillStyle='rgba(255,255,255,.2)';for(let i=0;i<5;i++)c.fillRect(0,272+i*30,960,10);
+  const fx=B.fx&&now-B.fx.t0<750?B.fx:null,q=fx?(now-fx.t0)/750:0;
+  if(fx&&fx.k==='hit'){c.save();c.globalAlpha=1-q;mSpeed(c,650,240,t,'rgba(255,255,255,.95)',170,90);c.restore()}
+  const sx=B.shake>0?Math.sin(t*80)*B.shake:0;B.shake=Math.max(0,B.shake-1);
+  if(s.boss)drawSlug(c,680+sx,292,.6,t,B.happy);else drawBlob(c,650+sx,245,.76,B.m,t,B.happy);
+  const pose=B.happy?'cheer':fx&&fx.k==='hit'?'point':'stand',expr=B.happy?'happy':fx&&fx.k==='ouch'?'wow':fx&&fx.k==='hit'?'brave':(B.hp<maxHp()*.35?'calm':'smile');
+  drawChibi(c,190,408,.56,P.hero,t,{pose,expr,sweat:!!(fx&&fx.k==='ouch')});
+  if(fx&&fx.k==='hit'){c.save();c.globalAlpha=1-Math.max(0,q-.6)/.4;mBurst(c,650,120,62+q*18,fx.crit?'#ff4f9a':'#fff36b',14,q);mTxt(c,fx.crit?'CRITICAL!':'HIT!',650,124,fx.crit?34:46,fx.crit?'#fff':'#ff2e5b');c.restore()}
+  if(fx&&fx.k==='ouch'){c.save();c.globalAlpha=1-q;mTxt(c,TP('哎呀！','OUCH!'),200,96,44,'#3b9dff');c.restore()}
+  if(B.happy){for(let i=0;i<8;i++){const p=((t*.6+i/8)%1);c.globalAlpha=1-p;c.font='40px serif';c.fillText(['💖','✨','💛','⭐'][i%4],330+i*80,380-p*300)}c.globalAlpha=1}
+  raf=requestAnimationFrame(drawArena)}
+function monUI(){$('monName').innerHTML=T(B.m.zh,B.m.en);$('monBar').style.width=Math.max(0,B.mhp/B.m.hp*100)+'%';$('monHp').textContent=`${LANG==='zh'?'怒氣':LANG==='en'?'GRUMPY':'怒氣 GRUMPY'} ${Math.max(0,B.mhp)}`;
+  const cb=$('combo');cb.textContent=B.combo>=2?`${B.combo} COMBO!`:'';cb.style.opacity=B.combo>=2?1:0;
+  $('usePotion').innerHTML=`🧪 ${UP('potion')} ×${P.potions}`;$('useScroll').innerHTML=`📜 ${UP('scroll')} ×${P.scrolls}`;
+  $('usePotion').disabled=!P.potions||B.lock||B.hp>=maxHp();$('useScroll').disabled=!P.scrolls||B.lock||B.removed.length>0}
+function nextQ(){if(B.qi>=B.pool.length){B.pool=shuffle(B.pool);B.qi=0}
+  const q=B.pool[B.qi++];B.q=q;B.order=shuffle([0,1,2,3]);B.removed=[];B.lock=false;B.ans=null;
+  $('expl').style.display='none';renderQ();startTimer();monUI()}
+function renderQ(keep){if(!B||!B.q)return;const q=B.q;
+  $('qNo').innerHTML=`${UP('q')} ${B.correct+B.wrong+1}`;$('qStage').innerHTML=TP(B.s.zh,B.s.en);
+  $('qText').innerHTML=T(esc(q.qz),esc(q.qe));
+  $('opts').innerHTML=B.order.map((oi,k)=>{let cls='opt';if(B.removed.includes(oi))cls+=' gone';
+    if(B.ans!==null){if(oi===q.ans)cls+=' ok';else if(oi===B.ans)cls+=' ng'}
+    return `<button class="${cls}" data-o="${oi}" ${B.lock||B.removed.includes(oi)?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${T(esc(q.oz[oi]),esc(q.oe[oi]))}</span></button>`}).join('');
+  if(B.ans!==null){const e=$('expl');e.innerHTML=`<b>${B.ans===q.ans?U('correct'):U('wrong')}</b> ${T(esc(q.ez),esc(q.ee))}`;e.style.display=q.ez||q.ee?'block':'none'}
+  monUI()}
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||B.lock)return;answer(+b.dataset.o)};
+let tmr=0;
+function startTimer(){clearInterval(tmr);const T0=CONFIG.QUESTION_TIME;const el=$('timer');if(!T0){el.style.display='none';return}
+  let left=T0;el.style.display='grid';const up=()=>{$('timerN').textContent=left;el.style.setProperty('--p',left/T0*100+'%');el.classList.toggle('warn',left<=5)};up();
+  tmr=setInterval(()=>{left--;up();if(left<=0){clearInterval(tmr);toast(U('timeUp'));answer(-1)}},1000)}
+function pop(txt,color,x=50,y=40){const d=document.createElement('div');d.className='pop';d.style.cssText=`left:${x}%;top:${y}%;color:${color}`;d.textContent=txt;$('arena').appendChild(d);setTimeout(()=>d.remove(),1000)}
+function answer(oi){if(B.lock)return;B.lock=true;clearInterval(tmr);B.ans=oi;const q=B.q,ok=oi===q.ans;
+  if(ok){B.correct++;B.combo++;B.maxCombo=Math.max(B.maxCombo,B.combo);
+    let dmg=25+(B.combo-1)*5;if(P.hero==='mage')dmg=Math.round(dmg*1.25);let crit=P.hero==='archer'&&Math.random()<.3;if(crit)dmg*=2;
+    B.mhp-=dmg;B.score+=100+(B.combo-1)*20;B.shake=14;B.fx={k:'hit',t0:performance.now(),crit};sfx.ok();pop('-'+dmg+' 💢',crit?'#fff36b':'#ff9fd0',68,34)}
+  else{B.wrong++;B.combo=0;B.hp=Math.max(0,B.hp-B.m.atk);B.taken+=B.m.atk;B.fx={k:'ouch',t0:performance.now()};sfx.ng();pop('-'+B.m.atk+' HP','#ff3b5c',34,44);
+    const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),400);$('arena').classList.add('shake');setTimeout(()=>$('arena').classList.remove('shake'),450)}
+  renderQ();renderHud();
+  setTimeout(()=>{if(!B)return;if(B.mhp<=0)endBattle(true);else if(B.hp<=0)endBattle(false);else nextQ()},ok?1300:2600)}
+$('usePotion').onclick=()=>{if(!P.potions||B.lock)return;const h=P.hero==='healer'?60:40;P.potions--;B.hp=Math.min(maxHp(),B.hp+h);save();sfx.heal();pop('+'+h+' HP','#6dffb0',20,60);renderHud();monUI()};
+$('useScroll').onclick=()=>{if(!P.scrolls||B.lock||B.removed.length)return;P.scrolls--;save();sfx.heal();
+  B.removed=shuffle([0,1,2,3].filter(i=>i!==B.q.ans)).slice(0,2);renderQ()};
+$('flee').onclick=()=>ask(U('fleeQ'),()=>{clearInterval(tmr);cancelAnimationFrame(raf);enterMap()});
+
+function endBattle(win){clearInterval(tmr);const s=B.s;
+  let stars=0,exp=0,coins=0;
+  if(win){B.happy=true;stars=B.taken===0?3:B.hp>=maxHp()/2?2:1;B.score+=stars*100+(s.boss?500:0);
+    exp=30*s.id+B.correct*10;coins=20+stars*10+(s.boss?50:0);
+    P.cleared[s.id]=true;P.stars[s.id]=Math.max(P.stars[s.id]||0,stars);P.best[s.id]=Math.max(P.best[s.id]||0,B.score);sfx.win()}
+  else{exp=B.correct*5;coins=5;sfx.lose()}
+  P.exp+=exp;P.coins+=coins;let lvUp=false;while(P.exp>=P.lv*100){P.exp-=P.lv*100;P.lv++;lvUp=true}
+  save();renderHud();
+  const rec={time:new Date().toISOString(),grade:P.grade,cls:P.cls,seat:P.seat,name:P.name,hero:P.hero,stage:s.id,stageName:s.zh,result:win?'win':'lose',
+    correct:B.correct,wrong:B.wrong,maxCombo:B.maxCombo,stars,score:B.score,totalScore:totalScore(),level:P.lv,cleared:Object.keys(P.cleared).length,boss:!!P.cleared[6],lang:LANG};
+  queueRecord(rec);
+  setTimeout(()=>{
+    dlg(`<div class="center"><div class="big">${win?U('win'):U('lose')}</div>
+      ${win?`<div style="font-size:40px;color:var(--gold);letter-spacing:6px">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`:''}</div>
+      <div class="say"><div class="f">${s.boss?'👑':'👾'}</div><p>${win?T(s.thx[0],s.thx[1]):T('嘿嘿，再來挑戰吧！','Hehe, come back and try again!')}</p></div>
+      <div class="rew"><div>${B.score}<small>${U('score')}</small></div><div>+${exp}<small>${U('exp')}</small></div><div>+${coins}<small>${U('coins')}</small></div></div>
+      <p class="center small">✔ ${B.correct} ✘ ${B.wrong} · MAX COMBO ${B.maxCombo}</p>
+      ${lvUp?`<p class="center" style="font-weight:900;color:var(--cyan);font-size:22px">⬆ ${U('lvup')} LV ${P.lv}</p>`:''}
+      <p class="center small" id="upSt">${API?U('saving'):U('local')}</p>
+      <div class="acts">${win?'':`<button class="btn p" id="rAgain">${U('retry')}</button>`}<button class="btn" id="rMap">${win&&s.boss?T('🎉 觀看結局','🎉 See Ending'):U('toMap')}</button></div>`);
+    if(lvUp)sfx.lv();
+    flush().then(ok=>{const el=$('upSt');if(el&&API)el.innerHTML=ok?U('saved'):U('saveFail')});
+    const ag=$('rAgain');if(ag)ag.onclick=()=>{closeDlg();cancelAnimationFrame(raf);startBattle(s)};
+    $('rMap').onclick=()=>{closeDlg();cancelAnimationFrame(raf);if(win&&s.boss){B=null;playCine('outro',ending)}else enterMap()};
+  },win?900:600)}
+
+/* ================= 結局與證書 ================= */
+function ending(){B=null;dlg(`<div class="center"><div class="big" style="font-size:28px">${U('ending')}</div>
+  <canvas id="cert" width="1600" height="1130"></canvas>
+  <div class="acts"><button class="btn" id="cDl">${U('dl')}</button><button class="btn g" id="cMap">${U('toMap')}</button></div></div>`);
+  drawCert($('cert'));$('cDl').onclick=()=>{const a=document.createElement('a');a.download=`勇闖興嘉站證書_${classLabel(P)}_${P.name}.png`;a.href=$('cert').toDataURL('image/png');a.click()};
+  $('cMap').onclick=()=>{closeDlg();enterMap()}}
+$('openCert').onclick=ending;
+function drawCert(cv){const c=cv.getContext('2d'),W=1600,H=1130,F='Fredoka,Huninn,"Noto Sans TC",sans-serif';
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#e6f7ff');g.addColorStop(1,'#fff0f8');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='#ffffffcc';for(let y=0;y<H;y+=40)for(let x=(y/40%2)*20;x<W;x+=40){c.beginPath();c.arc(x,y,4,0,7);c.fill()}
+  c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=14;c.beginPath();c.roundRect(40,40,W-80,H-80,50);c.stroke();
+  c.strokeStyle='#ff9ed2';c.lineWidth=10;c.beginPath();c.roundRect(66,66,W-132,H-132,36);c.stroke();
+  [[110,110],[W-110,110],[110,H-110],[W-110,H-110]].forEach(([x,y])=>{c.fillStyle='#ffd23f';star(c,x,y,34,15);c.fill();c.strokeStyle=INK;c.lineWidth=5;c.stroke()});
+  mTxt(c,'冒險證書',W/2,190,110,'#ff4f9a');mTxt(c,'CERTIFICATE OF ADVENTURE',W/2,292,38,'#3b9dff');
+  const h=HEROES.find(x=>x.id===P.hero);
+  drawChibi(c,250,770,.85,P.hero,1,{pose:'cheer',expr:'happy'});drawSlug(c,1390,870,.42,1,true);
+  c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=INK;c.font=`76px ${F}`;c.fillText(`${classLabel(P)} ${P.name}`,W/2,430);
+  c.font=`40px ${F}`;c.fillStyle='#3b6fd6';c.fillText(`${h.zh} ${h.en} · LV ${P.lv} · ${totalScore()} 分 pts`,W/2,505);
+  c.fillStyle=INK;c.font=`46px ${F}`;c.fillText('勇闖興嘉站五大關卡，',W/2,610);c.fillText('以勇氣與智慧成功感化惡蝓魔王！',W/2,672);
+  c.font=`500 26px ${F}`;c.fillStyle='#6b6fa8';c.fillText('Cleared all stages and won over the Slug King with courage and wisdom!',W/2,725);
+  c.font='58px serif';STAGES.forEach((s,i)=>c.fillText(s.ic,W/2+(i-2.5)*120,820));
+  c.font=`700 30px ${F}`;c.fillStyle='#ffb300';STAGES.forEach((s,i)=>c.fillText('★'.repeat(P.stars[s.id]||0),W/2+(i-2.5)*120,866));
+  c.fillStyle=INK;c.font=`34px ${F}`;c.fillText(`創校34週年校慶運動會暨課程博覽會 · ${CONFIG.EVENT_DATE}`,W/2,950);
+  c.fillStyle='#7cf08a';c.beginPath();c.roundRect(W/2-400,976,800,64,32);c.fill();c.strokeStyle=INK;c.lineWidth=5;c.stroke();
+  c.fillStyle='#1f6a3a';c.font=`30px ${F}`;c.fillText('三四起跑・淨零正好・綠動興嘉・活力出發',W/2,1019)}
+
+/* ================= 排行榜 ================= */
+$('goBoard').onclick=$('openBoard2').onclick=()=>{sfx.click();openBoard(0)};
+async function openBoard(grade){
+  dlg(`<h2>${U('boardTitle')}</h2><div class="top" style="justify-content:flex-start;margin-top:10px" id="bTabs">${[0,1,2,3,4,5,6].map(g=>`<button class="chip${g===grade?' on':''}" data-g="${g}">${g?g+T('年','th'):U('all')}</button>`).join('')}</div>
+  <div id="bBody" class="small">…</div><div class="acts"><button class="btn g" id="bClose">${U('close')}</button></div>`);
+  $('bClose').onclick=closeDlg;$('bTabs').onclick=e=>{const b=e.target.closest('[data-g]');if(b)openBoard(+b.dataset.g)};
+  let rows=[];
+  if(API){try{const d=await api({action:'board',grade});if(d.ok)rows=d.rows}catch(e){}}
+  if(!rows.length){for(let i=0;i<LS.length;i++){const k=LS.key&&LS.key(i);if(k&&k.startsWith('bq_save_')){try{const p=JSON.parse(LS.getItem(k));
+    rows.push({grade:p.grade,cls:p.cls,name:p.name,hero:p.hero,level:p.lv,totalScore:Object.values(p.best).reduce((a,b)=>a+b,0),boss:!!p.cleared[6]})}catch(e){}}}
+    rows=rows.filter(r=>!grade||r.grade==grade).sort((a,b)=>b.totalScore-a.totalScore)}
+  const body=$('bBody');if(!body)return;
+  if(!rows.length){body.innerHTML=`<p class="center">${U('noData')}</p>`;return}
+  body.innerHTML=`<table><thead><tr><th>${UP('rank')}</th><th>${UP('player')}</th><th class="n">${UP('lv')}</th><th class="n">${UP('score')}</th><th>${UP('boss')}</th></tr></thead><tbody>${
+    rows.slice(0,30).map((r,i)=>{const h=HEROES.find(x=>x.id===r.hero);return `<tr class="${i<3?'top1':''}"><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${h?`<img class="mini" src="${heroImg(h.id)}" alt="">`:''}${esc(r.grade)}${esc(String(r.cls).padStart(2,'0'))} ${esc(r.name)}</td><td class="n">${esc(r.level)}</td><td class="n">${esc(r.totalScore)}</td><td>${r.boss===true||r.boss==='TRUE'?'👑':''}</td></tr>`}).join('')}</tbody></table>`}
+
+
+/* ================= 開場/結局動畫（與校慶動畫同一套繪圖） ================= */
+const INTRO=(()=>{
+const cv=document.getElementById('introCv'),c=cv.getContext('2d');
+const W=1920,H=1080,DUR=53;
+const F='"Fredoka","Huninn","粉圓","Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=p=>1-Math.pow(1-p,3);
+const eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const back=p=>{const s=1.9;return 1+(s+1)*Math.pow(p-1,3)+s*Math.pow(p-1,2)};
+const elastic=p=>p===0||p===1?p:Math.pow(2,-10*p)*Math.sin((p*10-.75)*2*Math.PI/3)+1;
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(34);
+const CLOUDS=Array.from({length:7},(_,i)=>({x:R()*W,y:60+R()*300,s:.6+R()*.8,v:20+R()*30}));
+const HEROS=['knight','mage','archer','healer'];
+
+function font(sz){c.font=`700 ${sz}px ${F}`}
+// 動漫標題字：陰影 + 深藍外框 + 白色內框 + 填色
+function txt(s,x,y,sz,col,o={}){
+  c.save();font(sz);c.textAlign=o.align||'center';c.textBaseline='middle';c.lineJoin='round';
+  c.globalAlpha*=(o.a===undefined?1:o.a);
+  const sw=o.sw===undefined?sz*.2:o.sw;
+  if(sw>0){
+    if(o.shadow!==false){c.fillStyle=o.stroke||INK;c.strokeStyle=o.stroke||INK;c.lineWidth=sw;c.strokeText(s,x,y+sz*.08);c.fillText(s,x,y+sz*.08)}
+    c.strokeStyle=o.stroke||INK;c.lineWidth=sw;c.strokeText(s,x,y);
+    if(o.inner!==false){c.strokeStyle=o.inner||'#fff';c.lineWidth=sw*.45;c.strokeText(s,x,y)}
+  }
+  c.fillStyle=col;c.fillText(s,x,y);
+  c.restore();
+}
+function rr(x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function grad(y0,y1,a='#fff36b',b='#ffb300',m){const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,a);if(m)g.addColorStop(.5,m);g.addColorStop(1,b);return g}
+const gold=(y0,y1)=>grad(y0,y1,'#fff8a8','#ff9a1f','#ffd23f');
+const pink=(y0,y1)=>grad(y0,y1,'#ffd1ec','#ff3d9a','#ff7fc0');
+
+/* ---------- 背景：晴空校園 ---------- */
+function cloud(x,y,s,col,sh){c.save();c.translate(x,y);c.scale(s,s);
+  c.fillStyle=sh;[[0,18,70],[70,8,60],[-70,12,55],[30,-30,60],[-30,-20,50]].forEach(([a,b,r])=>{c.beginPath();c.arc(a,b+10,r,0,7);c.fill()});
+  c.fillStyle=col;[[0,18,70],[70,8,60],[-70,12,55],[30,-30,60],[-30,-20,50]].forEach(([a,b,r])=>{c.beginPath();c.arc(a,b,r,0,7);c.fill()});c.restore()}
+function bg(t,tint){
+  const hy=H*.64;
+  const g=c.createLinearGradient(0,0,0,hy);
+  if(tint){g.addColorStop(0,'#3b1f66');g.addColorStop(.6,'#8a3c86');g.addColorStop(1,'#ff9f8a')}
+  else{g.addColorStop(0,'#4fc3ff');g.addColorStop(.65,'#a9e6ff');g.addColorStop(1,'#fff3cf')}
+  c.fillStyle=g;c.fillRect(0,0,W,hy+2);
+  if(!tint){ // 太陽
+    c.save();c.translate(1680,150);c.rotate(t*.2);c.fillStyle='rgba(255,240,150,.35)';
+    for(let i=0;i<12;i++){c.rotate(Math.PI/6);c.beginPath();c.moveTo(0,0);c.lineTo(420,-40);c.lineTo(420,40);c.fill()}c.restore();
+    c.fillStyle='#fff6a8';c.beginPath();c.arc(1680,150,95,0,7);c.fill();c.fillStyle='#ffe14d';c.beginPath();c.arc(1680,150,78,0,7);c.fill()}
+  else if(Math.sin(t*2.3)>.92){c.fillStyle='rgba(255,255,255,.35)';c.fillRect(0,0,W,hy)}
+  for(const k of CLOUDS){const x=((k.x+t*k.v)%(W+400))-200;cloud(x,k.y,k.s,tint?'#c9a6d9':'#ffffff',tint?'#9a6db5':'#cdeeff')}
+  // 遠方樹叢
+  c.fillStyle=tint?'#3d2a55':'#5cc46a';for(let i=0;i<26;i++){c.beginPath();c.arc(i*80,hy+10,60+(i*37%25),Math.PI,0);c.fill()}
+  // 草地與跑道
+  const gg=c.createLinearGradient(0,hy,0,H);gg.addColorStop(0,tint?'#5a3a6a':'#8be26a');gg.addColorStop(1,tint?'#3a2048':'#4fbf4a');
+  c.fillStyle=gg;c.fillRect(0,hy,W,H-hy);
+  c.save();c.beginPath();c.rect(0,hy,W,H-hy);c.clip();
+  c.strokeStyle=tint?'#a0466a':'#ff7a59';c.lineWidth=150;c.beginPath();c.ellipse(W/2,H+330,1250,470,0,0,7);c.stroke();
+  c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=5;[1180,1250,1320].forEach(r=>{c.beginPath();c.ellipse(W/2,H+330,r,r*.376,0,0,7);c.stroke()});
+  c.restore();
+  // 萬國旗
+  c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(-20,30);c.quadraticCurveTo(W/2,150,W+20,30);c.stroke();
+  for(let i=1;i<24;i++){const x=i*W/24,yy=30+(1-Math.pow((x-W/2)/(W/2),2))*60;c.fillStyle=['#ff4f6d','#ffd23f','#3fb6ff','#5ee07a','#a07bff','#ff9ed2'][i%6];
+    c.beginPath();c.moveTo(x-18,yy);c.lineTo(x+18,yy);c.lineTo(x,yy+34+Math.sin(t*4+i)*4);c.closePath();c.fill()}
+}
+function finish(){const v=c.createRadialGradient(W/2,H/2,H*.55,W/2,H/2,H*1.05);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(43,45,110,.25)');c.fillStyle=v;c.fillRect(0,0,W,H)}
+/* ---------- 漫畫效果 ---------- */
+function speed(cx,cy,t,col='rgba(43,45,110,.5)',r0=430,n=90){const r=rng(Math.floor(t*12)+7);c.fillStyle=col;
+  for(let i=0;i<n;i++){const a=r()*Math.PI*2,w=.004+r()*.012,r1=r0+r()*160;c.beginPath();c.moveTo(cx+Math.cos(a-w)*r1,cy+Math.sin(a-w)*r1);c.lineTo(cx+Math.cos(a)*2200,cy+Math.sin(a)*2200);c.lineTo(cx+Math.cos(a+w)*r1,cy+Math.sin(a+w)*r1);c.fill()}}
+function burst(x,y,r,col,n=16,rot=0,sw=10){c.save();c.translate(x,y);c.rotate(rot);c.beginPath();for(let i=0;i<n*2;i++){const a=i*Math.PI/n,rr2=i%2?r*.72:r*(1+(i%4?0:.08));c.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}c.closePath();
+  c.fillStyle=col;c.fill();c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=sw;c.stroke();c.restore()}
+function halftone(col){c.fillStyle=col;for(let y=0;y<H;y+=36)for(let x=(y/36%2)*18;x<W;x+=36){const d=Math.hypot(x-W/2,y-H/2)/1100;c.beginPath();c.arc(x,y,Math.max(0,d*9),0,7);c.fill()}}
+function sparkles(t,n){const r=rng(n*99);for(let i=0;i<22;i++){const x=r()*W,y=r()*H*.9,ph=r()*6.28,sp=r()*3+2;const a=Math.max(0,Math.sin(t*sp+ph));
+  c.save();c.globalAlpha=a;c.fillStyle=['#fff','#fff36b','#ffd1ec'][i%3];star(c,x,y,14+r()*12,5,4);c.fill();c.restore()}}
+function panel(x,y,w,h,col){c.save();c.fillStyle=INK;rr(x,y+12,w,h,36);c.fill();c.fillStyle='#fff';rr(x,y,w,h,36);c.fill();c.strokeStyle=INK;c.lineWidth=8;c.stroke();
+  c.strokeStyle=col;c.lineWidth=8;rr(x+16,y+16,w-32,h-32,24);c.stroke();
+  c.fillStyle='rgba(255,236,150,.85)';[[x+40,y-14,-.2],[x+w-150,y-14,.2]].forEach(([a,b,r])=>{c.save();c.translate(a+55,b+16);c.rotate(r);c.fillRect(-55,-16,110,32);c.restore()});c.restore()}
+function ribbon(x,y,w,txtS,col){c.save();c.fillStyle=INK;rr(x-w/2,y-44+8,w,88,44);c.fill();c.fillStyle=col;rr(x-w/2,y-44,w,88,44);c.fill();c.strokeStyle=INK;c.lineWidth=7;c.stroke();c.restore();txt(txtS,x,y,46,'#fff',{sw:10,inner:false,shadow:false})}
+
+/* ---------- 惡蝓魔王（原創角色） ---------- */
+function slug(cx,cy,s,t,mood){drawSlugKing(c,cx,cy,s,t,mood==='happy')}
+
+/* ---------- 分鏡 ---------- */
+const SC=[[0,4,s1],[4,9.5,s2],[9.5,18,s3],[18,25,s4],[25,29,s5a],[29,33,s5b],[33,39,s6],[39,42.5,s7a],[42.5,47,s7b],[47,53,s8]];
+
+function s1(t){ // Now Loading
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fff0f8');g.addColorStop(1,'#e6f7ff');c.fillStyle=g;c.fillRect(0,0,W,H);
+  halftone('rgba(255,140,200,.35)');
+  c.save();c.globalAlpha=.25;c.fillStyle='#ffd1ec';for(let i=-10;i<30;i++){c.save();c.translate(i*120+(t*80)%120,0);c.rotate(.5);c.fillRect(0,-200,40,1600);c.restore()}c.restore();
+  const p=eio(seg(t,.4,3.1));
+  txt('NOW LOADING'+'.'.repeat(1+Math.floor(t*3)%3),W/2,330,84,pink(290,370),{sw:18});
+  // 跑道進度條
+  c.fillStyle=INK;rr(410,520,1100,110,55);c.fill();c.fillStyle='#ff7a59';rr(420,510,1080,100,50);c.fill();c.strokeStyle=INK;c.lineWidth=8;c.stroke();
+  c.strokeStyle='#fff';c.lineWidth=4;c.setLineDash([22,16]);c.beginPath();c.moveTo(460,560);c.lineTo(1460,560);c.stroke();c.setLineDash([]);
+  c.save();c.beginPath();c.roundRect(420,510,1080,100,50);c.clip();c.fillStyle='rgba(255,236,80,.9)';c.fillRect(420,510,1080*p,100);c.restore();
+  for(let i=0;i<8;i++){c.fillStyle=(i%2)?'#fff':INK;c.fillRect(1440,512+i*12,12,12);c.fillStyle=(i%2)?INK:'#fff';c.fillRect(1452,512+i*12,12,12)}
+  drawChibi(c,470+p*960,600,.42,'knight',t,{pose:'run',expr:'brave'});
+  txt(Math.round(p*100)+'%',W/2,720,72,'#fff',{sw:16});
+  txt('LOADING ▸ 勇闖興嘉站',W/2,830,50,'#3fb6ff',{sw:12});
+  txt('興嘉國小創校34週年校慶運動會',W/2,920,44,INK,{sw:0,a:seg(t,1,1.8)});
+}
+function s2(t){ // 標題
+  bg(t+4);
+  c.save();c.globalAlpha=seg(t,.3,.8);speed(W/2,450,t,'rgba(255,255,255,.75)',520,110);c.restore();
+  const T='勇闖興嘉站',gap=290,x0=W/2-gap*2;
+  for(let i=0;i<5;i++){const p=seg(t,.15+i*.13,.75+i*.13);if(p<=0)continue;
+    const y=430-(1-back(p))*700;
+    if(p>=1){const q=seg(t,.75+i*.13,1.1+i*.13);if(q<1){c.save();c.globalAlpha=1-q;burst(x0+i*gap,y,140+q*90,'#fff36b',12,i,8);c.restore()}}
+    c.save();c.translate(x0+i*gap,y);c.rotate((1-eo(p))*(i%2?.4:-.4)+Math.sin(t*3+i)*.03);
+    txt(T[i],0,0,250,i%2?pink(-120,120):gold(-120,120),{sw:44});c.restore()}
+  const p2=eo(seg(t,1.4,2.1));
+  txt('#興嘉國小創校34週年校慶運動會',W/2,690+(1-p2)*60,70,'#fff',{a:p2,sw:16,inner:false,stroke:'#3b6fd6'});
+  const p3=seg(t,2.3,2.8);
+  if(p3>0){c.save();c.translate(W/2,860);const sc=1+(1-elastic(p3))*1.5;c.scale(sc,sc);c.rotate(-.05);c.globalAlpha=Math.min(1,p3*3);
+    burst(0,0,96,'#ff4f9a',18,t*.5,8);c.fillStyle='#fff';rr(-250,-56,500,112,56);c.fill();c.strokeStyle=INK;c.lineWidth=8;c.stroke();
+    txt('🎮 運動會限定版',0,4,58,'#ff3d9a',{sw:0});c.restore()}
+  const hp=eo(seg(t,1.6,2.4));
+  drawChibi(c,210,1100+(1-hp)*400,.62,'knight',t,{pose:'jump',expr:'smile'});
+  drawChibi(c,1710,1100+(1-hp)*400,.62,'healer',t,{pose:'jump',expr:'happy',ph:1.5});
+  sparkles(t,4);
+}
+function s3(t){ // 任務簡報
+  bg(t+9);
+  const p=eo(seg(t,0,.6));
+  c.save();c.translate(W/2,H/2);c.scale(.6+.4*p,.2+.8*p);c.globalAlpha=p;c.translate(-W/2,-H/2);
+  panel(190,150,1460,790,'#3fb6ff');c.restore();
+  if(p<1)return;
+  ribbon(W/2-40,160,820,'📜 任務簡報  MISSION BRIEFING','#3fb6ff');
+  const L=[['📍','地圖位置','興嘉國小'],['🎮','遊戲模式','運動會限定版'],['🗓️','關卡時間','115.12.12（星期六）'],['🏆','任務目標','突破關卡、挑戰自我、勇奪榮耀！']];
+  L.forEach((l,i)=>{const a=.7+i*1.6,q=seg(t,a,a+.35);if(q<=0)return;const y=330+i*150,x=270-(1-eo(q))*120;
+    c.save();c.globalAlpha=q;
+    c.fillStyle=['#e6f6ff','#fff0f8','#fffbe0','#eafff0'][i];rr(x-20,y-58,1330,116,58);c.fill();
+    txt(l[0],x+40,y,72,'#fff',{sw:0});
+    txt(l[1]+'：',x+110,y,58,'#3b6fd6',{align:'left',sw:0});
+    const v=l[2],n=Math.floor(seg(t,a+.25,a+.25+v.length*.06)*v.length);
+    txt(v.slice(0,n),x+110+58*5,y,58,i===3?'#ff3d9a':INK,{align:'left',sw:0});
+    c.restore()});
+  drawChibi(c,1760,1090,.62,'mage',t,{pose:'point',expr:'brave',flip:true});
+  if(t>7.2&&Math.floor(t*3)%2===0)txt('▼',1560,880,40,'#3fb6ff',{sw:0});
+}
+function s4(t){ // 警報 + 魔王
+  const shake=t>1.6&&t<2.3?Math.sin(t*90)*18*(2.3-t):0;
+  c.save();c.translate(shake,shake*.6);
+  bg(t+18,true);
+  const pulse=.5+.5*Math.sin(t*9);c.fillStyle=`rgba(255,40,90,${.06+.1*pulse})`;c.fillRect(-40,-40,W+80,H+80);
+  if(t>1.55&&t<2.6){c.save();c.globalAlpha=1-seg(t,2.1,2.6);speed(1400,700,t,'rgba(255,255,255,.8)',360,120);c.restore()}
+  [[0,1],[H-70,-1]].forEach(([y,dir])=>{c.save();c.beginPath();c.rect(-40,y,W+80,70);c.clip();c.fillStyle='#ffd23f';c.fillRect(-40,y,W+80,70);
+    c.fillStyle=INK;const o=(t*160*dir)%120;for(let x=-200;x<W+200;x+=120){c.beginPath();c.moveTo(x+o,y);c.lineTo(x+o+60,y);c.lineTo(x+o+130,y+70);c.lineTo(x+o+70,y+70);c.fill()}c.restore()});
+  const wa=seg(t,0,.3)*(t<1.6?(Math.floor(t*6)%2?1:.35):1);
+  c.save();c.globalAlpha=wa;burst(W/2,200,190,'#fff36b',18,Math.sin(t*3)*.05,9);c.restore();
+  txt('WARNING!!',W/2,205,120,'#ff2e5b',{a:wa,sw:22});
+  const hb=eo(seg(t,2.2,3));
+  if(hb>0){c.save();c.globalAlpha=hb;c.fillStyle='#fff';rr(1050,282,760,110,26);c.fill();c.strokeStyle=INK;c.lineWidth=6;c.stroke();
+    txt('BOSS',1080,320,38,'#ff2e5b',{align:'left',sw:0});txt('惡蝓魔王',1200,320,38,INK,{align:'left',sw:0});
+    c.fillStyle='#ffd6df';rr(1080,345,700,30,15);c.fill();c.fillStyle='#ff2e5b';rr(1080,345,700*hb,30,15);c.fill();c.strokeStyle=INK;c.lineWidth=4;rr(1080,345,700,30,15);c.stroke();c.restore()}
+  const bp=seg(t,1,1.8);
+  if(bp>0){const x=1440+(1-back(bp))*900;slug(x,815+Math.sin(t*4)*10,1.1,t,'angry')}
+  const q1=seg(t,.5,.9);
+  if(q1>0){c.save();c.globalAlpha=q1;c.fillStyle=INK;rr(150,408,320,78,39);c.fill();c.fillStyle='#ff2e5b';rr(150,400,320,78,39);c.fill();c.strokeStyle=INK;c.lineWidth=6;c.stroke();txt('⚠ 系統通知',310,440,42,'#fff',{sw:0});c.restore()}
+  const q2=seg(t,2,2.4);
+  if(q2>0){c.save();const s=1+(1-elastic(q2))*.8;c.translate(150,570);c.scale(s,s);txt('惡蝓魔王出沒中！',0,0,100,'#fff',{align:'left',sw:22,stroke:'#7a0030',inner:'#ff7a9a'});c.restore()}
+  const tx1='請展現勇氣與智慧',tx2='精神感化他！';
+  const n1=Math.floor(seg(t,3.2,3.9)*tx1.length),n2=Math.floor(seg(t,3.9,4.5)*tx2.length);
+  txt(tx1.slice(0,n1),150,710,70,gold(670,750),{align:'left',sw:16});
+  txt(tx2.slice(0,n2),150,810,70,gold(770,850),{align:'left',sw:16});
+  c.restore();
+}
+function s5a(t){ // 沿途關卡
+  bg(t+25);
+  txt('沿途可能會遇見……',W/2,200,82,'#fff',{a:eo(seg(t,0,.5)),sw:18,stroke:'#3b6fd6'});
+  const cards=[['🧩','困難關卡','#3fb6ff'],['❓','隱藏任務','#ff7fc0'],['👾','最終魔王','#ff4f6d']];
+  cards.forEach((k,i)=>{const p=seg(t,.6+i*.45,1.1+i*.45);if(p<=0)return;
+    const x=W/2+(i-1)*520,y=560;c.save();c.translate(x,y);const s=back(p);c.scale(s,s);c.rotate((i-1)*.06+Math.sin(t*2+i)*.02);
+    c.fillStyle=INK;rr(-200,-218,400,460,30);c.fill();c.fillStyle='#fff';rr(-200,-230,400,460,30);c.fill();c.strokeStyle=INK;c.lineWidth=9;c.stroke();
+    c.save();c.beginPath();c.roundRect(-180,-210,360,250,20);c.clip();c.fillStyle=k[2];c.fillRect(-180,-210,360,250);c.globalAlpha=.4;speed(0,-85,t+i,'rgba(255,255,255,.9)',60,40);c.restore();
+    c.strokeStyle=INK;c.lineWidth=6;rr(-180,-210,360,250,20);c.stroke();
+    txt(k[0],0,-85,150,'#fff',{sw:0});txt(k[1],0,130,68,k[2],{sw:14});c.restore()});
+  if(t>2.4){drawChibi(c,1800,1110,.55,'archer',t,{pose:'stand',expr:'wow',sweat:true,flip:true});txt('!?',1720,640,90,'#ff4f6d',{a:Math.floor(t*4)%2?1:.4,sw:16})}
+}
+function s5b(t){ // 團隊加持
+  bg(t+29);
+  c.save();c.globalAlpha=.6;speed(W/2,470,t,'rgba(255,255,255,.85)',480,100);c.restore();
+  txt('但只要有',W/2,170,68,'#fff',{a:seg(t,0,.3),sw:16,stroke:'#3b6fd6'});
+  const b=[['🤝 隊友相伴','#3fb6ff',-380],['💪 勇氣加持','#ff9a1f',380]];
+  b.forEach((k,i)=>{const p=seg(t,.3+i*.4,.8+i*.4);if(p<=0)return;c.save();c.translate(W/2+k[2],330);c.scale(back(p),back(p));
+    c.fillStyle=INK;rr(-320,-72,640,160,80);c.fill();c.fillStyle=k[1];rr(-320,-82,640,160,80);c.fill();c.strokeStyle=INK;c.lineWidth=9;c.stroke();
+    txt(k[0],0,0,80,'#fff',{sw:14,inner:false,shadow:false});c.restore()});
+  const p=seg(t,1.5,2);
+  if(p>0){c.save();c.translate(W/2,560);const s=1+(1-elastic(p))*1.2;c.scale(s,s);txt('沒有任何挑戰',0,0,118,gold(-60,60),{sw:26});c.restore()}
+  const p2=seg(t,2.1,2.6);
+  if(p2>0){c.save();c.translate(W/2,720);const s=1+(1-elastic(p2))*1.2;c.scale(s,s);txt('能阻擋我們前進！',0,0,118,pink(-60,60),{sw:26});c.restore()}
+  HEROS.forEach((k,i)=>{const q=eo(seg(t,.4+i*.15,.9+i*.15));drawChibi(c,330+i*420,1085+(1-q)*400,.5,k,t,{pose:'cheer',expr:i%2?'happy':'smile',ph:i})});
+  sparkles(t,29);
+}
+function s6(t){ // 能力值
+  bg(t+33);
+  panel(230,110,1460,860,'#ffd23f');
+  ribbon(W/2,120,720,'PLAYER STATUS  玩家狀態','#ff9a1f');
+  const S=[['❤️','體力值','#ff4f6d'],['🔥','勇氣值','#ff9a1f'],['🤝','團隊默契','#3fb6ff'],['⚡','熱血指數','#ff7fc0']];
+  S.forEach((k,i)=>{const y=300+i*165,a=.5+i*.7,q=seg(t,a-.3,a);
+    c.save();c.globalAlpha=q;txt(k[0],330,y,58,'#fff',{sw:0});txt(k[1],390,y,60,INK,{align:'left',sw:0});
+    const bx=820,bw=760;c.fillStyle='#eef0ff';rr(bx,y-36,bw,72,36);c.fill();
+    const f=eo(seg(t,a,a+1.1));const g=c.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,k[2]);g.addColorStop(1,'#fff3a8');
+    c.fillStyle=g;rr(bx,y-36,Math.max(72,bw*f),72,36);c.fill();c.fillStyle='rgba(255,255,255,.55)';rr(bx+14,y-28,Math.max(40,bw*f-28),16,8);c.fill();
+    c.strokeStyle=INK;c.lineWidth=6;rr(bx,y-36,bw,72,36);c.stroke();c.restore();
+    if(f>=1){const m=seg(t,a+1.1,a+1.4);c.save();c.translate(bx+bw-90,y);const s=1+(1-elastic(m))*1.5;c.scale(s,s);c.rotate(-.1);
+      burst(0,0,82,'#fff36b',14,t,6);txt('MAX',0,2,52,'#ff2e5b',{sw:10});c.restore()}
+    else if(q>0)txt(Math.round(f*100),bx+bw-70,y,42,INK,{sw:0})});
+}
+function s7a(t){ // 遊戲即將開始
+  bg(t+39);
+  const p=seg(t,0,.5);
+  c.save();c.translate(W/2,290);const s=1+(1-elastic(p))*1.4;c.scale(s,s);txt('遊戲即將開始',0,0,146,gold(-72,72),{sw:30});c.restore();
+  txt('請所有玩家',W/2,480,62,'#fff',{a:seg(t,.6,.9),sw:14,stroke:'#3b6fd6'});
+  const steps=['登入','集合','準備出發！'],cols=['#3fb6ff','#ff7fc0','#ffd23f'],xs=[-560,-60,520];
+  steps.forEach((s0,i)=>{const q=seg(t,1+i*.5,1.4+i*.5),x=W/2+xs[i],w=i===2?520:360;
+    c.save();c.globalAlpha=q>0?1:.45;c.translate(x,660);const sc=q>0?back(q):1;c.scale(sc,sc);
+    c.fillStyle=INK;rr(-w/2,-70,w,150,40);c.fill();c.fillStyle=q>0?cols[i]:'#ffffff';rr(-w/2,-80,w,150,40);c.fill();c.strokeStyle=INK;c.lineWidth=8;c.stroke();
+    txt((q>0?'✔ ':'')+s0,0,-4,70,q>0?'#fff':INK,{sw:q>0?12:0,inner:false,shadow:false});c.restore();
+    if(i<2)txt('▶',W/2+xs[i]+(i?260:230),660,54,'#fff',{a:q>0?1:.4,sw:10})});
+  HEROS.forEach((k,i)=>{const x=((t*260+i*300)%(W+400))-200;drawChibi(c,x,1070,.42,k,t,{pose:'run',expr:'smile',ph:i})});
+}
+function s7b(t){ // 冒險紀錄
+  bg(t+42.5);
+  const L=[['這一次，','#3b6fd6',82],['我們不只是參加運動會，','#fff',82],['而是一起勇闖興嘉站，',null,96],['寫下屬於自己的冒險紀錄！','#fff',96]];
+  L.forEach((l,i)=>{const q=eo(seg(t,.1+i*.75,.6+i*.75));if(q<=0)return;
+    txt(l[0],W/2,230+i*165+(1-q)*50,l[2],l[1]||gold(230+i*165-48,230+i*165+48),{a:q,sw:18,stroke:i===0?'#fff':INK,inner:i!==0})});
+  if(t>3.3)txt('📖✨',W/2+720,230+3*165,90,'#fff',{a:seg(t,3.3,3.7),sw:0});
+  drawChibi(c,190,1090,.55,'knight',t,{pose:'cheer',expr:'happy'});drawChibi(c,1730,1090,.55,'mage',t,{pose:'cheer',expr:'smile',ph:2});
+  sparkles(t,43);
+}
+const CONF=(()=>{const r=rng(1212);return Array.from({length:240},()=>({x:W/2+(r()-.5)*200,y:540,vx:(r()-.5)*2600,vy:-r()*1700-300,c:['#ffd23f','#ff7fc0','#3fb6ff','#5ee07a','#ff4f6d','#fff'][Math.floor(r()*6)],w:12+r()*14,h:8+r()*10,rs:(r()-.5)*14,ph:r()*6}))})();
+function confetti(u,dy=0){for(const p of CONF){const x=p.x+p.vx*u*.55,y=p.y+dy+p.vy*u*.55+620*u*u*.55;if(y>H+40)continue;
+  c.save();c.translate(x,y);c.rotate(p.rs*u+p.ph);c.scale(1,Math.abs(Math.sin(u*6+p.ph))+.2);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()}}
+function s8(t){ // 倒數 + GAME START
+  bg(t+47);
+  if(t<1.8){const n=3-Math.floor(t/.6),f=(t%.6)/.6;
+    c.save();c.globalAlpha=.7;speed(W/2,H/2,t,'rgba(255,255,255,.9)',300,110);c.restore();
+    c.save();c.translate(W/2,H/2);const s=2.2-1.2*eo(Math.min(1,f*2));c.scale(s,s);c.globalAlpha=1-Math.max(0,f-.7)/.3;
+    burst(0,0,170,['#3fb6ff','#ff7fc0','#ffd23f'][3-n],16,t,8);txt(String(n),0,8,250,'#fff',{sw:36});c.restore();
+    txt('READY?',W/2,920,64,'#3b6fd6',{sw:14,stroke:'#fff',inner:false});return}
+  const u=t-1.8;
+  c.save();c.globalAlpha=.55;speed(W/2,430,u,'rgba(255,255,255,.95)',540,120);c.restore();
+  confetti(u);
+  const p=seg(u,0,.6);
+  c.save();c.translate(W/2,410);const s=1+(1-elastic(p))*2.5;c.scale(s,s);c.rotate(Math.sin(u*2)*.02);
+  burst(0,0,265,'#fff36b',22,u*.3,10);txt('GAME START！',0,0,230,pink(-115,115),{sw:44});c.restore();
+  const q=eo(seg(u,.8,1.3));
+  txt('創校34週年校慶 ・ 115.12.12（六）',W/2,712+(1-q)*40,66,'#fff',{a:q,sw:16,stroke:'#3b6fd6'});
+  if(q>0){c.save();c.globalAlpha=q;c.translate(W/2,815+(1-q)*40);c.fillStyle=INK;rr(-540,-42,1080,96,48);c.fill();c.fillStyle='#7cf08a';rr(-540,-52,1080,96,48);c.fill();c.strokeStyle=INK;c.lineWidth=7;c.stroke();
+    txt('三四起跑・淨零正好・綠動興嘉・活力出發',0,-4,52,'#1f6a3a',{sw:0});c.restore()}
+  if(u>1.6&&Math.floor(u*2.2)%2===0)txt('PRESS START ▶',W/2,940,58,'#fff',{sw:14,stroke:'#ff3d9a'});
+  [[200,'knight'],[430,'archer'],[1490,'mage'],[1720,'healer']].forEach(([x,k],i)=>{const qq=eo(seg(u,1.2+i*.12,1.7+i*.12));drawChibi(c,x,1090+(1-qq)*450,.5,k,u,{pose:'jump',expr:i%2?'happy':'smile',ph:i})});
+  if(u<.35){c.fillStyle=`rgba(255,255,255,${1-u/.35})`;c.fillRect(0,0,W,H)}
+}
+/* ---------- 結局動畫 ---------- */
+const OUT_DUR=10;
+function outro(t,info){
+  bg(t+60);
+  c.save();c.globalAlpha=.5;speed(W/2,500,t,'rgba(255,255,255,.95)',560,110);c.restore();
+  [0,4.5].forEach(t0=>{const u=t-t0;if(u>=0)confetti(u,-200)});
+  const p=seg(t,0,.7);
+  c.save();c.translate(W/2,180);c.scale(1+(1-elastic(p))*2,1+(1-elastic(p))*2);txt('MISSION COMPLETE',0,0,124,gold(-62,62),{sw:28});c.restore();
+  const p2=eo(seg(t,.6,1.1));txt('任務完成！',W/2,320+(1-p2)*40,84,pink(280,360),{a:p2,sw:18});
+  const bp=seg(t,1,1.8);
+  if(bp>0){slug(1500,840+(1-back(bp))*500+Math.sin(t*3)*8,.66,t,'happy');
+    drawChibi(c,1180,1060+(1-back(bp))*500,.52,info.hero||'knight',t,{pose:'cheer',expr:'happy'});
+    for(let i=0;i<6;i++){const hp=((t*.7+i/6)%1);txt(['💖','💛','✨','💗','⭐','💖'][i],1180+i*90,760-hp*360,52,'#fff',{a:(1-hp)*bp,sw:0})}}
+  const L=[['惡蝓魔王被感化了！',gold(470,570),84,2],['興嘉站恢復和平！','#fff',84,2.7]];
+  L.forEach(([s,col,sz,a],i)=>{const q=eo(seg(t,a,a+.5));txt(s,150-(1-q)*80,520+i*120,sz,col,{align:'left',a:q,sw:18})});
+  const q=eo(seg(t,3.6,4.2));
+  if(q>0){c.save();c.globalAlpha=q;panel(130,730,900,220,'#ff7fc0');
+    txt('🏅 '+info.who,180,805,60,INK,{align:'left',sw:0});txt(info.line,180,885,42,'#3b6fd6',{align:'left',sw:0});c.restore()}
+  if(t>6&&Math.floor(t*2.2)%2===0)txt('TAP TO CONTINUE ▶',W/2,1015,46,'#fff',{sw:12,stroke:'#ff3d9a'});
+  if(t<.3){c.fillStyle=`rgba(255,255,255,${1-t/.3})`;c.fillRect(0,0,W,H)}
+  finish();
+}
+function renderOutro(t,info){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,W,H);outro(Math.min(t,OUT_DUR-.001),info)}
+function render(t){
+  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,W,H);
+  t=clamp(t,0,DUR-.001);
+  for(const [a,b,fn] of SC){if(t>=a&&t<b){fn(t-a,b-a);
+    const fi=seg(t,a,a+.3),fo=1-seg(t,b-.3,b),al=Math.min(fi,fo);
+    if(al<1&&!(a===47&&t<b-.3)){c.fillStyle=`rgba(255,255,255,${1-al})`;c.fillRect(0,0,W,H)}
+    break}}
+  finish();
+}
+return {render,renderOutro,DUR,OUT_DUR};
+})();
+/* ================= 8-bit 音樂（與開場動畫同一套） ================= */
+let MUSIC=LS.getItem('bq_music')!=='0';
+const MU={bufs:null,src:null,gain:null,cur:null};
+function getAC(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function buildMusic(){
+  const ac=getAC(),SR=ac.sampleRate,BEAT=60/140,E=BEAT/2;
+  const f=m=>440*Math.pow(2,(m-69)/12);
+  function mk(dur){const N=Math.floor(dur*SR),o=new Float32Array(N);
+    const add=(t0,len,fn,g)=>{const i0=Math.floor(t0*SR),n=Math.floor(len*SR);for(let k=0;k<n&&i0+k<N;k++){if(i0+k>=0)o[i0+k]+=fn(k/SR,k,n)*g}};
+    const env=(k,n,a,r)=>{const na=Math.max(1,a*SR),nr=Math.min(n,r*SR);let e=k<na?k/na:1;if(k>n-nr)e*=(n-k)/nr;return e};
+    const sq=(fr,duty)=>(t)=>((t*fr)%1)<duty?1:-1;
+    const tri=fr=>t=>2*Math.abs(2*((t*fr)%1)-1)-1;
+    const note=(t0,fr,d,g,duty=.25,a=.003,r=.05)=>{const s=sq(fr,duty);add(t0,d,(t,k,n)=>s(t)*env(k,n,a,r),g)};
+    const tnote=(t0,fr,d,g,a=.003,r=.03)=>{const s=tri(fr);add(t0,d,(t,k,n)=>s(t)*env(k,n,a,r),g)};
+    const kick=(t0,g=.5)=>add(t0,.18,t=>Math.sin(2*Math.PI*(50*t+120*(1-Math.exp(-t*30))/30))*Math.exp(-t*18),g);
+    const hat=(t0,g=.08)=>add(t0,.04,(t,k,n)=>(Math.random()*2-1)*env(k,n,.001,.035),g);
+    const snare=(t0,g=.18)=>add(t0,.12,t=>(Math.random()*2-1)*Math.exp(-t*30),g);
+    const boom=(t0,g=.7)=>{add(t0,1.2,t=>Math.sin(2*Math.PI*(40*t+160*(1-Math.exp(-t*6))/6))*Math.exp(-t*3),g);add(t0,.6,t=>(Math.random()*2-1)*Math.exp(-t*8),.2)};
+    return {o,N,SR,add,note,tnote,kick,hat,snare,boom,env}}
+  const CH=[[60,[0,4,7]],[55,[0,4,7]],[57,[0,3,7]],[53,[0,4,7]]];
+  const MEL=[[72,76,79,76,74,72,74,76],[74,71,67,71,74,76,74,71],[72,69,72,76,74,72,69,72],[69,72,77,76,74,72,74,79]];
+  function major(S,t0,t1){let t=t0,bar=0;while(t<t1-1e-6){const [root,iv]=CH[bar%4];
+    for(let k=0;k<8;k++){const tt=t+k*E;if(tt>=t1-1e-6)break;
+      S.note(tt,f(MEL[bar%4][k]),E*.9,.07);S.tnote(tt,f(root-12+(k%4===2?iv[1]:0)),E*.95,.16);S.note(tt,f(root+12+iv[k%3]),E*.5,.025,.125);
+      if(k%2===0){k%4===0?S.kick(tt):S.snare(tt)}S.hat(tt)}t+=8*E;bar++}}
+  function tense(S,t0,t1){let t=t0,i=0;while(t<t1-1e-6){const m=[45,45,48,45,44,45,51,45][i%8];
+    S.note(t,f(m),E*.8,.09,.5,.002,.04);S.tnote(t,f(m-12),E*.9,.14);if(i%4===0)S.kick(t,.6);if(i%2===1)S.hat(t,.06);t+=E;i++}}
+  const fin=(S,fadeFrom)=>{const {o,N,SR}=S;const fs=fadeFrom?Math.floor(fadeFrom*SR):N;for(let k=0;k<N;k++){let v=o[k]*1.4;if(k>fs)v*=(N-k)/(N-fs);o[k]=Math.tanh(v)*.85}
+    const b=ac.createBuffer(1,N,SR);b.copyToChannel?b.copyToChannel(o,0):b.getChannelData(0).set(o);return b};
+  // 開場動畫配樂（53 秒）
+  const I=mk(53);
+  for(let k=0;k<22;k++)I.note(.3+k*.13,1200+Math.floor(Math.random()*8)*120,.05,.05,.5,.001,.02);
+  I.add(3.3,.7,(t)=>{const fr=300+1500*Math.pow(t/.7,2);return Math.sin(2*Math.PI*(300*t+1500*Math.pow(t,3)/(3*.49)))*(.3+t)},.12);
+  I.boom(4);major(I,4.2,18);tense(I,18,25);
+  for(let k=0;k<6;k++)I.note(18+k*.45,k%2?650:900,.42,.07,.5,.01,.05);
+  I.boom(19.6,.8);major(I,25,47);
+  for(let i=0;i<4;i++){const a=33.5+i*.7;I.add(a,1.1,(t,k,n)=>(((400*t+400*t*t/1.1)%1)<.5?1:-1)*I.env(k,n,.01,.1),.035);[84,88,91].forEach((m,j)=>I.note(a+1.1+j*.06,f(m),.25,.05,.5,.002,.2))}
+  [47,47.6,48.2].forEach(t=>I.note(t,880,.25,.12,.5,.002,.1));
+  const fan=[[72,.15],[76,.15],[79,.15],[84,.6],[79,.15],[84,1.2]];
+  const fanfare=(S,t0)=>{let tt=t0;for(const [m,d] of fan){S.note(tt,f(m),d,.1,.25,.003,.08);S.note(tt,f(m-12),d,.05,.5,.003,.08);tt+=d}
+    [48,60,64,67].forEach(m=>S.tnote(t0,f(m),4,.12,.01,2.5));S.boom(t0)};
+  fanfare(I,48.8);
+  // 結局配樂（10 秒）
+  const O=mk(10);fanfare(O,0);major(O,2.6,9.4);
+  // 地圖循環、魔王循環
+  const M=mk(32*E);major(M,0,32*E);
+  const Bs=mk(16*E);tense(Bs,0,16*E);
+  MU.bufs={intro:fin(I,51.3),outro:fin(O,8.8),map:fin(M),boss:fin(Bs)};
+}
+function stopMusic(){if(MU.src){try{MU.src.stop()}catch(e){}MU.src=null}MU.cur=null}
+function playMusic(name,{loop=true,vol=.55}={}){
+  if(MU.cur===name&&MU.src)return;stopMusic();
+  if(!MUSIC||!SND)return null;
+  try{const ac=getAC();if(!MU.bufs)buildMusic();const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=vol;s.buffer=MU.bufs[name];s.loop=loop;s.connect(g).connect(ac.destination);s.start();MU.src=s;MU.cur=name;MU.t0=ac.currentTime;return s}catch(e){return null}}
+function bgMusic(){if($('sBattle').classList.contains('on')&&B)playMusic(B.s.boss?'boss':'map',{vol:.4});else if(P)playMusic('map',{vol:.4});else stopMusic()}
+
+/* ================= 過場動畫播放器 ================= */
+const SUB_INTRO=[[0,4,'System booting… Loading Brave Quest: Xingjia Station'],[4,9.5,'Brave Quest: Xingjia Station · Xingjia Elementary 34th Anniversary Sports Day'],
+  [9.5,18,'Map: Xingjia Elementary · Mode: Sports Day Edition · Date: Sat, Dec 12 · Goal: Break through, challenge yourself, win glory!'],
+  [18,25,'WARNING! The Slug King is on the loose. Use courage and wisdom to win him over!'],[25,29,'Along the way: tough stages, hidden quests… even a final boss!'],
+  [29,33,'But with teammates by our side and courage in our hearts, nothing can stop us!'],[33,39,'Stamina MAX · Courage MAX · Teamwork MAX · Spirit MAX'],
+  [39,42.5,'The game is about to begin! All players: log in, gather, get ready!'],[42.5,47,'This time we\'re not just at Sports Day — we\'re writing our own adventure!'],[47,53,'3, 2, 1… GAME START! Off to a 34 start · Net-zero is just right · Green Xingjia · Let\'s go!']];
+const SUB_OUTRO=[[0,2,'MISSION COMPLETE!'],[2,3.6,'The Slug King has been won over! Peace returns to Xingjia Station!'],[3.6,10,'Congratulations, brave hero!']];
+const CINE={on:false,raf:0};
+function playCine(mode,done){
+  const el=$('cine'),cv=$('introCv');CINE.on=true;CINE.mode=mode;CINE.done=done;el.classList.add('on');$('cineCover').style.display='none';
+  const dur=mode==='intro'?INTRO.DUR:INTRO.OUT_DUR,subs=mode==='intro'?SUB_INTRO:SUB_OUTRO;
+  const info=P?{hero:P.hero,who:`${classLabel(P)} ${P.name}`,line:`${TP(HEROES.find(h=>h.id===P.hero).zh,HEROES.find(h=>h.id===P.hero).en)} · LV ${P.lv} · ${totalScore()} ${LANG==='en'?'pts':'分'}`}:{who:'',line:''};
+  const src=playMusic(mode,{loop:false,vol:.8});const ac=src?AC:null,t0=ac?ac.currentTime:0,p0=performance.now();
+  CINE.started=performance.now();
+  const loop=()=>{if(!CINE.on)return;const t=ac?ac.currentTime-t0:(performance.now()-p0)/1000;
+    mode==='intro'?INTRO.render(Math.min(t,dur-.01)):INTRO.renderOutro(t,info);
+    const s=subs.find(x=>t>=x[0]&&t<x[1]);const sub=$('cineSub');sub.textContent=LANG!=='zh'&&s?s[2]:'';sub.style.display=sub.textContent?'block':'none';
+    if(t>=dur){endCine();return}CINE.raf=requestAnimationFrame(loop)};
+  document.fonts.load('400 60px Huninn','勇闖興嘉站').catch(()=>{}).then(()=>{CINE.raf=requestAnimationFrame(loop)});
+}
+function endCine(){if(!CINE.on)return;CINE.on=false;cancelAnimationFrame(CINE.raf);stopMusic();$('cine').classList.remove('on');const d=CINE.done;CINE.done=null;if(d)d()}
+function introGate(){ // 首次進站：封面 → 點擊播放
+  $('cine').classList.add('on');$('cineCover').style.display='flex';INTRO.render(.05);$('cineSub').style.display='none'}
+
+
+/* ================= 運動會情境模組 ================= */
+// 能力值：hp 體力值、brave 勇氣值、team 團隊默契、spirit 熱血指數（與開場動畫相同）
+const STATS={hp:['體力值','Stamina','❤️','#ff3b5c'],brave:['勇氣值','Courage','🔥','#ff8a00'],team:['團隊默契','Teamwork','🤝','#2fd6ff'],spirit:['熱血指數','Spirit','⚡','#ff5ad8']};
+// SEL（CASEL）五大能力
+const SEL={sa:['自我覺察','Self-awareness'],sm:['自我管理','Self-management'],soc:['社會覺察','Social awareness'],rel:['人際技巧','Relationship skills'],dm:['負責任的決策','Responsible decision-making']};
+// 情境：time 時間、mini 小遊戲、stat 加分能力、sel 對應 SEL；選項 p = 得分(3/1/0)
+const SCN=[
+ {time:'08:10',ic:'💃',zh:'序幕表演',en:'Opening Performance',stat:'spirit',sel:'rel',
+  sz:'序幕表演就要開始了，你發現好朋友小美很緊張，動作越跳越小。',se:'The opening performance is about to start. Your friend Mei looks nervous and her moves keep getting smaller.',
+  o:[['對她微笑比讚：「我們一起跳，一定很棒！」','Smile and give a thumbs-up: "Let\'s dance together, we\'ll be great!"',3,'一句鼓勵就能讓朋友更有自信！','One kind word can boost a friend\'s confidence!'],
+     ['等表演結束再問她怎麼了','Ask her what\'s wrong after the show',1,'關心朋友很好，當下的鼓勵會更有力量。','Caring is good. Encouragement in the moment is even stronger.'],
+     ['叫她不要拖累大家','Tell her not to drag everyone down',0,'這樣會讓她更緊張，換個說法鼓勵她吧。','That makes her more nervous. Try encouraging her instead.']]},
+ {time:'08:25',ic:'🎌',zh:'創意進場',en:'Creative Parade',stat:'team',sel:'soc',
+  sz:'創意進場時，旁邊的同學一直踩錯步伐，後面有人開始偷笑。',se:'During the creative parade, the classmate next to you keeps stepping out of time, and someone behind starts giggling.',
+  o:[['小聲提醒「左、右、左」，陪他一起數拍子','Whisper "left, right, left" and count the beat with him',3,'你注意到同學的困難並幫助他，這就是社會覺察！','You noticed his trouble and helped. That\'s social awareness!'],
+     ['假裝沒看到，自己走好就好','Pretend not to notice and just march well yourself',1,'把自己做好很棒，若能拉同學一把會更好。','Doing your part is great. Helping a classmate is even better.'],
+     ['跟著一起笑他','Laugh along with the others',0,'被笑的人會很難過，想想如果是你會怎麼樣？','Being laughed at hurts. How would you feel?']]},
+ {time:'08:30',ic:'🎤',zh:'開幕典禮',en:'Opening Ceremony',stat:'hp',sel:'sa',
+  sz:'開幕典禮站了一段時間，太陽很大，你覺得有點頭暈、口好渴。',se:'You\'ve been standing at the opening ceremony for a while. The sun is strong and you feel dizzy and thirsty.',
+  o:[['察覺身體不舒服，舉手告訴老師，到陰涼處喝水','Notice you feel unwell, tell the teacher, drink water in the shade',3,'察覺身體的訊號並求助，是照顧自己最好的方法！','Noticing your body\'s signals and asking for help is the best self-care!'],
+     ['忍一忍，典禮結束再說','Hold on until the ceremony ends',1,'很有耐力，但身體不舒服要馬上說，才不會中暑。','You\'re tough, but speak up right away so you don\'t get heatstroke.'],
+     ['偷偷跑去福利社買冰','Sneak off to buy ice cream',0,'離開隊伍沒人知道會很危險，先告訴老師喔。','Leaving without telling anyone is unsafe. Tell a teacher first.']]},
+ {time:'09:40',ic:'🏃',zh:'短跑賽',en:'Sprint Race',stat:'brave',sel:'sa',
+  sz:'輪到你的短跑賽了，站上起跑線，心跳好快、手心一直冒汗。',se:'It\'s your sprint race. At the starting line, your heart is racing and your palms are sweaty.',
+  o:[['發現自己在緊張，深呼吸三次，告訴自己「盡力就好」','Notice you\'re nervous, take three deep breaths: "Just do my best"',3,'察覺情緒並安撫自己，就是勇氣的開始！','Noticing and calming your feelings is where courage begins!'],
+     ['一直想著「萬一跌倒怎麼辦」','Keep thinking "What if I fall?"',1,'緊張很正常，試著把注意力放回呼吸上。','Feeling nervous is normal. Try focusing on your breathing.'],
+     ['跟老師說肚子痛，不想跑了','Tell the teacher you have a stomachache and quit',0,'害怕時願意試試看，才是真正的勇氣。','Real courage is trying even when you\'re scared.']]},
+ {time:'10:00',ic:'🎯',zh:'趣味競賽',en:'Fun Games',stat:'brave',sel:'soc',slug:true,mini:'ball',after:true,
+  sz:'趣味競賽要兩人一組，惡蝓魔王一個人站在旁邊，大家都不想跟他同一組。',se:'The fun games need pairs. The Slug King stands alone, and nobody wants to team up with him.',
+  o:[['走過去邀請他：「要不要跟我一組？」','Walk over: "Want to be my partner?"',3,'你用友善感化了魔王！他開心得眼睛都亮了。','Your kindness won him over! His eyes light up with joy.'],
+     ['請老師幫他找組員','Ask the teacher to find him a partner',1,'找大人幫忙很好，自己伸出友誼的手會更溫暖。','Asking an adult helps. Offering friendship yourself is even warmer.'],
+     ['跟大家一起說「才不要跟魔王一組」','Join the others: "No way, not with the boss!"',0,'被排擠的感覺很難受，他其實只是想交朋友。','Being left out hurts. He just wants to make friends.']]},
+ {time:'10:00',ic:'🌱',zh:'綠校園市集',en:'Green Campus Market',stat:'spirit',sel:'dm',
+  sz:'逛體驗市集時，你想買一杯飲料。今年校慶的口號是「淨零正好」。',se:'At the market you want to buy a drink. This year\'s slogan is "Net-Zero Is Just Right."',
+  o:[['拿出自備的環保杯和吸管','Use your own reusable cup and straw',3,'自備環保杯減少垃圾，為地球續航出一份力！','A reusable cup cuts waste and helps the Earth!'],
+     ['用一次性杯子，喝完做好回收分類','Use a disposable cup and recycle it properly',1,'有做回收很好，下次試試自備環保杯！','Recycling is good. Try bringing your own cup next time!'],
+     ['喝完隨手把杯子丟在中庭','Leave the cup in the courtyard when you\'re done',0,'亂丟垃圾會弄髒校園，也傷害環境。','Littering dirties the campus and harms the environment.']]},
+ {time:'11:00',ic:'🗣️',zh:'課程博覽會：英語闖關',en:'Curriculum Expo: English Quest',stat:'brave',sel:'sm',
+  sz:'在課程博覽會的「校園生活英語闖關」，關主用英文問你：“Where is the library?”',se:'At the Campus English Quest, the host asks you: "Where is the library?"',
+  o:[['有點緊張也沒關係，用想得到的英文加上手勢回答','Answer with the English you know plus gestures, even if nervous',3,'管理緊張、勇敢開口，英文就會越說越好！','Managing nerves and speaking up makes your English better and better!'],
+     ['小聲說「I don\'t know」然後走開','Mumble "I don\'t know" and walk away',1,'說出來已經跨出一步了，下次再多試一句！','Saying something is a first step. Try one more sentence next time!'],
+     ['怕說錯，直接跳過這一關','Skip it because you\'re afraid of mistakes',0,'說錯沒關係，錯誤是學習的好朋友。','Mistakes are OK. They help you learn.']]},
+ {time:'13:30',ic:'🏃‍♀️',zh:'大隊接力賽',en:'Class Relay',stat:'team',sel:'rel',mini:'relay',
+  sz:'中、高年級大隊接力賽中，第三棒的阿哲交棒時掉棒了，他愣在原地，眼眶紅紅的。',se:'In the relay, third runner Zhe drops the baton. He freezes, his eyes turning red.',
+  o:[['大喊：「沒關係！快撿起來，我們追得回來！」','Shout: "It\'s OK! Pick it up, we can catch up!"',3,'你的鼓勵讓隊友重新振作，這就是團隊默契！','Your encouragement lifts him up. That\'s teamwork!'],
+     ['默默等他把棒子撿起來','Quietly wait for him to pick it up',1,'沒有責怪很好，再加一句鼓勵會更好。','Not blaming is good. A word of encouragement is better.'],
+     ['生氣地說：「都是你害的！」','Shout angrily: "It\'s all your fault!"',0,'責怪只會讓大家更難過，比賽還沒結束呢！','Blaming makes everyone feel worse, and the race isn\'t over!']]},
+ {time:'15:20',ic:'🏆',zh:'閉幕典禮・頒獎',en:'Closing & Awards',stat:'team',sel:'dm',
+  sz:'頒獎時，我們班差一點就拿到冠軍，有同學開始互相責怪。',se:'At the awards, your class just misses first place, and some classmates start blaming each other.',
+  o:[['提議大家輪流說出今天每個人最棒的表現','Suggest everyone share each person\'s best moment today',3,'把焦點放在努力與成長，讓全班更團結！','Focusing on effort and growth brings the class together!'],
+     ['安慰自己下次再努力','Tell yourself to try harder next time',1,'正向想法很好，也可以帶動全班一起。','Positive thinking is great. Share it with your class too.'],
+     ['跟著一起怪表現不好的同學','Join in blaming the kids who didn\'t do well',0,'責怪會讓班級分裂，大家都盡力了。','Blaming divides the class. Everyone tried their best.']]}
+];
+const SCN_BUILTIN=JSON.parse(JSON.stringify(SCN));
+function applyScn(list){const ok=(list||[]).filter(s=>s&&STATS[s.stat]&&SEL[s.sel]&&s.sz&&s.o&&s.o.length===3)
+  .map(s=>({...s,mini:['relay','ball'].includes(s.mini)?s.mini:undefined,o:s.o.map(o=>[o[0],o[1]||o[0],Number(o[2])||0,o[3]||'',o[4]||o[3]||''])}));
+  if(ok.length){SCN.length=0;ok.forEach(s=>SCN.push(s))}}
+let SC=null;
+function scnMax(){const m={hp:0,brave:0,team:0,spirit:0};SCN.forEach(s=>{m[s.stat]+=3;if(s.mini==='relay'){m.hp+=3;m.team+=3}if(s.mini==='ball'){m.hp+=3;m.spirit+=3}});Object.keys(m).forEach(k=>m[k]=m[k]||1);return m}
+function startScenario(){SC={i:0,pts:{hp:0,brave:0,team:0,spirit:0},picks:[],mini:{},phase:'story'};show('sScn');playMusic('map',{vol:.4});scnScene()}
+function scnScene(){const s=SCN[SC.i];SC.phase=s.mini&&!s.after&&!SC.mini[s.mini]?'mini':'story';SC.pick=null;
+  $('scnTime').textContent=s.time;$('scnTitle').innerHTML=`${s.ic} ${T(s.zh,s.en)}`;$('scnStep').textContent=`${SC.i+1} / ${SCN.length}`;
+  $('scnProg').style.width=(SC.i/SCN.length*100)+'%';
+  if(SC.phase==='mini'){startMini(s.mini);return}
+  $('miniUi').style.display='none';$('scnStory').style.display='block';
+  $('scnText').innerHTML=T(esc(s.sz),esc(s.se));
+  $('scnSel').innerHTML=`🧠 SEL：${T(SEL[s.sel][0],SEL[s.sel][1])} · ${STATS[s.stat][2]} ${T(STATS[s.stat][0],STATS[s.stat][1])}`;
+  SC.order=shuffle([0,1,2]);
+  $('scnOpts').innerHTML=SC.order.map((oi,k)=>`<button class="opt" data-o="${oi}"><span class="k">${'ABC'[k]}</span><span>${T(esc(s.o[oi][0]),esc(s.o[oi][1]))}</span></button>`).join('');
+  $('scnFb').style.display='none';$('scnNext').style.display='none';
+  cancelAnimationFrame(SC.raf);const loop=ts=>{drawStadium($('scnCv'),ts/1000,s);SC.raf=requestAnimationFrame(loop)};SC.raf=requestAnimationFrame(loop)}
+$('scnOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b||SC.pick!==null)return;const s=SCN[SC.i],oi=+b.dataset.o,o=s.o[oi];
+  SC.pick=oi;SC.pts[s.stat]+=o[2];SC.picks.push(o[2]);o[2]===3?sfx.ok():o[2]===1?sfx.click():sfx.ng();
+  $('scnOpts').querySelectorAll('.opt').forEach(x=>{x.disabled=true;const v=s.o[+x.dataset.o][2];if(+x.dataset.o===oi)x.classList.add(v===3?'ok':v===1?'mid':'ng');else if(v===3)x.classList.add('ok')});
+  const fb=$('scnFb');fb.innerHTML=`<b>${o[2]===3?'🌟 '+T('超棒的選擇！','Great choice!'):o[2]===1?'👍 '+T('還不錯！','Not bad!'):'💭 '+T('再想想看','Think again')}</b> <span class="gain">${STATS[s.stat][2]} +${o[2]}</span><br>${T(esc(o[3]),esc(o[4]))}`;
+  fb.style.display='block';$('scnNext').style.display='';$('scnNext').innerHTML=SC.i<SCN.length-1?T('下一幕 ▶','Next ▶'):T('查看結果 🏅','See Results 🏅');
+  if(s.slug)SC.slugHappy=o[2]===3};
+$('scnNext').onclick=()=>{sfx.click();const s=SCN[SC.i];if(s.mini&&s.after&&!SC.mini[s.mini]){SC.phase='mini';startMini(s.mini);return}SC.i++;if(SC.i>=SCN.length)scnResult();else scnScene()};
+$('scnQuit').onclick=()=>ask(T('離開情境模式？這次的進度不會保留。','Leave Sports Day Story? Progress will be lost.'),()=>{cancelAnimationFrame(SC.raf);clearInterval(SC.mt);SC=null;enterMap()});
+
+/* ---------- 場景繪製 ---------- */
+function drawStadium(cv,t,s){const c=cv.getContext('2d'),W=960,H=420;
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#6ec8ff');g.addColorStop(.45,'#c8ecff');c.fillStyle=g;c.fillRect(0,0,W,H);
+  // 看台
+  c.fillStyle='#3a2a7a';c.fillRect(0,110,W,80);
+  for(let r=0;r<4;r++)for(let i=0;i<48;i++){c.fillStyle=['#ff5ad8','#ffd23f','#5ad8ff','#6dffb0','#fff','#ff8a00'][(i*7+r*3)%6];const y=122+r*17+Math.sin(t*6+i+r)*(s.ic==='📣'?3:1);c.beginPath();c.arc(10+i*20+(r%2)*10,y,6,0,7);c.fill()}
+  // 萬國旗
+  c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(0,40);c.quadraticCurveTo(W/2,100,W,40);c.stroke();
+  for(let i=1;i<20;i++){const x=i*W/20,y=40+(1-Math.pow((x-W/2)/(W/2),2))*30;c.fillStyle=['#ff3b5c','#ffd23f','#2fd6ff','#6dffb0','#a36bff'][i%5];c.beginPath();c.moveTo(x-10,y);c.lineTo(x+10,y);c.lineTo(x,y+20+Math.sin(t*4+i)*3);c.closePath();c.fill()}
+  // 跑道
+  c.fillStyle='#4caf50';c.fillRect(0,190,W,H-190);c.fillStyle='#d9534f';c.fillRect(0,250,W,120);
+  c.strokeStyle='#fff';c.lineWidth=3;for(let i=0;i<5;i++){c.beginPath();c.moveTo(0,250+i*30);c.lineTo(W,250+i*30);c.stroke()}
+  mTxt(c,'創校34週年校慶運動會・綠動興嘉 活力出發',W/2,94,22,'#fff');
+  // 角色
+  const pk=SC&&SC.pick!==null&&SC.pick!==undefined?SCN[SC.i].o[SC.pick][2]:-1,hero=P?P.hero:'knight';
+  c.font='96px serif';c.textBaseline='middle';c.textAlign='center';
+  if(s.slug){drawSlug(c,690,362,.36,t,!!SC.slugHappy);drawChibi(c,300,402,.5,hero,t,{pose:pk===3?'cheer':'stand',expr:pk===3?'happy':pk===0?'wow':'smile',sweat:pk===0});
+    if(SC.slugHappy){c.font='50px serif';c.fillText('🎊',600,150+Math.sin(t*3)*8);c.fillText('📣',840,200)}}
+  else{const idx=SCN.indexOf(s),kid=['kidB','kidA','kidC'][idx%3],run=s.ic==='🏃'||s.ic==='🏃‍♀️';
+    c.fillText(s.ic,150,300+Math.sin(t*3)*8);
+    drawChibi(c,450,404,.5,hero,t,{pose:pk===3?'cheer':run?'run':'stand',expr:pk===3?'happy':pk===0?'wow':'smile',sweat:pk===0});
+    drawChibi(c,750,404,.5,kid,t,{pose:pk===3?'jump':'stand',expr:pk===3?'happy':pk===0?'wow':'calm',ph:1,sweat:pk===0})}
+  c.textBaseline='alphabetic';
+  c.fillStyle='#fff';c.beginPath();c.roundRect(14,14,124,48,24);c.fill();c.strokeStyle=INK;c.lineWidth=4;c.stroke();mTxt(c,s.time,76,39,26,'#ff4f9a');
+}
+
+/* ---------- 小遊戲 ---------- */
+function startMini(kind){$('scnStory').style.display='none';const ui=$('miniUi');ui.style.display='block';
+  const M=SC.m={kind,phase:'ready',taps:0,t0:0,pos:0,ai:0,pass:0,passOk:0,marker:0,dir:1};
+  $('miniInfo').innerHTML=kind==='relay'?T('🏃 大隊接力：連續點擊「衝刺」追上對手，再抓準時機在<b>綠色區</b>交棒（共 3 次）！','🏃 Relay: Tap SPRINT fast to catch up, then pass the baton in the <b>green zone</b> (3 times)!')
+    :T('🎯 趣味競賽－推大球：拚命點擊「用力推」，比對手先把大球推過終點線！','🎯 Fun Games – Ball Push: Tap PUSH as fast as you can to roll the giant ball past the finish line first!');
+  $('tapBtn').innerHTML=T('準備好了！開始','Ready! Start');$('tapBtn').className='btn';$('miniRes').style.display='none';
+  cancelAnimationFrame(SC.raf);const loop=ts=>{drawMini(ts/1000);SC.raf=requestAnimationFrame(loop)};SC.raf=requestAnimationFrame(loop)}
+function miniTap(){const M=SC&&SC.m;if(!M||SC.phase!=='mini')return;
+  if(M.phase==='ready'){M.phase=M.kind==='relay'?'run':'pull';M.t0=performance.now();$('tapBtn').innerHTML=M.kind==='relay'?T('💨 衝刺！','💨 SPRINT!'):T('💪 用力推！','💪 PUSH!');$('tapBtn').className='btn p';sfx.click();return}
+  if(M.phase==='run'||M.phase==='pull'){M.taps++;beep([500+M.taps%5*80],'square',.03,.03);if(M.phase==='run')M.pos=Math.min(1,M.pos+.03);else M.pos+=.035;return}
+  if(M.phase==='pass'){const ok=Math.abs(M.marker-.5)<.12;M.pass++;if(ok){M.passOk++;sfx.ok()}else sfx.ng();toast(ok?T('完美交棒！','Perfect pass!'):T('差一點…','Almost…'),900);
+    if(M.pass>=3)miniEnd();return}}
+$('tapBtn').onclick=miniTap;
+addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&SC&&SC.phase==='mini'&&$('sScn').classList.contains('on')){e.preventDefault();miniTap()}});
+function drawMini(t){const M=SC.m,cv=$('scnCv'),c=cv.getContext('2d'),W=960,H=420,now=performance.now(),el=(now-M.t0)/1000;
+  c.fillStyle='#4caf50';c.fillRect(0,0,W,H);c.fillStyle='#3a2a7a';c.fillRect(0,0,W,70);
+  for(let i=0;i<48;i++){c.fillStyle=['#ff5ad8','#ffd23f','#5ad8ff','#fff'][i%4];c.beginPath();c.arc(10+i*20,35+Math.sin(t*8+i)*4,7,0,7);c.fill()}
+  c.textAlign='center';c.textBaseline='middle';
+  if(M.kind==='relay'){
+    c.fillStyle='#d9534f';c.fillRect(0,110,W,240);c.strokeStyle='#fff';c.lineWidth=3;for(let i=0;i<5;i++){c.beginPath();c.moveTo(0,110+i*60);c.lineTo(W,110+i*60);c.stroke()}
+    c.fillStyle='#fff';c.fillRect(W-60,110,8,240);
+    if(M.phase==='run'){M.ai=Math.min(1,el/6.5);if(el>=6||M.pos>=1){M.phase='pass';M.runTime=el;$('tapBtn').innerHTML=T('🤝 交棒！','🤝 PASS!');$('tapBtn').className='btn c'}}
+    if(M.phase==='pass'){M.marker+=M.dir*.018*(1+M.pass*.35);if(M.marker>1||M.marker<0){M.dir*=-1;M.marker=Math.max(0,Math.min(1,M.marker))}}
+    const lanes=[[M.ai*.92,'kidA'],[M.pos,P.hero],[M.ai*.85,'kidB'],[M.ai*.97,'kidC']],moving=M.phase==='run'||M.phase==='pass';
+    lanes.forEach(([p,k],i)=>{const x=60+p*(W-140),y=166+i*60;drawChibi(c,x,y,.17,k,t,{pose:moving?'run':'stand',expr:i===1?'brave':'smile',ph:i});if(i===1)mTxt(c,TP('我','ME'),x+40,y-70,20,'#ffd23f')});
+    if(M.phase==='pass'||M.phase==='done'){c.fillStyle='#0e0832dd';c.fillRect(180,360,600,50);c.fillStyle='#ff3b5c';c.fillRect(190,370,580,30);c.fillStyle='#6dffb0';c.fillRect(190+580*.38,370,580*.24,30);
+      c.fillStyle='#fff';c.fillRect(190+580*M.marker-5,362,10,46);c.font='900 18px "Noto Sans TC",sans-serif';c.fillText(`${M.passOk} / ${M.pass}`,840,385)}
+    if(M.phase==='run'){c.fillStyle='#fff';c.font='900 28px Fredoka,sans-serif';c.fillText(Math.max(0,6-el).toFixed(1),W/2,385)}
+  }else{
+    if(M.phase==='pull'){M.ai=el/8.5;M.prog=Math.min(1,M.taps/40);if(M.prog>=1||M.ai>=1){M.win=M.prog>=1;M.phase='done';miniEnd()}}
+    const prog=M.prog||0;c.fillStyle='#d9534f';c.fillRect(0,120,W,230);c.strokeStyle='#fff';c.lineWidth=3;[120,235,350].forEach(y=>{c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()});
+    c.fillStyle='#fff';for(let y=120;y<350;y+=20){c.fillStyle=(y/20)%2?'#fff':'#111';c.fillRect(W-70,y,14,20)}
+    c.font='900 20px "Noto Sans TC",sans-serif';c.fillStyle='#ffd23f';c.textAlign='left';c.fillText(TP('我們','US'),10,140);c.fillStyle='#fff';c.fillText(TP('對手','THEM'),10,255);c.textAlign='center';
+    const lane=(p,y,col,team)=>{const x=80+p*(W-200);team.forEach((k,i)=>{if(k==='slug')drawSlug(c,x-110-i*40,y+30,.13,t,true);else drawChibi(c,x-78-i*60,y+50,.19,k,t,{pose:'run',expr:'brave',ph:i})});
+      c.save();c.translate(x,y);c.rotate(p*12);const g=c.createRadialGradient(-15,-15,5,0,0,48);g.addColorStop(0,'#fff');g.addColorStop(1,col);c.fillStyle=g;c.beginPath();c.arc(0,0,48,0,7);c.fill();c.strokeStyle=INK;c.lineWidth=5;c.stroke();
+      c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=5;c.beginPath();c.arc(0,0,30,-.5,1);c.stroke();c.restore()};
+    lane(prog,178,'#3b9dff',SC.slugHappy?[P.hero,'slug']:[P.hero,'kidB']);lane(Math.min(1,M.ai),293,'#ff9a1f',['kidA','kidC']);
+    if(M.phase==='pull'){c.fillStyle='#fff';c.font='900 24px Fredoka,sans-serif';c.fillText(`${M.taps}`,W/2,392)}}
+  c.textBaseline='alphabetic'}
+function miniEnd(){const M=SC.m;M.phase='done';let hp,other,win,txt;
+  if(M.kind==='relay'){hp=M.pos>=1?3:M.pos>.7?2:1;other=M.passOk;win=M.pos>=1&&M.passOk>=2;SC.pts.hp+=hp;SC.pts.team+=other;
+    txt=T(`衝刺 ${M.taps} 下、成功交棒 ${M.passOk}/3`,`${M.taps} taps, ${M.passOk}/3 perfect passes`)+`<br>❤️ +${hp} · 🤝 +${other}`}
+  else{win=!!M.win;hp=M.taps>=36?3:M.taps>=24?2:1;other=win?3:2;SC.pts.hp+=hp;SC.pts.spirit+=other;
+    txt=(win?T('🎉 我們贏了！','🎉 We won!'):T('😮 差一點點！','😮 So close!'))+'<br>'+T(`用力推了 ${M.taps} 下`,`${M.taps} pushes`)+`<br>❤️ +${hp} · ⚡ +${other}`}
+  SC.mini[M.kind]={taps:M.taps,ok:M.passOk||0,win};win?sfx.win():sfx.lv();
+  const r=$('miniRes');r.innerHTML=`<b>${txt}</b><div class="acts"><button class="btn" id="miniGo">${T('繼續劇情 ▶','Continue ▶')}</button></div>`;r.style.display='block';
+  $('tapBtn').className='btn g';$('tapBtn').disabled=true;
+  $('miniGo').onclick=()=>{$('tapBtn').disabled=false;if(SCN[SC.i].after){SC.i++;if(SC.i>=SCN.length){scnResult();return}}scnScene()}}
+
+/* ---------- 結果 ---------- */
+function scnResult(){cancelAnimationFrame(SC.raf);const mx=scnMax(),val={};Object.keys(STATS).forEach(k=>val[k]=Math.round(SC.pts[k]/mx[k]*100));
+  const great=SC.picks.filter(p=>p===3).length,avg=Math.round((val.hp+val.brave+val.team+val.spirit)/4);
+  const coins=20+great*5,exp=40+great*10;
+  if(P){P.coins+=coins;P.exp+=exp;while(P.exp>=P.lv*100){P.exp-=P.lv*100;P.lv++}P.sports=Math.max(P.sports||0,avg);save()}
+  const selCount={};SCN.forEach((s,i)=>{selCount[s.sel]=(selCount[s.sel]||0)+(SC.picks[i]===3?1:0)});
+  queueRecord({type:'scenario',time:new Date().toISOString(),grade:P.grade,cls:P.cls,seat:P.seat,name:P.name,hero:P.hero,
+    hp:val.hp,brave:val.brave,team:val.team,spirit:val.spirit,avg,great,picks:SC.picks.join(''),relay:SC.mini.relay?`${SC.mini.relay.taps}/${SC.mini.relay.ok}`:'',ball:SC.mini.ball?`${SC.mini.ball.taps}/${SC.mini.ball.win?'W':'L'}`:'',lang:LANG});
+  sfx.win();
+  dlg(`<div class="center"><div class="big" style="font-size:30px">${T('🏟️ 運動會情境任務完成！','🏟️ Sports Day Story Complete!')}</div><p class="small" style="margin:4px 0">🕓 16:00 ${T('放學囉！今天辛苦了！','Dismissal! Great job today!')}</p>
+    <p class="small">PLAYER STATUS · ${T('玩家狀態','Player Status')}</p></div>
+    <div class="sres">${Object.keys(STATS).map(k=>`<div class="srow"><span>${STATS[k][2]} ${T(STATS[k][0],STATS[k][1])}</span><div class="bar sbar"><i style="width:0;background:linear-gradient(90deg,${STATS[k][3]},#fff)" data-w="${val[k]}"></i></div><b>${val[k]>=90?'<span class="max">MAX</span>':val[k]}</b></div>`).join('')}</div>
+    <h3 style="margin:14px 0 6px;color:var(--cyan)">🧠 SEL ${T('社會情緒學習','Social-Emotional Learning')}</h3>
+    <div class="selg">${Object.keys(SEL).map(k=>{const n=SCN.filter(s=>s.sel===k).length,g=selCount[k]||0;return `<div><span>${T(SEL[k][0],SEL[k][1])}</span><b>${'★'.repeat(g)}${'☆'.repeat(n-g)}</b></div>`}).join('')}</div>
+    <div class="rew"><div>${great}/${SCN.length}<small>${T('最佳選擇','Best choices')}</small></div><div>+${exp}<small>${U('exp')}</small></div><div>+${coins}<small>${U('coins')}</small></div></div>
+    <p class="center small" id="scnUp">${API?U('saving'):U('local')}</p>
+    <div class="acts"><button class="btn p" id="scnAgain">${T('再玩一次','Play Again')}</button><button class="btn" id="scnMap">${U('toMap')}</button></div>`);
+  setTimeout(()=>document.querySelectorAll('.sbar i').forEach(i=>i.style.width=i.dataset.w+'%'),100);
+  flush().then(ok=>{const el=$('scnUp');if(el&&API)el.innerHTML=ok?U('saved'):U('saveFail')});
+  $('scnAgain').onclick=()=>{closeDlg();startScenario()};$('scnMap').onclick=()=>{closeDlg();SC=null;enterMap()}}
+$('openScn').onclick=()=>{sfx.click();startScenario()};
+
+
+/* ================= 活動資訊（依邀請卡） ================= */
+const EVENT_FLOW=[['08:10','序幕表演（二、四、六年級）','Opening performance (Grades 2, 4, 6)'],['08:25','創意進場（一、三、五年級）','Creative parade (Grades 1, 3, 5)'],
+ ['08:30','開幕典禮','Opening ceremony'],['09:40','低年級短跑賽','Sprint races (Grades 1–2)'],['09:50','中、高年級短跑決賽','Sprint finals (Grades 3–6)'],
+ ['10:00','趣味競賽、體驗市集','Fun games & market'],['13:30','中、高年級大隊接力賽','Class relay (Grades 3–6)'],['15:20','閉幕典禮、頒獎','Closing ceremony & awards'],['16:00','放學','Dismissal']];
+const EVENT_SERIES=[['115.11.30–12.11','田徑預賽（運動場）、中高年級跳繩比賽（籃球場）、競技疊杯比賽（中廊）','Track prelims (sports field), jump rope for Grades 3–6 (basketball court), sport stacking (corridor)'],
+ ['115.12.12 09:30–11:20','退休同事暨家長會茶會（校長室）','Tea gathering for retired staff & PTA (Principal\'s office)'],
+ ['115.12.12 09:30–15:30','課程博覽會「綠動興嘉・地球續航」：嘉義市自造中心體驗、校園生活英語闖關、童軍活動及綠校園市集（一樓中廊及兩側中庭）','Curriculum Expo "Green Xingjia · Sustaining Our Earth": maker center, Campus English Quest, scouting & green market (1F corridor and courtyards)'],
+ ['115.12.24 19:30–20:10','國際管樂節戶外音樂會（中正公園，興嘉國小管樂團）','International Band Festival outdoor concert (Zhongzheng Park, Xingjia Wind Band)'],
+ ['115.12.28 09:30–10:30','香港崇山管樂團交流（體育館）','Exchange with the Hong Kong 崇山 Wind Band (gym)']];
+function openInfo(){const now=new Date(),isDay=now.getFullYear()===2026&&now.getMonth()===11&&now.getDate()===12,hm=now.getHours()*60+now.getMinutes();
+  let cur=-1;if(isDay)EVENT_FLOW.forEach((r,i)=>{const [h,m]=r[0].split(':').map(Number);if(hm>=h*60+m)cur=i});
+  dlg(`<h2>${T('📅 活動資訊','📅 Event Info')}</h2>
+  <p style="margin:8px 0 4px;font-weight:900;color:var(--gold)">${T('創校34週年校慶運動會暨課程博覽會','34th Anniversary Sports Day & Curriculum Expo')}</p>
+  <p class="small" style="margin:0">${T('115年12月12日（星期六）上午 8:30 起・本校運動場','Saturday, Dec 12, 2026 · from 8:30 am · School sports field')}</p>
+  <div class="slogan" style="margin:12px 0">三四起跑・淨零正好・綠動興嘉・活力出發</div>
+  <h3 style="color:var(--cyan);margin:12px 0 4px">${T('運動會流程','Sports Day Schedule')}</h3>
+  <table><tbody>${EVENT_FLOW.map((r,i)=>`<tr${i===cur?' class="top1"':''}><td style="white-space:nowrap;width:4.5em" class="px">${r[0]}</td><td>${T(r[1],r[2])}${i===cur?' ◀ NOW':''}</td></tr>`).join('')}</tbody></table>
+  <h3 style="color:var(--cyan);margin:14px 0 4px">${T('校慶系列活動','Anniversary Events')}</h3>
+  <table><tbody>${EVENT_SERIES.map(r=>`<tr><td style="white-space:nowrap;color:var(--gold);font-weight:700">${r[0]}</td><td>${T(r[1],r[2])}</td></tr>`).join('')}</tbody></table>
+  <div class="acts"><button class="btn g" id="infoClose">${U('close')}</button></div>`);$('infoClose').onclick=closeDlg}
+$('goInfo').onclick=$('openInfo').onclick=()=>{sfx.click();openInfo()};
+
+/* ================= 管理者後台 ================= */
+const ADM={pw:null,qs:[],stage:0,kw:'',tab:'q',info:null};
+try{ADM.pw=sessionStorage.getItem('bq_adm')}catch(e){}
+async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function adm(action,data={}){let d;
+  try{d=await post({action,pw:ADM.pw,...data})}catch(e){toast('⚠️ 連線失敗，請稍後再試',3000);throw e}
+  if(!d||!d.ok){if(d&&d.error==='auth'){ADM.pw=null;try{sessionStorage.removeItem('bq_adm')}catch(e){}toast('🔒 密碼錯誤或已登出，請重新登入',3000)}
+    else toast('⚠️ '+esc((d&&d.error)||'發生錯誤'),3000);throw new Error((d&&d.error)||'error')}
+  return d}
+function openAdminLogin(){
+  if(!API){dlg(`<h2>🔐 管理者登入</h2><p>尚未連接 Google 試算表。請先部署 Code.gs，並把網址貼到 index.html 的 <b>GAS_URL</b>。</p><div class="acts"><button class="btn g" id="aX">關閉</button></div>`);$('aX').onclick=closeDlg;return}
+  dlg(`<h2>🔐 管理者登入</h2><p class="small">密碼設定在 Code.gs 最上方的 ADMIN_PASSWORD</p>
+    <form id="aF"><label for="aPw">管理者密碼</label><input id="aPw" type="password" autocomplete="current-password">
+    <div class="acts"><button type="button" class="btn g" id="aX">取消</button><button class="btn" type="submit">登入 ▶</button></div></form>`);
+  $('aX').onclick=closeDlg;setTimeout(()=>$('aPw').focus(),60);
+  $('aF').onsubmit=async e=>{e.preventDefault();const v=$('aPw').value;if(!v)return;ADM.pw=await sha256(v);
+    try{ADM.info=await adm('adminLogin');try{sessionStorage.setItem('bq_adm',ADM.pw)}catch(e){}closeDlg();openAdmin()}catch(e){}}}
+function openAdmin(){B=null;stopMusic();show('sAdmin');admTab(ADM.tab)}
+function admTab(t){ADM.tab=t;document.querySelectorAll('#admTabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  $('admBody').innerHTML='<p class="center small">讀取中…</p>';({q:admQ,sync:admSync,stat:admStat})[t]().catch(()=>{$('admBody').innerHTML='<p class="center small">讀取失敗，請重新登入或稍後再試。</p>'})}
+$('admTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){sfx.click();admTab(b.dataset.tab)}};
+$('admOut').onclick=()=>{ADM.pw=null;try{sessionStorage.removeItem('bq_adm')}catch(e){}show('sTitle');$('titleArt')._start()};
+$('goAdmin').onclick=()=>{sfx.click();ADM.pw?openAdmin():openAdminLogin()};
+
+/* ---------- 題庫管理 ---------- */
+async function admQ(reload=true){
+  if(reload){const d=await adm('adminQuestions');ADM.qs=d.questions||[]}
+  const kw=ADM.kw.toLowerCase();
+  const list=ADM.qs.filter(q=>(!ADM.stage||q.stage===ADM.stage)&&(!kw||(q.qz+' '+q.qe+' '+q.oz.join(' ')+' '+q.oe.join(' ')).toLowerCase().includes(kw)));
+  const cnt=s=>ADM.qs.filter(q=>!s||q.stage===s).length;
+  $('admBody').innerHTML=`<div class="admbar"><div class="top" style="justify-content:flex-start;margin:0">${[0,1,2,3,4,5,6].map(s=>`<button class="chip${ADM.stage===s?' on':''}" data-st="${s}">${s?STAGES[s-1].ic+' '+STAGES[s-1].zh:'全部'} · ${cnt(s)}</button>`).join('')}</div>
+    <div class="admrow"><input id="aKw" placeholder="🔍 搜尋題目或選項，按 Enter" value="${esc(ADM.kw)}"><button class="btn" id="aNew">＋ 新增題目</button></div></div>
+    <p class="small">${ADM.qs.length?`顯示 ${list.length} / ${ADM.qs.length} 題・修改後學生重新整理網頁即可看到`:'試算表題庫還是空的，遊戲目前使用內建題庫。到「🔄 匯入內建資料」可一鍵寫入 51 題。'}</p>
+    <div class="aqlist">${list.map(q=>`<div class="aq${q.on?'':' off'}"><span class="ast">${STAGES[q.stage-1].ic} ${q.stage}</span>
+      <div class="atx"><b>${esc(q.qz)}</b>${q.qe?`<small>${esc(q.qe)}</small>`:''}<small class="aans">✔ ${'ABCD'[q.ans]}．${esc(q.oz[q.ans])}</small></div>
+      <div class="abtn"><button class="chip" data-tog="${q.row}" title="啟用/停用">${q.on?'✅ 啟用':'⛔ 停用'}</button><button class="chip" data-ed="${q.row}" aria-label="修改">✏️</button><button class="chip" data-del="${q.row}" aria-label="刪除">🗑️</button></div></div>`).join('')}</div>`;
+  const body=$('admBody');
+  body.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{ADM.stage=+b.dataset.st;admQ(false)});
+  $('aKw').onkeydown=e=>{if(e.key==='Enter'){ADM.kw=e.target.value.trim();admQ(false)}};
+  $('aKw').onchange=e=>{ADM.kw=e.target.value.trim();admQ(false)};
+  $('aNew').onclick=()=>admEdit(0);
+  body.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>admEdit(+b.dataset.ed));
+  body.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const q=ADM.qs.find(x=>x.row===+b.dataset.del);
+    ask(`確定刪除這一題？<br><small>${esc(q.qz)}</small>`,async()=>{try{await adm('adminDeleteQ',{row:q.row,qz:q.qz});toast('🗑️ 已刪除');LS.removeItem('bq_qcache');loadQuestions();admQ()}catch(e){admQ()}})});
+  body.querySelectorAll('[data-tog]').forEach(b=>b.onclick=async()=>{const q=ADM.qs.find(x=>x.row===+b.dataset.tog);
+    try{await adm('adminToggleQ',{row:q.row,qz:q.qz,on:!q.on});q.on=!q.on;LS.removeItem('bq_qcache');loadQuestions();admQ(false)}catch(e){admQ()}});
+}
+function admEdit(row){
+  const q=row?ADM.qs.find(x=>x.row===row):{stage:ADM.stage||1,qz:'',qe:'',oz:['','','',''],oe:['','','',''],ans:0,ez:'',ee:'',on:true};
+  dlg(`<h2>${row?'✏️ 修改題目':'＋ 新增題目'}</h2><form id="qF">
+    <label for="qSt">關卡</label><select id="qSt">${STAGES.map(s=>`<option value="${s.id}"${s.id===q.stage?' selected':''}>${s.id}．${s.ic} ${s.zh}（${s.tz}）</option>`).join('')}</select>
+    <label for="qZ">題目（中文）*</label><textarea id="qZ" rows="2">${esc(q.qz)}</textarea>
+    <label for="qE">Question（English）</label><textarea id="qE" rows="2">${esc(q.qe)}</textarea>
+    <label>選項（點左邊圓圈設為正確答案；英文留空會顯示中文）</label>
+    ${[0,1,2,3].map(i=>`<div class="qopt"><input type="radio" name="qA" value="${i}"${q.ans===i?' checked':''} aria-label="選項 ${'ABCD'[i]} 為正確答案"><span class="k2">${'ABCD'[i]}</span>
+      <input id="qOz${i}" placeholder="中文選項 *" value="${esc(q.oz[i])}"><input id="qOe${i}" placeholder="English" value="${esc(q.oe[i]===q.oz[i]?'':q.oe[i])}"></div>`).join('')}
+    <label for="qEz">解說（中文）</label><input id="qEz" value="${esc(q.ez)}">
+    <label for="qEe">Explanation（English）</label><input id="qEe" value="${esc(q.ee)}">
+    <label class="chk"><input type="checkbox" id="qOn"${q.on?' checked':''}> 啟用這一題</label>
+    <div class="acts"><button type="button" class="btn g" id="qX">取消</button><button class="btn" type="submit">💾 儲存到試算表</button></div></form>`);
+  $('qX').onclick=closeDlg;
+  $('qF').onsubmit=async e=>{e.preventDefault();const v=id=>$(id).value.trim();
+    const nq={row:row||0,origQz:row?q.qz:'',stage:+$('qSt').value,qz:v('qZ'),qe:v('qE'),oz:[0,1,2,3].map(i=>v('qOz'+i)),oe:[0,1,2,3].map(i=>v('qOe'+i)),
+      ans:+((document.querySelector('input[name=qA]:checked')||{value:0}).value),ez:v('qEz'),ee:v('qEe'),on:$('qOn').checked};
+    if(!nq.qz||nq.oz.some(x=>!x)){toast('題目和四個中文選項都要填喔');return}
+    try{await adm('adminSaveQ',{q:nq});closeDlg();toast('✅ 已儲存到試算表');LS.removeItem('bq_qcache');loadQuestions();admQ()}catch(e){}}}
+
+/* ---------- 匯入內建資料 ---------- */
+async function admSync(){const d=await adm('adminLogin');ADM.info=d;
+  $('admBody').innerHTML=`<div class="acard"><h3>📚 闖關題庫</h3><p>試算表「題庫」目前 <b>${d.qCount}</b> 題，遊戲內建 <b>${DEFAULT_Q.length}</b> 題。</p>
+      <p class="small">試算表裡某一關沒有題目時，遊戲會自動使用那一關的內建題目。</p>
+      <div class="acts" style="justify-content:flex-start"><button class="btn c" data-imp="q-append">＋ 附加內建題目</button><button class="btn p" data-imp="q-replace">♻️ 清空後重建</button></div></div>
+    <div class="acard"><h3>🏟️ 運動會情境題庫</h3><p>試算表「情境題庫」目前 <b>${d.sCount}</b> 幕，遊戲內建 <b>${SCN_BUILTIN.length}</b> 幕。</p>
+      <p class="small">匯入後可在試算表直接修改時間、情境、選項、分數（3 最佳／1 尚可／0 待加強）與回饋；「啟用」填 N 可隱藏該幕。試算表有情境時，遊戲會改用試算表內容。</p>
+      <div class="acts" style="justify-content:flex-start"><button class="btn c" data-imp="s-append">＋ 附加內建情境</button><button class="btn p" data-imp="s-replace">♻️ 清空後重建</button></div></div>
+    <div class="acard"><h3>📄 Google 試算表</h3><p><a href="${esc(d.url)}" target="_blank" rel="noopener">開啟試算表 ↗</a></p></div>`;
+  $('admBody').querySelectorAll('[data-imp]').forEach(b=>b.onclick=()=>{const [kind,mode]=b.dataset.imp.split('-'),isQ=kind==='q';
+    const name=isQ?'題庫':'情境題庫',n=isQ?DEFAULT_Q.length:SCN_BUILTIN.length;
+    ask(mode==='replace'?`確定要<b>清空</b>試算表「${name}」，再寫入內建的 ${n} ${isQ?'題':'幕'}？<br><small>試算表原有的內容會被刪除。</small>`:`把內建的 ${n} ${isQ?'題':'幕'}附加到試算表「${name}」最後面？`,async()=>{
+      const items=isQ?DEFAULT_Q.map(q=>({stage:q.stage,qz:q.qz,qe:q.qe,oz:q.oz,oe:q.oe.map((x,i)=>x===q.oz[i]?'':x),ans:q.ans,ez:q.ez,ee:q.ee,on:true})):SCN_BUILTIN;
+      try{const r=await adm(isQ?'adminImportQ':'adminImportS',{items,mode});toast(`✅ 已寫入 ${r.added} ${isQ?'題':'幕'}`);LS.removeItem(isQ?'bq_qcache':'bq_scache');loadQuestions();admSync()}catch(e){}})})}
+
+/* ---------- 成績統計 ---------- */
+async function admStat(){const s=(await adm('adminStats')).stats;
+  $('admBody').innerHTML=`<div class="rew" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))"><div>${s.players}<small>玩家人數</small></div><div>${s.records}<small>闖關次數</small></div><div>${s.boss}<small>感化魔王人數</small></div><div>${s.scnPlays}<small>情境模式次數</small></div></div>
+    <h3>各關答對率</h3><table><thead><tr><th>關卡</th><th class="n">挑戰</th><th class="n">感化成功</th><th class="n">答對率</th></tr></thead>
+      <tbody>${s.stages.map(x=>`<tr><td>${STAGES[x.stage-1].ic} ${STAGES[x.stage-1].zh}</td><td class="n">${x.plays}</td><td class="n">${x.wins}</td><td class="n">${x.rate}%</td></tr>`).join('')}</tbody></table>
+    <h3>各年級概況</h3><div class="scroll"><table><thead><tr><th>年級</th><th class="n">玩家</th><th class="n">平均總分</th><th class="n">感化魔王</th><th class="n">情境次數</th><th class="n">❤️</th><th class="n">🔥</th><th class="n">🤝</th><th class="n">⚡</th></tr></thead>
+      <tbody>${s.grades.map(g=>`<tr><td>${g.grade} 年級</td><td class="n">${g.players}</td><td class="n">${g.avgScore}</td><td class="n">${g.boss}</td><td class="n">${g.scn}</td><td class="n">${g.hp}</td><td class="n">${g.brave}</td><td class="n">${g.team}</td><td class="n">${g.spirit}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">❤️ 體力值　🔥 勇氣值　🤝 團隊默契　⚡ 熱血指數（情境模式平均）。每筆詳細資料在試算表「紀錄」「玩家」「情境紀錄」。</p>`}
+
+/* ================= 事件 ================= */
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;LS.setItem('bq_lang',LANG);sfx.click();applyLang()});
+$('sndBtn').onclick=()=>{SND=!SND;LS.setItem('bq_snd',SND?'1':'0');applyLang();sfx.click();if(!CINE.on)bgMusic()};
+$('musBtn').onclick=()=>{MUSIC=!MUSIC;LS.setItem('bq_music',MUSIC?'1':'0');applyLang();if(!CINE.on)bgMusic()};
+$('goIntro').onclick=()=>playCine('intro',()=>{show('sTitle');$('titleArt')._start()});
+$('cinePlay').onclick=()=>{LS.setItem('bq_seen','1');playCine('intro',()=>{show('sTitle');$('titleArt')._start()})};
+$('cineNo').onclick=()=>{LS.setItem('bq_seen','1');$('cine').classList.remove('on')};
+$('cineSkip').onclick=()=>{LS.setItem('bq_seen','1');if(CINE.on)endCine();else $('cine').classList.remove('on')};
+$('introCv').onclick=()=>{if(CINE.on&&performance.now()-CINE.started>(CINE.mode==='outro'?6000:52000))endCine()};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);if(b.dataset.go==='sTitle')$('titleArt')._start()});
+$('goStart').onclick=()=>{sfx.click();pickHero=null;$('fName').value='';renderHeroes();show('sLogin')};
+$('goContinue').onclick=()=>{const k=LS.getItem('bq_last'),d=k&&LS.getItem(k);if(d){P=JSON.parse(d);sfx.win();enterMap()}};
+$('logout').onclick=()=>ask(U('logoutQ'),()=>{P=null;stopMusic();LS.removeItem('bq_last');refreshTitle();show('sTitle');$('titleArt')._start()});
+$('dlg').onclick=e=>{if(e.target.id==='dlg'&&!B)closeDlg()};
+function refreshTitle(){const k=LS.getItem('bq_last');$('goContinue').style.display=k&&LS.getItem(k)?'':'none'}
+refreshTitle();applyLang();loadQuestions();
+document.fonts.ready.then(()=>{for(const k in HIMG)delete HIMG[k];applyLang()});
+try{const c=JSON.parse(LS.getItem('bq_scache')||'null');if(c&&c.length)applyScn(c)}catch(e){}
+if(location.search.includes('admin'))openAdminLogin();else if(!LS.getItem('bq_seen'))introGate();}
+</script>
+</body>
+</html>
