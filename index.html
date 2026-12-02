@@ -224,6 +224,7 @@ textarea{width:100%;font:400 18px Huninn,"Noto Sans TC",sans-serif;padding:8px 1
 .acard{background:#f3f8ff;border:3px solid var(--ink);border-radius:20px;padding:14px 16px;margin-bottom:14px}
 .acard a{color:var(--blue)}
 #sAdmin h3{margin:16px 0 6px;color:var(--blue)}
+.ptab td,.ptab th{padding:7px 6px}.ptab .chip{min-height:36px;padding:2px 8px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .sopt{display:grid;gap:6px;background:#f3f8ff;border:3px solid var(--ink);border-radius:18px;padding:10px 12px;margin:8px 0}
 .sopt-h{display:flex;gap:8px;align-items:center}.sopt-h select{min-height:42px;font-size:16px;width:auto}
@@ -339,7 +340,7 @@ textarea{width:100%;font:400 18px Huninn,"Noto Sans TC",sans-serif;padding:8px 1
   <section class="screen" id="sAdmin">
     <div class="box hud"><h2>🔐 管理者後台</h2><div class="grow"></div><button class="chip" id="admOut">登出 ✕</button></div>
     <div class="top" style="justify-content:flex-start;margin-top:16px" id="admTabs">
-      <button class="chip on" data-tab="q">📚 題庫管理</button><button class="chip" data-tab="s">🏟️ 情境題庫</button><button class="chip" data-tab="sync">🔄 匯入內建資料</button><button class="chip" data-tab="stat">📊 成績統計</button><button class="chip" data-tab="pw">🔑 修改密碼</button></div>
+      <button class="chip on" data-tab="q">📚 題庫管理</button><button class="chip" data-tab="s">🏟️ 情境題庫</button><button class="chip" data-tab="p">🏆 排行榜管理</button><button class="chip" data-tab="sync">🔄 匯入內建資料</button><button class="chip" data-tab="stat">📊 成績統計</button><button class="chip" data-tab="pw">🔑 修改密碼</button></div>
     <div class="box c" id="admBody"></div>
   </section>
 
@@ -980,7 +981,7 @@ async function openBoard(grade){
   const body=$('bBody');if(!body)return;
   if(!rows.length){body.innerHTML=`<p class="center">${U('noData')}</p>`;return}
   body.innerHTML=`<table><thead><tr><th>${UP('rank')}</th><th>${UP('player')}</th><th class="n">${UP('lv')}</th><th class="n">${UP('score')}</th><th>${UP('boss')}</th></tr></thead><tbody>${
-    rows.slice(0,30).map((r,i)=>{const h=HEROES.find(x=>x.id===r.hero);return `<tr class="${i<3?'top1':''}"><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${h?`<img class="mini" src="${heroImg(h.id)}" alt="">`:''}${esc(r.grade)}${esc(String(r.cls).padStart(2,'0'))} ${esc(maskName(r.name))}</td><td class="n">${esc(r.level)}</td><td class="n">${esc(r.totalScore)}</td><td>${r.boss===true||r.boss==='TRUE'?'👑':''}</td></tr>`}).join('')}</tbody></table>`}
+    rows.slice(0,50).map((r,i)=>{const h=HEROES.find(x=>x.id===r.hero);return `<tr class="${i<3?'top1':''}"><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${h?`<img class="mini" src="${heroImg(h.id)}" alt="">`:''}${esc(r.grade)}${esc(String(r.cls).padStart(2,'0'))} ${esc(maskName(r.name))}</td><td class="n">${esc(r.level)}</td><td class="n">${esc(r.totalScore)}</td><td>${r.boss===true||r.boss==='TRUE'?'👑':''}</td></tr>`}).join('')}</tbody></table>`}
 
 
 /* ================= 開場/結局動畫（與校慶動畫同一套繪圖） ================= */
@@ -1554,7 +1555,7 @@ function openInfo(){const now=new Date(),isDay=now.getFullYear()===2026&&now.get
 $('goInfo').onclick=$('openInfo').onclick=()=>{sfx.click();openInfo()};
 
 /* ================= 管理者後台 ================= */
-const ADM={pw:null,qs:[],ss:[],stage:0,kw:'',tab:'q',info:null};
+const ADM={pw:null,qs:[],ss:[],ps:[],pg:0,pkw:'',pall:false,stage:0,kw:'',tab:'q',info:null};
 try{ADM.pw=sessionStorage.getItem('bq_adm')}catch(e){}
 async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function adm(action,data={}){let d;
@@ -1572,7 +1573,7 @@ function openAdminLogin(){
     try{ADM.info=await adm('adminLogin');try{sessionStorage.setItem('bq_adm',ADM.pw)}catch(e){}closeDlg();openAdmin()}catch(e){}}}
 function openAdmin(){B=null;stopMusic();show('sAdmin');admTab(ADM.tab)}
 function admTab(t){ADM.tab=t;document.querySelectorAll('#admTabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  $('admBody').innerHTML='<p class="center small">讀取中…</p>';Promise.resolve(({q:admQ,s:admS,sync:admSync,stat:admStat,pw:admPw})[t]()).catch(()=>{$('admBody').innerHTML='<p class="center small">讀取失敗，請重新登入或稍後再試。</p>'})}
+  $('admBody').innerHTML='<p class="center small">讀取中…</p>';Promise.resolve(({q:admQ,s:admS,p:admP,sync:admSync,stat:admStat,pw:admPw})[t]()).catch(()=>{$('admBody').innerHTML='<p class="center small">讀取失敗，請重新登入或稍後再試。</p>'})}
 $('admTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){sfx.click();admTab(b.dataset.tab)}};
 $('admOut').onclick=()=>{ADM.pw=null;try{sessionStorage.removeItem('bq_adm')}catch(e){}show('sTitle');$('titleArt')._start()};
 $('goAdmin').onclick=()=>{sfx.click();ADM.pw?openAdmin():openAdminLogin()};
@@ -1703,6 +1704,66 @@ function admPw(){
     const oh=await sha256(o);if(oh!==ADM.pw){toast('目前密碼不正確');return}
     const nh=await sha256(n);
     try{await adm('adminChangePw',{newHash:nh});ADM.pw=nh;try{sessionStorage.setItem('bq_adm',nh)}catch(e){}toast('✅ 密碼已更新，下次請用新密碼登入',3200);admPw()}catch(e){}}}
+
+/* ---------- 排行榜管理 ---------- */
+async function admP(reload=true){
+  if(reload){const d=await adm('adminPlayers');ADM.ps=d.players||[];ADM.ps.forEach((p,i)=>p.rank=i+1)}
+  const g=ADM.pg||0,kw=(ADM.pkw||'').toLowerCase();
+  let list=ADM.ps.filter(p=>(!g||p.grade===g)&&(!kw||(p.name+p.id).toLowerCase().includes(kw)));
+  const total=list.length;if(!ADM.pall)list=list.slice(0,50);
+  $('admBody').innerHTML=`<div class="admbar"><div class="top" style="justify-content:flex-start;margin:0">${[0,1,2,3,4,5,6].map(x=>`<button class="chip${g===x?' on':''}" data-pg="${x}">${x?x+' 年級':'全校'}</button>`).join('')}</div>
+    <div class="admrow"><input id="pKw" placeholder="🔍 搜尋姓名，按 Enter" value="${esc(ADM.pkw||'')}">
+      <button class="chip" id="pAll">${ADM.pall?'只看前 50 名':`顯示全部 ${total} 位`}</button></div>
+    <div class="admrow"><button class="btn c" data-exp="top50">⬇ 排行榜前 50 名</button><button class="btn g" data-exp="players">⬇ 玩家資料</button><button class="btn g" data-exp="records">⬇ 闖關紀錄</button><button class="btn g" data-exp="scenario">⬇ 情境紀錄</button></div></div>
+    <p class="small">共 ${total} 位玩家${!ADM.pall&&total>50?'，目前顯示前 50 名':''}。名次依總分排序（同分比等級）。匯出為 CSV，可用 Excel 或 Google 試算表開啟。</p>
+    <div class="scroll"><table class="ptab"><thead><tr><th class="n">名次</th><th>班級座號</th><th>姓名</th><th class="n">等級</th><th class="n">總分</th><th class="n">過關</th><th>魔王</th><th class="n">次數</th><th>最後遊玩</th><th></th></tr></thead><tbody>
+    ${list.map(p=>{const h=HEROES.find(x=>x.id===p.hero);return `<tr${p.rank<=3?' class="top1"':''}><td class="n">${['🥇','🥈','🥉'][p.rank-1]||p.rank}</td><td style="white-space:nowrap">${p.grade}${String(p.cls).padStart(2,'0')}-${String(p.seat).padStart(2,'0')}</td>
+      <td style="white-space:nowrap">${h?`<img class="mini" src="${heroImg(h.id)}" alt="">`:''}${esc(p.name)}</td><td class="n">${p.level}</td><td class="n">${p.totalScore}</td><td class="n">${p.cleared}/6</td><td>${p.boss?'👑':''}</td><td class="n">${p.plays}</td><td class="small" style="white-space:nowrap">${esc(p.last)}</td>
+      <td style="white-space:nowrap"><button class="chip" data-pe="${p.row}" aria-label="修改">✏️</button> <button class="chip" data-pd="${p.row}" aria-label="刪除">🗑️</button></td></tr>`}).join('')}</tbody></table></div>`;
+  const body=$('admBody');
+  body.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{ADM.pg=+b.dataset.pg;admP(false)});
+  $('pKw').onkeydown=e=>{if(e.key==='Enter'){ADM.pkw=e.target.value.trim();admP(false)}};
+  $('pKw').onchange=e=>{ADM.pkw=e.target.value.trim();admP(false)};
+  $('pAll').onclick=()=>{ADM.pall=!ADM.pall;admP(false)};
+  body.querySelectorAll('[data-pe]').forEach(b=>b.onclick=()=>admEditP(+b.dataset.pe));
+  body.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>admDelP(+b.dataset.pd));
+  body.querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>admExport(b.dataset.exp));
+}
+function admEditP(row){const p=ADM.ps.find(x=>x.row===row);
+  const sel=(id,n,v)=>`<select id="${id}">${Array.from({length:n},(_,i)=>`<option${i+1===v?' selected':''}>${i+1}</option>`).join('')}</select>`;
+  dlg(`<h2>✏️ 修改玩家資料</h2><form id="pF">
+    <div class="g3"><div><label>年級</label>${sel('pG',6,p.grade)}</div><div><label>班級</label>${sel('pC',30,p.cls)}</div><div><label>座號</label>${sel('pS',60,p.seat)}</div></div>
+    <label for="pN">姓名（完整姓名，排行榜會自動遮蔽）</label><input id="pN" maxlength="12" value="${esc(p.name)}">
+    <label for="pH">職業</label><select id="pH">${HEROES.map(h=>`<option value="${h.id}"${p.hero===h.id?' selected':''}>${h.zh} ${h.en}</option>`).join('')}</select>
+    <div class="g3"><div><label for="pL">等級</label><input id="pL" type="number" min="1" value="${p.level}"></div><div><label for="pT">總分</label><input id="pT" type="number" min="0" value="${p.totalScore}"></div>
+      <div><label for="pCl">過關數</label><input id="pCl" type="number" min="0" max="6" value="${p.cleared}"></div></div>
+    <label class="chk"><input type="checkbox" id="pB"${p.boss?' checked':''}> 已感化惡蝓魔王</label>
+    <p class="small">提醒：學生之後再玩，系統會以「較高的總分／等級」更新這筆資料。</p>
+    <div class="acts"><button type="button" class="btn g" id="pX">取消</button><button class="btn" type="submit">💾 儲存</button></div></form>`);
+  $('pX').onclick=closeDlg;
+  $('pF').onsubmit=async e=>{e.preventDefault();const np={grade:+$('pG').value,cls:+$('pC').value,seat:+$('pS').value,name:$('pN').value.trim(),hero:$('pH').value,level:+$('pL').value,totalScore:+$('pT').value,cleared:+$('pCl').value,boss:$('pB').checked};
+    if(!np.name){toast('姓名不能空白');return}
+    try{await adm('adminSavePlayer',{row:p.row,origId:p.id,p:np});closeDlg();toast('✅ 已更新');admP()}catch(e){}}}
+function admDelP(row){const p=ADM.ps.find(x=>x.row===row);
+  dlg(`<h2>🗑️ 刪除玩家</h2><p>確定從排行榜刪除 <b>${p.grade}${String(p.cls).padStart(2,'0')}-${String(p.seat).padStart(2,'0')} ${esc(p.name)}</b>（總分 ${p.totalScore}）？</p>
+    <label class="chk"><input type="checkbox" id="dAlso"> 同時刪除這位學生的所有闖關紀錄與情境紀錄</label>
+    <p class="small">刪除後無法復原，建議先匯出備份。學生再玩一次時會重新出現在排行榜。</p>
+    <div class="acts"><button class="btn g" id="dX">取消</button><button class="btn p" id="dGo">確定刪除</button></div>`);
+  $('dX').onclick=closeDlg;
+  $('dGo').onclick=async()=>{const also=$('dAlso').checked;try{const r=await adm('adminDeletePlayer',{row:p.row,id:p.id,alsoRecords:also});closeDlg();toast(`🗑️ 已刪除${also?`（含 ${r.removed} 筆紀錄）`:''}`);admP()}catch(e){}}}
+function csvDownload(name,rows){
+  const esc2=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const csv='﻿'+rows.map(r=>r.map(esc2).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+async function admExport(kind){
+  const d=new Date(),stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  try{
+    if(kind==='top50'){if(!ADM.ps.length)await admP();
+      const g=ADM.pg||0,list=ADM.ps.filter(p=>!g||p.grade===g).slice(0,50);
+      csvDownload(`勇闖興嘉站_排行榜前50名${g?'_'+g+'年級':''}_${stamp}.csv`,[['名次','年級','班級','座號','姓名','職業','等級','總分','過關數','感化魔王','遊玩次數','最後遊玩'],
+        ...list.map((p,i)=>[i+1,p.grade,p.cls,p.seat,p.name,(HEROES.find(h=>h.id===p.hero)||{}).zh||p.hero,p.level,p.totalScore,p.cleared,p.boss?'是':'',p.plays,p.last])]);toast('⬇ 已下載');return}
+    const r=await adm('adminExport',{sheet:kind});csvDownload(`勇闖興嘉站_${r.name}_${stamp}.csv`,r.rows);toast(`⬇ 已下載 ${Math.max(0,r.rows.length-1)} 筆`)}catch(e){}}
 
 /* ================= 事件 ================= */
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;LS.setItem('bq_lang',LANG);sfx.click();applyLang()});
