@@ -525,8 +525,77 @@ const DEFAULT_Q=[
 [6,'什麼是真正的勇氣？','What is real courage?',['害怕時仍願意嘗試','欺負別人','從來不害怕','不守規則'],['Trying even when scared','Bullying others','Never feeling fear','Breaking rules'],0,'勇氣不是不怕，而是怕了還願意試。','Courage is trying even when you\'re afraid.'],
 [6,'隊友比賽時跌倒了，你會？','A teammate falls during the race. You…',['扶他起來並為他加油','怪他害大家輸','笑他','不理他'],['Help them up and cheer','Blame them','Laugh','Ignore them'],0,'互相扶持才是好隊友。','Good teammates support each other.'],
 [6,'遇到難題時，聰明的做法是？','Facing a hard problem, the wise choice is…',['冷靜思考、請教別人','馬上放棄','亂發脾氣','抄別人的'],['Stay calm and ask for help','Give up','Throw a tantrum','Copy others'],0,'冷靜＋求助＝智慧。','Calm + asking = wisdom.'],
-[6,'答應別人的事一定做到，這叫做？','Always keeping your promises is called…',['守信用','說謊','偷懶','驕傲'],['Being trustworthy','Lying','Being lazy','Being proud'],0,'守信用的人大家都信任。','People trust those who keep promises.']
-].map(r=>({stage:r[0],qz:r[1],qe:r[2],oz:r[3],oe:r[4].length?r[4]:r[3],ans:r[5],ez:r[6],ee:r[7]}));
+[6,'答應別人的事一定做到，這叫做？','Always keeping your promises is called…',['守信用','說謊','偷懶','驕傲'],['Being trustworthy','Lying','Being lazy','Being proud'],0,'守信用的人大家都信任。','People trust those who keep promises.'],
+[1,"100 公尺賽跑屬於哪一種運動項目？","The 100 m race is which kind of event?",["田徑（徑賽）", "球類運動", "游泳", "體操"],["Track and field", "Ball game", "Swimming", "Gymnastics"],0,"100 公尺是田徑的徑賽項目。","The 100 m is a track event.",2],
+[1,"籃球比賽中，在三分線內投進一球通常得幾分？","In basketball, a basket made inside the three-point line is usually worth…",["10 分", "2 分", "1 分", "5 分"],["10 points", "2 points", "1 point", "5 points"],1,"三分線內 2 分、三分線外 3 分、罰球 1 分。","2 inside the arc, 3 outside, 1 for a free throw.",2],
+[1,"足球比賽中，哪個位置的球員可以用手接球？","In soccer, which player may catch the ball with their hands?",["後衛", "中場", "守門員", "前鋒"],["Defender", "Midfielder", "Goalkeeper", "Forward"],2,"守門員在禁區內可以用手。","The goalkeeper can use hands inside the penalty area.",2],
+[1,"「競技疊杯」比的是什麼？","What is sport stacking about?",["杯子疊得多高", "誰喝水最快", "誰的杯子最漂亮", "又快又正確地疊杯、收杯"],["How tall the stack is", "Who drinks fastest", "Whose cups are prettiest", "Stacking cups quickly and correctly"],3,"疊杯比速度也比正確，還能訓練手眼協調。","Speed and accuracy, and it trains hand-eye coordination.",2],
+[1,"大隊接力時，接棒的人應該在哪裡接棒？","In a relay, where should the next runner take the baton?",["在接力區內", "跑道外面", "終點線後面", "觀眾席"],["Inside the exchange zone", "Outside the track", "Past the finish line", "In the stands"],0,"要在接力區內完成交接才算數。","The pass must happen inside the exchange zone.",2],
+[1,"運動後做伸展操，可以幫助什麼？","Stretching after exercise helps…",["不用再喝水", "放鬆肌肉、減少痠痛", "讓人更累", "馬上長高十公分"],["Skip drinking water", "Relax muscles and reduce soreness", "Make you more tired", "Grow 10 cm right away"],1,"緩和運動讓身體慢慢恢復。","Cooling down helps your body recover.",2],
+[1,"奧運五環標誌一共有幾個圈？","How many rings are in the Olympic symbol?",["4 個", "6 個", "5 個", "3 個"],["4", "6", "5", "3"],2,"五個環代表五大洲團結。","Five rings stand for the continents united.",2],
+[1,"「桌球」又叫做什麼？","Table tennis is also called…",["羽毛球", "網球", "棒球", "乒乓球"],["Badminton", "Tennis", "Baseball", "Ping-pong"],3,"桌球＝乒乓球。","Table tennis = ping-pong.",2],
+[1,"賽跑時，應該跑在哪裡？","During a race, where should you run?",["自己的跑道", "別人的跑道", "草地上", "觀眾席"],["In your own lane", "In someone else's lane", "On the grass", "In the stands"],0,"跑錯跑道可能會被判犯規。","Leaving your lane can get you disqualified.",2],
+[1,"打羽毛球時，球拍要打的是什麼？","In badminton, what do you hit with the racket?",["保齡球", "羽毛球（羽球）", "籃球", "足球"],["A bowling ball", "A shuttlecock", "A basketball", "A soccer ball"],1,"羽毛球打的是用羽毛做成的球。","You hit a shuttlecock.",2],
+[2,"上下樓梯時應該怎麼走？","How should you use the stairs?",["溜樓梯扶手", "邊跑邊推人", "靠右慢慢走", "一次跳三階"],["Slide down the handrail", "Run and push others", "Keep right and walk slowly", "Jump three steps at a time"],2,"靠右慢行，避免碰撞跌倒。","Keep right and go slowly to avoid falls.",2],
+[2,"發生火災時，正確的逃生方法是？","During a fire, what is the right way to escape?",["躲進衣櫃", "搭電梯", "回教室拿書包", "用濕毛巾掩住口鼻、低姿勢逃生"],["Hide in a closet", "Take the elevator", "Go back for your bag", "Cover your nose and mouth, stay low and get out"],3,"濃煙往上飄，低姿勢比較安全；火災不要搭電梯。","Smoke rises, so stay low. Never use the elevator in a fire.",2],
+[2,"看到走廊地上有積水，應該？","You see water on the hallway floor. You should…",["繞過去並告訴老師或工友", "故意去踩", "在上面溜冰", "當作沒看到"],["Walk around it and tell a teacher or staff", "Stomp in it", "Slide on it", "Ignore it"],0,"告訴大人處理，避免有人滑倒。","Telling an adult keeps others from slipping.",2],
+[2,"營養午餐吃不完的剩菜要倒到哪裡？","Where do leftovers from school lunch go?",["抽屜裡", "廚餘桶", "資源回收桶", "水溝"],["Your desk", "The food-waste bin", "The recycling bin", "The drain"],1,"廚餘分開回收，可以做堆肥。","Food waste can be turned into compost.",2],
+[2,"喝完的寶特瓶應該丟到哪裡？","Where should an empty plastic bottle go?",["廚餘桶", "花圃", "資源回收", "一般垃圾"],["Food-waste bin", "Flower bed", "Recycling", "General trash"],2,"寶特瓶可以回收再利用。","Plastic bottles can be recycled.",2],
+[2,"離開教室時，最節能的好習慣是？","Leaving the classroom, the best energy-saving habit is…",["燈都開著", "開窗戶又開冷氣", "電腦一直開著", "隨手關燈、關冷氣和電扇"],["Leave the lights on", "Open windows with the AC on", "Leave computers on", "Turn off lights, AC and fans"],3,"隨手關電，一起淨零減碳！","Switching off helps us reach net-zero!",2],
+[2,"今年課程博覽會的主題是「綠動興嘉・＿＿＿＿」？","This year's Curriculum Expo theme is \"Green Xingjia · ____\".",["地球續航", "快樂暑假", "太空探險", "美食天堂"],["Sustaining Our Earth", "Happy Summer", "Space Adventure", "Food Paradise"],0,"綠動興嘉・地球續航！","Green Xingjia · Sustaining Our Earth!",2],
+[2,"校慶系列活動中，12 月 24 日晚上有什麼活動？","Which anniversary event is on the evening of December 24?",["游泳比賽", "國際管樂節戶外音樂會", "期末考", "畢業典禮"],["A swimming race", "The international band festival outdoor concert", "Final exams", "Graduation"],1,"興嘉國小管樂團在中正公園演出。","The Xingjia Wind Band plays at Zhongzheng Park.",2],
+[2,"開幕典禮進行時，大家應該？","During the opening ceremony, everyone should…",["玩手機", "到處亂跑", "安靜站好、專心聆聽", "大聲聊天"],["Play on phones", "Run around", "Stand quietly and listen", "Chat loudly"],2,"尊重台上說話的人。","Respect the people speaking on stage.",2],
+[2,"陌生人要帶你離開學校，你應該？","A stranger wants to take you out of school. You should…",["跟他走", "收下他的糖果", "告訴他家裡地址", "拒絕並馬上告訴老師"],["Go with them", "Take their candy", "Tell them your address", "Say no and tell a teacher right away"],3,"不跟陌生人走，馬上找老師。","Never go with strangers. Find a teacher at once.",2],
+[3,"「老師」的英文是？","Which word means 老師 (teacher)?",["teacher", "student", "doctor", "farmer"],[],0,"teacher = 老師","teacher = 老師",2],
+[3,"「學校」的英文是？","Which word means 學校 (school)?",["spoon", "school", "pool", "cool"],[],1,"school = 學校","school = 學校",2],
+[3,"「我很快樂」的英文是？","How do you say 我很快樂?",["I am sleepy.", "I am angry.", "I am happy.", "I am hungry."],[],2,"happy = 快樂","happy = 快樂",2],
+[3,"\"Good morning!\" 什麼時候說？","When do you say \"Good morning!\"?",["睡前", "中午吃飯時", "半夜", "早上"],["At bedtime", "At lunch", "At midnight", "In the morning"],3,"Good morning = 早安","Good morning is for the morning.",2],
+[3,"「紅色」的英文是？","Which word means 紅色 (red)?",["red", "bed", "rod", "rat"],[],0,"red = 紅色","red = 紅色",2],
+[3,"「三十四」的英文是？","How do you say 34 in English?",["three-four", "thirty-four", "forty-three", "thirteen-four"],[],1,"34 = thirty-four","34 = thirty-four",2],
+[3,"下面哪一個是水果？","Which one is a fruit?",["chair", "bus", "apple", "pencil"],[],2,"apple = 蘋果","apple = 蘋果",2],
+[3,"別人問 \"How are you?\"，最適合的回答是？","Someone asks \"How are you?\" The best reply is…",["I'm ten years old.", "It's a cat.", "Yes, it is.", "I'm fine, thank you."],[],3,"問好時回答 I'm fine, thank you.","Answer with \"I'm fine, thank you.\"",2],
+[3,"「贏」的英文是？","Which word means 贏 (to win)?",["win", "wing", "wind", "window"],[],0,"win = 贏","win = 贏",2],
+[3,"選出用法正確的句子：她是我的朋友。","Pick the correct sentence: 她是我的朋友。",["She be my friend.", "She is my friend.", "She are my friend.", "She am my friend."],[],1,"she 後面用 is。","Use \"is\" with \"she\".",2],
+[4,"12 月 12 日是星期六，再過 7 天是星期幾？","December 12 is a Saturday. What day is it 7 days later?",["星期五", "星期一", "星期六", "星期日"],["Friday", "Monday", "Saturday", "Sunday"],2,"一星期 7 天，過 7 天又是星期六。","A week has 7 days, so it's Saturday again.",2],
+[4,"一到六年級，每個年級 4 班，一共有幾班？","Grades 1 to 6 each have 4 classes. How many classes in all?",["10 班", "20 班", "28 班", "24 班"],["10", "20", "28", "24"],3,"6 × 4 = 24","6 × 4 = 24",2],
+[4,"跳繩 1 分鐘跳 85 下，一樣快跳 2 分鐘共幾下？","You jump rope 85 times in 1 minute. How many in 2 minutes at the same speed?",["170 下", "160 下", "87 下", "175 下"],["170", "160", "87", "175"],0,"85 × 2 = 170","85 × 2 = 170",2],
+[4,"一包氣球 12 個，買 3 包又送 4 個，一共幾個？","A pack has 12 balloons. You buy 3 packs and get 4 free. How many in all?",["48 個", "40 個", "36 個", "19 個"],["48", "40", "36", "19"],1,"12 × 3 + 4 = 40","12 × 3 + 4 = 40",2],
+[4,"跑道一圈 200 公尺，跑 1 公里要跑幾圈？","One lap is 200 m. How many laps make 1 km?",["10 圈", "50 圈", "5 圈", "2 圈"],["10", "50", "5", "2"],2,"1000 ÷ 200 = 5","1000 ÷ 200 = 5",2],
+[4,"大隊接力下午 1:30 開始，比了 50 分鐘，幾點結束？","The relay starts at 1:30 pm and lasts 50 minutes. When does it end?",["下午 2:30", "下午 1:80", "下午 2:50", "下午 2:20"],["2:30 pm", "1:80 pm", "2:50 pm", "2:20 pm"],3,"1:30 + 50 分 = 2:20","1:30 + 50 min = 2:20",2],
+[4,"疊杯比賽小美 12.5 秒、小強 11.8 秒，誰比較快？","Sport stacking: Mei takes 12.5 s, Qiang takes 11.8 s. Who is faster?",["小強", "小美", "一樣快", "無法判斷"],["Qiang", "Mei", "Same speed", "Can't tell"],0,"秒數越少越快。","Fewer seconds means faster.",2],
+[4,"48 位同學平分成 6 組，每組幾人？","48 students split equally into 6 groups. How many per group?",["9 人", "8 人", "6 人", "7 人"],["9", "8", "6", "7"],1,"48 ÷ 6 = 8","48 ÷ 6 = 8",2],
+[4,"一瓶水 600 毫升，3 瓶一共幾公升？","A bottle holds 600 mL. How many liters are 3 bottles?",["18 公升", "0.18 公升", "1.8 公升", "1.2 公升"],["18 L", "0.18 L", "1.8 L", "1.2 L"],2,"600 × 3 = 1800 毫升 = 1.8 公升","600 × 3 = 1800 mL = 1.8 L",2],
+[4,"紅隊得分是藍隊的 2 倍，藍隊 45 分，紅隊幾分？","Red scored twice as much as Blue. Blue has 45. How many does Red have?",["47 分", "65 分", "100 分", "90 分"],["47", "65", "100", "90"],3,"45 × 2 = 90","45 × 2 = 90",2],
+[5,"洗手時，至少要搓洗多久？","When washing hands, scrub for at least…",["20 秒", "3 秒", "1 秒", "不用搓"],["20 seconds", "3 seconds", "1 second", "No scrubbing"],0,"搓洗 20 秒以上，細菌才洗得掉。","Scrub for 20 seconds or more to remove germs.",2],
+[5,"每天吃蔬菜水果有什麼好處？","What do daily fruits and vegetables give you?",["沒有好處", "維生素和膳食纖維", "讓牙齒變黑", "讓人一直想睡"],["No benefit", "Vitamins and fiber", "Black teeth", "Sleepiness all day"],1,"蔬果幫助消化、增強抵抗力。","They help digestion and keep you healthy.",2],
+[5,"一天中最重要的刷牙時間是？","When is it most important to brush your teeth?",["只有過年", "不用刷", "早上起床和睡覺前", "一週一次"],["Only at New Year", "Never", "After waking up and before bed", "Once a week"],2,"睡前刷牙最重要，預防蛀牙。","Brushing before bed prevents cavities.",2],
+[5,"看電子產品一段時間後，眼睛應該？","After using screens for a while, your eyes should…",["繼續盯著螢幕", "用力揉眼睛", "閉眼一整天", "休息一下、看看遠方"],["Keep staring", "Rub hard", "Stay closed all day", "Rest and look into the distance"],3,"用眼 30 分鐘休息 10 分鐘。","Rest 10 minutes after 30 minutes of screen time.",2],
+[5,"流鼻血時，正確的做法是？","What should you do for a nosebleed?",["頭稍微向前傾、捏住鼻翼", "頭往後仰", "馬上躺平", "用力擤鼻涕"],["Lean forward a little and pinch your nose", "Tilt your head back", "Lie down flat", "Blow your nose hard"],0,"頭後仰會讓血流進喉嚨。","Tilting back lets blood run into your throat.",2],
+[5,"咳嗽或打噴嚏時，應該？","When you cough or sneeze, you should…",["用手摸大家", "用手肘或衛生紙遮住口鼻", "對著別人", "不用遮"],["Touch everyone", "Cover with your elbow or a tissue", "Face other people", "Not cover"],1,"遮住口鼻，避免病菌傳染。","Covering up stops germs from spreading.",2],
+[5,"想要身體健康、長得高，最好要？","To grow tall and healthy, it's best to…",["每天熬夜", "都不運動", "均衡飲食、規律運動、早點睡", "只吃零食"],["Stay up late every night", "Never exercise", "Eat well, exercise and sleep early", "Eat only snacks"],2,"吃得好、動得夠、睡得飽！","Eat well, move enough, sleep well!",2],
+[5,"有蜜蜂飛過來時，應該？","A bee flies near you. You should…",["用手亂揮", "大叫追牠", "拿東西打牠", "保持冷靜、慢慢離開"],["Swat wildly", "Chase it screaming", "Hit it", "Stay calm and move away slowly"],3,"慌張揮打反而容易被叮。","Swatting makes stings more likely.",2],
+[5,"運動時穿什麼鞋子最適合？","What shoes are best for sports?",["運動鞋", "拖鞋", "雨鞋", "高跟鞋"],["Sneakers", "Slippers", "Rain boots", "High heels"],0,"運動鞋能保護腳、防止滑倒。","Sneakers protect your feet and stop slips.",2],
+[5,"天氣很熱在戶外活動，要特別小心什麼？","In very hot weather outdoors, watch out for…",["蛀牙", "中暑", "凍傷", "流鼻水"],["Cavities", "Heatstroke", "Frostbite", "A runny nose"],1,"多喝水、到陰涼處休息。","Drink water and rest in the shade.",2],
+[6,"不小心弄壞同學的東西，應該？","You accidentally break a classmate's thing. You should…",["怪別人", "偷偷藏起來", "誠實道歉並想辦法彌補", "假裝不知道"],["Blame someone else", "Hide it", "Apologize honestly and make it right", "Pretend you don't know"],2,"誠實負責，才是真勇者。","Honesty and responsibility make a true hero.",2],
+[6,"同學和你分享好消息時，你可以？","A classmate shares good news with you. You can…",["說沒什麼了不起", "不理他", "搶著說自己的事", "真心恭喜他"],["Say it's no big deal", "Ignore them", "Talk only about yourself", "Congratulate them sincerely"],3,"為別人高興，友誼更長久。","Being happy for others builds friendship.",2],
+[6,"很生氣的時候，比較好的做法是？","When you feel very angry, a better choice is…",["深呼吸、數到十再說話", "摔東西", "罵人", "打人"],["Breathe deeply and count to ten", "Throw things", "Yell insults", "Hit someone"],0,"先冷靜，再好好說。","Calm down first, then talk.",2],
+[6,"看到新同學一個人吃午餐，你可以？","A new classmate eats lunch alone. You can…",["叫別人不要理他", "邀請他一起吃", "笑他", "假裝沒看到"],["Tell others to ignore them", "Invite them to join you", "Laugh at them", "Pretend not to see"],1,"一個邀請，就能交到新朋友。","One invitation can make a new friend.",2],
+[6,"比賽輸了很難過，可以怎麼做？","You feel sad after losing. What can you do?",["怪裁判", "破壞器材", "接受心情，想想下次怎麼進步", "再也不運動"],["Blame the referee", "Break the equipment", "Accept the feeling and plan how to improve", "Never play again"],2,"失敗是進步的開始。","Losing is where improving begins.",2],
+[6,"小組討論意見不同時，應該？","Your group disagrees. What should you do?",["誰大聲聽誰的", "自己做不理大家", "吵架", "輪流說想法、一起討論"],["Follow whoever is loudest", "Work alone and ignore others", "Argue", "Take turns sharing and discuss"],3,"尊重每個人的想法。","Respect everyone's ideas.",2],
+[6,"別人幫忙你之後，可以說什麼？","After someone helps you, you can say…",["謝謝你的幫忙！", "走開", "這是你應該做的", "什麼都不說"],["Thank you for your help!", "Go away", "That was your job", "Nothing"],0,"說謝謝讓大家心情好。","Saying thanks makes everyone feel good.",2],
+[6,"什麼是「負責任」？","What does being responsible mean?",["一直找藉口", "做好自己該做的事", "把工作推給別人", "作業遲交"],["Making excuses", "Doing what you are supposed to do", "Pushing work onto others", "Handing in homework late"],1,"答應的事要做到。","Do what you are expected to do.",2],
+[6,"一直失敗、遇到困難時，可以？","When you keep failing at something, you can…",["說自己很笨", "哭著不做", "換個方法再試，或請人幫忙", "生氣放棄"],["Call yourself stupid", "Cry and stop", "Try a new way or ask for help", "Give up angrily"],2,"換方法、找幫手，就有機會成功。","A new way or a helper can lead to success.",2],
+[6,"惡蝓魔王也想參加運動會，大家可以？","The Slug King wants to join Sports Day too. Everyone can…",["把他趕走", "嘲笑他", "不讓他參加", "歡迎他並教他比賽規則"],["Chase him away", "Laugh at him", "Keep him out", "Welcome him and teach him the rules"],3,"包容與友善，讓運動會更快樂！","Kindness and inclusion make Sports Day better!",2],
+[1,"跳繩比賽通常比的是什麼？","What does a jump rope contest usually measure?",["規定時間內跳的次數", "繩子有多長", "誰跳得最高", "誰的繩子最漂亮"],["Number of jumps in a set time", "How long the rope is", "Who jumps highest", "Whose rope is prettiest"],0,"在規定時間內跳越多下越厲害。","More jumps in the set time wins.",2],
+[2,"12 月 12 日校慶運動會的開幕典禮在哪裡舉行？","Where is the opening ceremony on December 12 held?",["圖書館", "本校運動場", "中正公園", "體育館"],["The library", "The school sports field", "Zhongzheng Park", "The gym"],1,"開幕典禮在本校運動場舉行。","It is held on the school sports field.",2],
+[2,"校慶系列活動中，12 月 28 日的活動是？","Which anniversary event is on December 28?",["期末考", "校外教學", "香港崇山管樂團交流", "校慶運動會"],["Final exams", "A field trip", "Exchange with a Hong Kong wind band", "Sports Day"],2,"12/28 在體育館與香港崇山管樂團交流。","On Dec 28 the bands meet in the gym.",2],
+[3,"「跑得快」的英文是？","How do you say 跑得快 in English?",["run slow", "sit down", "stand up", "run fast"],[],3,"run fast = 跑得快","run fast = 跑得快",2],
+[3,"「生日快樂」的英文是？","How do you say 生日快樂 in English?",["Happy Birthday!", "Happy New Year!", "Good night!", "Thank you!"],[],0,"Happy Birthday! 祝興嘉 34 歲生日快樂！","Happy Birthday, Xingjia, on turning 34!",2],
+[4,"開幕典禮 8:30 開始，16:00 放學，一共經過多久？","The ceremony starts at 8:30 and school ends at 16:00. How long is that?",["8 小時 30 分", "7 小時 30 分", "8 小時", "7 小時"],["8 h 30 min", "7 h 30 min", "8 h", "7 h"],1,"16:00 − 8:30 = 7 小時 30 分","16:00 − 8:30 = 7 h 30 min",2],
+[5,"運動時覺得口渴，應該怎麼喝水？","You feel thirsty while exercising. How should you drink?",["改喝汽水", "忍著不喝", "小口慢慢喝水", "一次灌很多冰水"],["Drink soda instead", "Don't drink at all", "Take small, slow sips of water", "Gulp lots of ice water"],2,"小口慢喝，身體比較舒服。","Small sips are easier on your body.",2],
+[6,"隊友表現得很好時，你可以？","A teammate did a great job. You can…",["嫉妒他", "說他只是運氣好", "不理他", "為他鼓掌加油"],["Be jealous", "Say it was just luck", "Ignore them", "Clap and cheer for them"],3,"為隊友喝采，團隊更有默契！","Cheering for teammates builds teamwork!",2],
+[6,"校慶口號「淨零正好」提醒我們要？","The slogan \"Net-Zero Is Just Right\" reminds us to…",["減少浪費、愛護地球", "多買新東西", "冷氣一直開著", "隨手亂丟垃圾"],["Waste less and care for the Earth", "Buy more new things", "Keep the AC on all the time", "Litter"],0,"節能減碳，從生活做起。","Saving energy starts with daily habits.",2]
+].map(r=>({stage:r[0],qz:r[1],qe:r[2],oz:r[3],oe:r[4].length?r[4]:r[3],ans:r[5],ez:r[6],ee:r[7],batch:r[8]||1}));
 let QBANK=DEFAULT_Q;
 
 /* ================= 存檔 ================= */
@@ -1622,19 +1691,25 @@ function admEdit(row){
     try{await adm('adminSaveQ',{q:nq});closeDlg();toast('✅ 已儲存到試算表');LS.removeItem('bq_qcache');loadQuestions();admQ()}catch(e){}}}
 
 /* ---------- 匯入內建資料 ---------- */
-async function admSync(){const d=await adm('adminLogin');ADM.info=d;
-  $('admBody').innerHTML=`<div class="acard"><h3>📚 闖關題庫</h3><p>試算表「題庫」目前 <b>${d.qCount}</b> 題，遊戲內建 <b>${DEFAULT_Q.length}</b> 題。</p>
-      <p class="small">試算表裡某一關沒有題目時，遊戲會自動使用那一關的內建題目。</p>
-      <div class="acts" style="justify-content:flex-start"><button class="btn c" data-imp="q-append">＋ 附加內建題目</button><button class="btn p" data-imp="q-replace">♻️ 清空後重建</button></div></div>
+async function admSync(){const d=await adm('adminLogin');ADM.info=d;const n2=DEFAULT_Q.filter(q=>q.batch===2).length;
+  $('admBody').innerHTML=`<div class="acard"><h3>📚 闖關題庫</h3><p>試算表「題庫」目前 <b>${d.qCount}</b> 題，遊戲內建 <b>${DEFAULT_Q.length}</b> 題（原有 ${DEFAULT_Q.length-n2} 題＋新增 ${n2} 題）。</p>
+      <p class="small">匯入時會自動略過試算表裡已經有的題目（題目文字相同），不會重複，也不會覆蓋您修改過的內容。</p>
+      <div class="acts" style="justify-content:flex-start"><button class="btn" data-imp="q2-append">⬇ 匯入新增 ${n2} 題</button><button class="btn c" data-imp="q-append">＋ 補齊全部內建題目</button><button class="btn p" data-imp="q-replace">♻️ 清空後重建</button></div></div>
     <div class="acard"><h3>🏟️ 運動會情境題庫</h3><p>試算表「情境題庫」目前 <b>${d.sCount}</b> 幕，遊戲內建 <b>${SCN_BUILTIN.length}</b> 幕。</p>
-      <p class="small">匯入後可在試算表直接修改時間、情境、選項、分數（3 最佳／1 尚可／0 待加強）與回饋；「啟用」填 N 可隱藏該幕。試算表有情境時，遊戲會改用試算表內容。</p>
+      <p class="small">匯入後可在「🏟️ 情境題庫」分頁或試算表直接修改。</p>
       <div class="acts" style="justify-content:flex-start"><button class="btn c" data-imp="s-append">＋ 附加內建情境</button><button class="btn p" data-imp="s-replace">♻️ 清空後重建</button></div></div>
     <div class="acard"><h3>📄 Google 試算表</h3><p><a href="${esc(d.url)}" target="_blank" rel="noopener">開啟試算表 ↗</a></p></div>`;
-  $('admBody').querySelectorAll('[data-imp]').forEach(b=>b.onclick=()=>{const [kind,mode]=b.dataset.imp.split('-'),isQ=kind==='q';
-    const name=isQ?'題庫':'情境題庫',n=isQ?DEFAULT_Q.length:SCN_BUILTIN.length;
-    ask(mode==='replace'?`確定要<b>清空</b>試算表「${name}」，再寫入內建的 ${n} ${isQ?'題':'幕'}？<br><small>試算表原有的內容會被刪除。</small>`:`把內建的 ${n} ${isQ?'題':'幕'}附加到試算表「${name}」最後面？`,async()=>{
-      const items=isQ?DEFAULT_Q.map(q=>({stage:q.stage,qz:q.qz,qe:q.qe,oz:q.oz,oe:q.oe.map((x,i)=>x===q.oz[i]?'':x),ans:q.ans,ez:q.ez,ee:q.ee,on:true})):SCN_BUILTIN;
-      try{const r=await adm(isQ?'adminImportQ':'adminImportS',{items,mode});toast(`✅ 已寫入 ${r.added} ${isQ?'題':'幕'}`);LS.removeItem(isQ?'bq_qcache':'bq_scache');loadQuestions();admSync()}catch(e){}})})}
+  $('admBody').querySelectorAll('[data-imp]').forEach(b=>b.onclick=()=>{const [kind,mode]=b.dataset.imp.split('-'),isQ=kind!=='s';
+    const src=kind==='q2'?DEFAULT_Q.filter(q=>q.batch===2):kind==='q'?DEFAULT_Q:SCN_BUILTIN;
+    const name=isQ?'題庫':'情境題庫',n=src.length,unit=isQ?'題':'幕';
+    ask(mode==='replace'?`確定要<b>清空</b>試算表「${name}」，再寫入內建的 ${n} ${unit}？<br><small>試算表原有的內容會被刪除。</small>`:`把 ${n} ${unit}加到試算表「${name}」？<br><small>已經存在的${isQ?'題目':'情境'}會自動略過。</small>`,async()=>{
+      try{let items=isQ?src.map(q=>({stage:q.stage,qz:q.qz,qe:q.qe,oz:q.oz,oe:q.oe.map((x,i)=>x===q.oz[i]?'':x),ans:q.ans,ez:q.ez,ee:q.ee,on:true})):src;
+        let skip=0;
+        if(mode==='append'){const ex=isQ?(await adm('adminQuestions')).questions.map(x=>x.qz):(await adm('adminScenarios')).scenarios.map(x=>x.sz);const set=new Set(ex);
+          const before=items.length;items=items.filter(x=>!set.has(isQ?x.qz:x.sz));skip=before-items.length}
+        if(!items.length){toast(`👍 全部 ${n} ${unit}都已經在試算表裡了`,3000);return}
+        const r=await adm(isQ?'adminImportQ':'adminImportS',{items,mode});toast(`✅ 已寫入 ${r.added} ${unit}${skip?`，略過重複 ${skip} ${unit}`:''}`,3200);
+        LS.removeItem(isQ?'bq_qcache':'bq_scache');loadQuestions();admSync()}catch(e){}})})}
 
 /* ---------- 成績統計 ---------- */
 async function admStat(){const s=(await adm('adminStats')).stats;
